@@ -1,19 +1,53 @@
 {
+  "id": "./app.html",
   "name": "DNCC Smart Citizen App — Dhaka North Civic Hub",
   "short_name": "DNCC App",
   "description": "Installable bilingual Dhaka North City Corporation citizen app with unified Banglish/fuzzy search, 54-ward & DSCC router, voice search, live tracker, animal welfare reporting, and QA test lab.",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#064e3b",
   "theme_color": "#006a4e",
   "lang": "bn",
   "icons": [
     {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "./app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Unified Civic Search",
+      "short_name": "Search",
+      "url": "./app.html?tab=search",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Wards, Areas & DSCC",
+      "short_name": "Wards",
+      "url": "./app.html?tab=wards",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Automated QA Test Lab",
+      "short_name": "QA Lab",
+      "url": "./app.html?tab=qa",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

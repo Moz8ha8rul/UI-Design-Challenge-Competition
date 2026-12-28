@@ -1,4 +1,4 @@
-const CACHE_NAME = "dncc-citizen-app-v1";
+const CACHE_NAME = "dncc-citizen-app-v2";
 const ASSETS = [
   "./app.html",
   "./index.html",
@@ -10,7 +10,9 @@ const ASSETS = [
   "./app.js",
   "./app-shell.js",
   "./manifest.json",
-  "./app-icon.svg"
+  "./app-icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -40,6 +42,8 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: true }).then((hit) => hit || caches.match("./app.html"))
+      )
   );
 });

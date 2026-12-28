@@ -11,8 +11,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DNCC App" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="app-icon.svg" />
-  <link rel="apple-touch-icon" href="app-icon.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,6 +22,8 @@
     body.app-mode {
       background: var(--surface-page);
       padding-bottom: 84px;
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: rgba(0, 106, 78, 0.14);
     }
     .app-topbar {
       position: sticky;
@@ -321,9 +324,6 @@
       color: var(--brand-700);
     }
     .pwa-install-btn {
-      display: none;
-    }
-    .pwa-install-btn.ready {
       display: inline-flex;
     }
     .portal-links-row {
@@ -422,7 +422,7 @@
         </a>
 
         <div class="header-actions">
-          <button type="button" id="btn-pwa-install" class="btn btn-secondary btn-sm pwa-install-btn">⬇ Install App</button>
+          <button type="button" id="btn-pwa-install" class="btn btn-primary btn-sm pwa-install-btn">⬇ Install App</button>
           <button type="button" class="header-search-btn" data-open-global-search aria-label="Global Command Search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
@@ -724,6 +724,38 @@
       <span data-app-label="mob_qa">টেস্ট ল্যাব</span>
     </button>
   </nav>
+
+  <!-- Mobile / Desktop App Install Guide Modal -->
+  <div id="pwa-install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="pwa-modal-title" style="margin:0">📱 DNCC Smart Citizen App — Install on Mobile</h3>
+        <button type="button" id="btn-close-pwa-modal" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:0.9rem;color:var(--ink-700)">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--brand-50);border:1px solid var(--brand-200)">
+          <img src="icon-192.png" alt="DNCC App Icon" width="52" height="52" style="border-radius:12px;flex-shrink:0" />
+          <div>
+            <strong style="color:var(--brand-900);display:block">DNCC Smart Citizen App (PWA)</strong>
+            <span style="font-size:0.82rem">Offline-ready · Bangla/English Voice Search · 54 Wards &amp; DSCC Router</span>
+          </div>
+        </div>
+        <div>
+          <strong>Android (Chrome / Edge):</strong> Tap the browser menu (<strong>⋮</strong>) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+        </div>
+        <div>
+          <strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button (↑) → <strong>Add to Home Screen</strong> → <strong>Add</strong>.
+        </div>
+        <div>
+          <label for="pwa-share-url" class="form-label">Official HTTPS App Link (share to mobile):</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="pwa-share-url" class="form-input" type="text" readonly value="https://moz8ha8rul.github.io/UI-Design-Challenge-Competition/app.html" style="flex:1;min-width:220px" />
+            <button type="button" id="btn-copy-pwa-url" class="btn btn-primary btn-sm">Copy Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="i18n.js"></script>
   <script src="app.js"></script>

@@ -546,18 +546,46 @@
 
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById("btn-pwa-install");
+    const pwaModal = document.getElementById("pwa-install-modal");
+    const closePwaBtn = document.getElementById("btn-close-pwa-modal");
+    const copyPwaBtn = document.getElementById("btn-copy-pwa-url");
+    const shareUrlInput = document.getElementById("pwa-share-url");
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       if (installBtn) installBtn.classList.add("ready");
     });
+
     if (installBtn) {
       installBtn.addEventListener("click", async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice.catch(() => {});
-        deferredInstallPrompt = null;
-        installBtn.classList.remove("ready");
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice.catch(() => {});
+          deferredInstallPrompt = null;
+        } else if (pwaModal) {
+          pwaModal.classList.add("open");
+        }
+      });
+    }
+    if (closePwaBtn && pwaModal) {
+      closePwaBtn.addEventListener("click", () => pwaModal.classList.remove("open"));
+    }
+    if (pwaModal) {
+      pwaModal.addEventListener("click", (e) => {
+        if (e.target === pwaModal) pwaModal.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") pwaModal.classList.remove("open");
+      });
+    }
+    if (copyPwaBtn && shareUrlInput) {
+      copyPwaBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrlInput.value).catch(() => {});
+        }
+        copyPwaBtn.textContent = "Copied ✓";
+        setTimeout(() => { copyPwaBtn.textContent = "Copy Link"; }, 1600);
       });
     }
 
