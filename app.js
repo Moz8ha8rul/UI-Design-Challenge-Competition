@@ -2061,4 +2061,58 @@
       }
     });
   });
+
+  // Expose live production engine for the DNCC Citizen App & QA Test Lab (app.html)
+  window.DNCC_ENGINE = {
+    getState: () => state,
+    setLang: (lang) => {
+      state.lang = lang === "en" ? "en" : "bn";
+      localStorage.setItem("dncc_lang", state.lang);
+      renderAll();
+      setupEstimatorAndTracker();
+    },
+    search: (rawQuery) => {
+      const t0 = performance.now();
+      const val = String(rawQuery || "").trim();
+      const index = buildUnifiedIndex();
+      const tokenGroups = getQueryTokenGroups(val);
+      const trackCode = detectTrackingQuery(val);
+      const dsccHit = detectDsccArea(val);
+      const scored = [];
+      if (val) {
+        for (const entry of index) {
+          const sc = scoreSearchEntry(entry, val, tokenGroups);
+          if (sc > 0) scored.push({ entry, sc });
+        }
+        scored.sort((a, b) => b.sc - a.sc);
+      }
+      const counts = { all: scored.length, service: 0, zone: 0, hotline: 0, facility: 0, notice: 0, charter: 0 };
+      scored.forEach((s) => { counts[s.entry.domain] = (counts[s.entry.domain] || 0) + 1; });
+      return {
+        items: scored.map((s) => s.entry),
+        counts,
+        trackCode,
+        dsccHit,
+        elapsedMs: +(performance.now() - t0).toFixed(2)
+      };
+    },
+    buildUnifiedIndex,
+    detectTrackingQuery,
+    detectDsccArea,
+    normalizeSearchText,
+    getQueryTokenGroups,
+    highlightText,
+    escapeHtml,
+    mountUnifiedSearch,
+    renderAnimalComplaintBox,
+    renderTrackerStatus,
+    renderZoneFinder,
+    renderNotices,
+    renderSlaTable,
+    renderAllHotlinesModal,
+    getRecentSearches,
+    onRender: (cb) => {
+      if (typeof cb === "function") activeSearchRefreshers.push(cb);
+    }
+  };
 })();

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DNCC স্মার্ট নাগরিক অ্যাপ ও QA টেস্ট ল্যাব | ঢাকা উত্তর সিটি কর্পোরেশন</title>
+  <meta name="description" content="Installable PWA app for Dhaka North City Corporation citizens — unified Banglish/fuzzy search, 54-ward & DSCC router, voice search, live tracker, animal welfare reporting, and automated QA test lab." />
+  <meta name="theme-color" content="#006a4e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DNCC App" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="app-icon.svg" />
+  <link rel="apple-touch-icon" href="app-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.app-mode {
+      background: var(--surface-page);
+      padding-bottom: 84px;
+    }
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 24px;
+      padding-bottom: 36px;
+      align-items: start;
+    }
+    .app-sidebar {
+      position: sticky;
+      top: 132px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .app-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-700);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      min-height: 44px;
+    }
+    .app-nav-btn:hover {
+      background: var(--brand-50);
+      color: var(--brand-700);
+    }
+    .app-nav-btn.active {
+      background: var(--brand-700);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+    .app-nav-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .app-nav-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      color: var(--ink-600);
+    }
+    .app-nav-btn.active .app-nav-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .app-sidebar-footer {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-600);
+    }
+    .app-view {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .app-view.active {
+      display: flex;
+    }
+    .app-hero-card {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.22), transparent 45%),
+        linear-gradient(135deg, #04392b 0%, #064e3b 55%, #006a4e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      position: relative;
+      box-shadow: var(--shadow-md);
+    }
+    .app-hero-card h1,
+    .app-hero-card h2 {
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+    .app-hero-card p {
+      margin: 0 0 18px;
+      color: #d1fae5;
+      font-size: 0.94rem;
+    }
+    .app-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .app-stat-box {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .app-stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--brand-700);
+      line-height: 1.15;
+    }
+    .app-stat-label {
+      font-size: 0.78rem;
+      color: var(--ink-600);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .app-search-results-inline {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .app-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .app-facility-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .app-facility-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .app-facility-card h4 {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-900);
+    }
+    .app-facility-card p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--ink-600);
+    }
+    /* QA Test Lab Styles */
+    .qa-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--brand-50);
+      border: 1.5px solid var(--brand-200);
+    }
+    .qa-test-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .qa-test-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+    }
+    .qa-test-row.pass {
+      border-left: 4px solid var(--brand-600);
+    }
+    .qa-test-row.fail {
+      border-left: 4px solid var(--crimson-600);
+      background: var(--crimson-50);
+    }
+    .qa-test-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .qa-test-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink-900);
+    }
+    .qa-test-detail {
+      font-size: 0.8rem;
+      color: var(--ink-600);
+      margin-top: 2px;
+    }
+    .qa-scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .qa-scenario-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .qa-scenario-card:hover {
+      background: var(--brand-50);
+      border-color: var(--brand-600);
+      transform: translateY(-2px);
+    }
+    .qa-scenario-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--brand-700);
+      text-transform: uppercase;
+    }
+    .qa-scenario-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink-900);
+    }
+    .qa-scenario-sub {
+      font-size: 0.78rem;
+      color: var(--ink-600);
+    }
+    /* Mobile App Bottom Navigation */
+    .app-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 200;
+      background: var(--surface-card);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .app-bottom-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-600);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: var(--radius-sm);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .app-bottom-btn .b-ico {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .app-bottom-btn.active {
+      background: var(--brand-50);
+      color: var(--brand-700);
+    }
+    .pwa-install-btn {
+      display: none;
+    }
+    .pwa-install-btn.ready {
+      display: inline-flex;
+    }
+    .portal-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    html.high-contrast .app-hero-card {
+      background: #000000 !important;
+      border: 2px solid #facc15 !important;
+    }
+    html.high-contrast .app-nav-btn.active {
+      background: #facc15 !important;
+      color: #000000 !important;
+    }
+    html.high-contrast .qa-summary-bar,
+    html.high-contrast .qa-test-row,
+    html.high-contrast .qa-scenario-card,
+    html.high-contrast .app-stat-box,
+    html.high-contrast .app-facility-card {
+      background: #0a0a0a !important;
+      border-color: #facc15 !important;
+      color: #ffffff !important;
+    }
+    @media (max-width: 1080px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding-top: 16px;
+      }
+      .app-sidebar {
+        display: none;
+      }
+      .app-bottom-nav {
+        display: grid;
+      }
+      .app-stats-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .app-two-col,
+      .app-facility-grid,
+      .qa-scenarios-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .app-hero-card {
+        padding: 18px 16px;
+      }
+      .app-stat-num {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body class="app-mode">
+  <a href="#app-main" class="skip-link" data-i18n="skip_to_content">মূল অংশে যান</a>
+  <div id="reading-guide" aria-hidden="true"></div>
+
+  <!-- Consistent WCAG Utility & App Top Bar -->
+  <div class="app-topbar">
+    <div class="utility-bar" role="region" aria-label="Accessibility and language toolbar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <a href="index.html" class="portal-badge">
+            <span class="portal-dot" aria-hidden="true"></span>
+            <span id="app-portal-back">← DNCC ওয়েব পোর্টাল</span>
+          </a>
+          <span style="color:#a7f3d0;font-size:0.78rem" id="app-pwa-badge">PWA অফলাইন-রেডি অ্যাপ</span>
+        </div>
+        <div class="utility-controls">
+          <div class="a11y-group" role="group" aria-label="Font size controls">
+            <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease font size">A-</button>
+            <button type="button" id="btn-font-reset" class="a11y-btn" title="Reset font size">A</button>
+            <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase font size">A+</button>
+          </div>
+          <div class="a11y-group">
+            <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
+            <button type="button" id="btn-guide" class="a11y-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language toggle">
+            <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="main-nav-bar">
+      <div class="container nav-inner" style="min-height:66px">
+        <a href="app.html" class="brand-lockup">
+          <img src="app-icon.svg" alt="" class="brand-emblem" width="40" height="40" />
+          <span class="brand-text">
+            <span class="brand-title" id="app-brand-title">ডিএনসিসি স্মার্ট নাগরিক অ্যাপ</span>
+            <span class="brand-sub" id="app-brand-sub">সকল ঢাকা নাগরিক সেবা ও QA টেস্ট ল্যাব</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <button type="button" id="btn-pwa-install" class="btn btn-secondary btn-sm pwa-install-btn">⬇ Install App</button>
+          <button type="button" class="header-search-btn" data-open-global-search aria-label="Global Command Search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <kbd class="kbd-hint">Ctrl K</kbd>
+          </button>
+          <a href="tel:16106" class="hotline-pill">☎ <span data-i18n="hotline_short">১৬১০৬</span></a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Main App Workspace -->
+  <div class="container app-shell">
+    <!-- Left Desktop App Sidebar -->
+    <aside class="app-sidebar" aria-label="App Navigation">
+      <button type="button" class="app-nav-btn active" data-app-tab="search">
+        <span class="app-nav-left"><span aria-hidden="true">🔍</span> <span data-app-label="nav_search">সকল তথ্য অনুসন্ধান</span></span>
+        <span class="app-nav-badge" id="badge-index-count">80+</span>
+      </button>
+      <button type="button" class="app-nav-btn" data-app-tab="wards">
+        <span class="app-nav-left"><span aria-hidden="true">📍</span> <span data-app-label="nav_wards">এলাকা, ওয়ার্ড ও DSCC</span></span>
+        <span class="app-nav-badge">54</span>
+      </button>
+      <button type="button" class="app-nav-btn" data-app-tab="services">
+        <span class="app-nav-left"><span aria-hidden="true">🧾</span> <span data-app-label="nav_services">ফি, কর, নোটিশ ও হটলাইন</span></span>
+        <span class="app-nav-badge">23</span>
+      </button>
+      <button type="button" class="app-nav-btn" data-app-tab="track">
+        <span class="app-nav-left"><span aria-hidden="true">🐾</span> <span data-app-label="nav_track">ট্র্যাকার ও প্রাণী কল্যাণ</span></span>
+        <span class="app-nav-badge">Live</span>
+      </button>
+      <button type="button" class="app-nav-btn" data-app-tab="qa">
+        <span class="app-nav-left"><span aria-hidden="true">🧪</span> <span data-app-label="nav_qa">অটোমেটেড QA টেস্ট ল্যাব</span></span>
+        <span class="app-nav-badge" id="badge-qa-score">14</span>
+      </button>
+
+      <div class="app-sidebar-footer">
+        <strong data-app-label="portal_screens">পোর্টাল স্ক্রিনসমূহ:</strong>
+        <div class="portal-links-row">
+          <a href="index.html" class="search-pill-btn">🏠 Home</a>
+          <a href="services.html" class="search-pill-btn">🧾 Services</a>
+          <a href="login.html" class="search-pill-btn">🔐 Login</a>
+          <a href="showcase.html" class="search-pill-btn">📄 Showcase</a>
+        </div>
+        <span id="sw-status-line" style="font-size:0.74rem;color:var(--brand-700)"></span>
+      </div>
+    </aside>
+
+    <!-- Right Dynamic App Views -->
+    <main id="app-main" style="min-width:0">
+      <!-- ================================================================
+           TAB 1: UNIFIED SEARCH & VOICE HUB
+           ================================================================ -->
+      <section class="app-view active" data-app-view="search" aria-label="Unified Civic Search">
+        <div class="app-hero-card">
+          <div class="hero-eyebrow" data-app-label="hero_kicker">একীভূত ঢাকা নাগরিক সার্চ ইঞ্জিন · ৮টি ডেটাবেজ · অফলাইন-সক্ষম</div>
+          <h1 style="font-size:clamp(1.45rem,2.5vw,2rem)" data-app-label="search_title">ঢাকার সকল নাগরিক তথ্য এক সার্চে খুঁজুন</h1>
+          <p data-app-label="search_sub">বাংলা, ইংরেজি বা Banglish লিখুন অথবা মাইক্রোফোনে বলুন—সেবা, ৫৪টি ওয়ার্ড, ২৩টি হটলাইন, নোটিশ, ফি, ট্র্যাকিং নম্বর ও DSCC সীমানা তাৎক্ষণিক যাচাই করুন।</p>
+
+          <form id="app-unified-form" class="hero-search-form" role="search">
+            <svg class="hero-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <label for="app-unified-input" class="sr-only">Search all Dhaka civic data</label>
+            <input id="app-unified-input" class="hero-search-input" type="search" autocomplete="off" data-i18n-placeholder="search_modal_placeholder" placeholder="লিখুন বা বলুন: বনানী, মিরপুর-১০, হোল্ডিং ট্যাক্স, নামজারী, ৯৯৯, ডেঙ্গু, DNCC-2026-84921..." />
+            <div class="hero-search-actions">
+              <button type="button" id="app-voice-btn" class="voice-btn" aria-pressed="false" aria-label="Voice Search" data-i18n-title="search_voice_title" title="কণ্ঠে অনুসন্ধান করুন (বাংলা / ইংরেজি)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+              </button>
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="search_btn">খুঁজুন</button>
+            </div>
+          </form>
+          <div id="app-search-status" class="search-live-status hero-live-status" aria-live="polite"></div>
+
+          <div class="quick-chips" style="margin-top:14px">
+            <span class="quick-chips-label" data-app-label="try_chips">দ্রুত টেস্ট:</span>
+            <button type="button" class="chip-btn" data-app-chip="jonmo nibondhon">jonmo nibondhon</button>
+            <button type="button" class="chip-btn" data-app-chip="Banani">Banani</button>
+            <button type="button" class="chip-btn" data-app-chip="Dhanmondi">Dhanmondi (DSCC)</button>
+            <button type="button" class="chip-btn" data-app-chip="DNCC-2026-84921">DNCC-2026-84921</button>
+            <button type="button" class="chip-btn" data-app-chip="hoding tax">hoding tax (Typo)</button>
+            <button type="button" class="chip-btn" data-app-chip="৯৯৯">৯৯৯ (Hotlines)</button>
+            <button type="button" class="chip-btn" data-app-chip="kukur">kukur (Animal)</button>
+          </div>
+        </div>
+
+        <!-- Live Indexed Stats -->
+        <div class="app-stats-strip">
+          <div class="app-stat-box">
+            <div class="app-stat-num" id="stat-total-records">—</div>
+            <div class="app-stat-label" data-app-label="stat_indexed">ইনডেক্সকৃত নাগরিক রেকর্ড</div>
+          </div>
+          <div class="app-stat-box">
+            <div class="app-stat-num">10 · 54</div>
+            <div class="app-stat-label" data-app-label="stat_zones">ডিএনসিসি অঞ্চল ও ওয়ার্ড</div>
+          </div>
+          <div class="app-stat-box">
+            <div class="app-stat-num">23</div>
+            <div class="app-stat-label" data-app-label="stat_hotlines">২৪/৭ জরুরি হটলাইন</div>
+          </div>
+          <div class="app-stat-box">
+            <div class="app-stat-num" id="stat-latency">&lt; 5 ms</div>
+            <div class="app-stat-label" data-app-label="stat_speed">সর্বশেষ সার্চ গতি</div>
+          </div>
+        </div>
+
+        <!-- Always-Visible Live Search Results Panel -->
+        <div id="app-unified-results" class="app-search-results-inline open" aria-label="Live unified search results"></div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: NEIGHBORHOOD / WARD RESOLVER, DSCC GUARD & CIVIC FACILITIES
+           ================================================================ -->
+      <section class="app-view" data-app-view="wards" aria-label="Wards, DSCC Guard and Facilities">
+        <div class="app-two-col">
+          <div class="card-panel">
+            <h2 style="margin:0 0 6px;font-size:1.2rem" data-i18n="zone_finder_title">আপনার অঞ্চল ও ওয়ার্ড খুঁজুন</h2>
+            <p style="margin:0 0 14px;font-size:0.875rem;color:var(--ink-600)" data-i18n="zone_finder_desc">ঢাকা উত্তর সিটি কর্পোরেশনের ১০টি আঞ্চলিক কার্যালয় ও দায়িত্বপ্রাপ্ত কর্মকর্তার তথ্য।</p>
+
+            <label for="zone-area-input" class="form-label" data-i18n="zone_area_label">এলাকা বা ওয়ার্ডের নাম লিখুন (যেমন: বনানী, মিরপুর-১০, ওয়ার্ড ১৮, ধানমন্ডি)</label>
+            <input id="zone-area-input" class="form-input" type="search" style="margin-bottom:10px" data-i18n-placeholder="zone_area_placeholder" placeholder="এলাকার নাম লিখুন (বাংলা / English / Banglish)..." />
+
+            <div class="search-suggestion-pills" style="margin-bottom:14px">
+              <button type="button" class="search-pill-btn" data-area-sample="Banani">Banani</button>
+              <button type="button" class="search-pill-btn" data-area-sample="Mirpur 10">Mirpur 10</button>
+              <button type="button" class="search-pill-btn" data-area-sample="Uttara">Uttara</button>
+              <button type="button" class="search-pill-btn" data-area-sample="Bashundhara">Bashundhara</button>
+              <button type="button" class="search-pill-btn" data-area-sample="Mohammadpur">Mohammadpur</button>
+              <button type="button" class="search-pill-btn" data-area-sample="Dhanmondi">⚠️ Dhanmondi (DSCC)</button>
+              <button type="button" class="search-pill-btn" data-area-sample="Old Dhaka">⚠️ Old Dhaka (DSCC)</button>
+            </div>
+
+            <label for="zone-select" class="form-label" data-i18n="zone_select_label">অঞ্চল নির্বাচন করুন (অঞ্চল ১ – ১০)</label>
+            <select id="zone-select" class="form-select"></select>
+            <div id="zone-result" class="zone-result-card" aria-live="polite"></div>
+          </div>
+
+          <div class="card-panel">
+            <h2 style="margin:0 0 6px;font-size:1.2rem" data-app-label="fac_title">ঢাকা নগর স্বাস্থ্য ও নাগরিক সুবিধাদি</h2>
+            <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-600)" data-app-label="fac_sub">বিনামূল্যে ডেঙ্গু পরীক্ষা, ফগিং সময়সূচি, স্মার্ট কবরস্থান, কমিউনিটি হল ও কুলিং পয়েন্ট ফিল্টার করুন।</p>
+            <input id="app-facility-filter" class="form-input" type="search" style="margin-bottom:14px" placeholder="ফিল্টার করুন: ডেঙ্গু, ফগিং, কবরস্থান, হল, কুকুর..." />
+            <div id="app-facility-list" class="app-facility-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: TAX CALCULATOR, SLA EXPLORER, NOTICES & 23 HOTLINES
+           ================================================================ -->
+      <section class="app-view" data-app-view="services" aria-label="Services, Notices, SLA and Hotlines">
+        <div class="app-two-col">
+          <!-- Holding Tax & 10% Rebate Calculator -->
+          <div class="card-panel">
+            <h2 style="margin:0 0 6px;font-size:1.15rem" data-i18n="est_title">আনুমানিক হোল্ডিং ট্যাক্স ও ফি ক্যালকুলেটর</h2>
+            <p style="margin:0 0 14px;font-size:0.85rem;color:var(--ink-600)" data-i18n="est_desc">বার্ষিক মূল্যায়ন অনুযায়ী আনুমানিক কর ও ১০% সময়মতো পরিশোধ রিবেট হিসাব করুন।</p>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div>
+                <label for="est-type-select" class="form-label" data-i18n="est_type">ভবনের ধরণ</label>
+                <select id="est-type-select" class="form-select">
+                  <option value="residential">আবাসিক (Residential — 12%)</option>
+                  <option value="commercial">বাণিজ্যিক (Commercial — 14%)</option>
+                </select>
+              </div>
+              <div>
+                <label for="est-val-input" class="form-label" data-i18n="est_value">আনুমানিক বার্ষিক মূল্যায়ন (টাকা)</label>
+                <input id="est-val-input" class="form-input" type="number" min="10000" step="10000" value="240000" />
+              </div>
+              <button type="button" id="est-calc-btn" class="btn btn-primary" data-i18n="est_btn">হিসাব দেখুন</button>
+            </div>
+            <div id="est-result-box" class="estimator-result" aria-live="polite"></div>
+          </div>
+
+          <!-- Searchable 23 National & Municipal Hotlines -->
+          <div class="card-panel">
+            <h2 style="margin:0 0 6px;font-size:1.15rem" data-i18n="modal_hotlines_title">সকল ২৩টি জাতীয় ও সিটি কর্পোরেশন জরুরি হটলাইন</h2>
+            <input id="hotline-search-input" class="form-input" type="search" style="margin:10px 0 6px" data-i18n-placeholder="modal_hotlines_search" placeholder="হটলাইন বা সেবার নাম খুঁজুন..." />
+            <div id="all-hotlines-list" class="all-hotlines-grid" style="max-height:310px;overflow-y:auto"></div>
+          </div>
+        </div>
+
+        <!-- Live Filterable Notice Board -->
+        <div class="card-panel">
+          <div class="sla-header-row" style="margin-bottom:12px">
+            <h2 style="margin:0;font-size:1.18rem" data-i18n="sec_info_title">নোটিশ বোর্ড, দরপত্র ও আঞ্চলিক তথ্য</h2>
+            <div class="sla-filter-wrap">
+              <input id="notice-search-input" class="form-input" type="search" data-i18n-placeholder="notice_search_placeholder" placeholder="নোটিশ, ই-জিপি দরপত্র বা আদেশ খুঁজুন..." />
+            </div>
+          </div>
+          <div class="tabs-bar" role="tablist" aria-label="Notice categories">
+            <button type="button" class="tab-btn active" role="tab" data-notice-tab="all" data-i18n="tab_all">সকল নোটিশ</button>
+            <button type="button" class="tab-btn" role="tab" data-notice-tab="tender" data-i18n="tab_tender">দরপত্র ও ই-জিপি</button>
+            <button type="button" class="tab-btn" role="tab" data-notice-tab="order" data-i18n="tab_order">অফিস আদেশ</button>
+            <button type="button" class="tab-btn" role="tab" data-notice-tab="news" data-i18n="tab_news">খবর ও কার্যক্রম</button>
+          </div>
+          <div id="notice-list" class="notice-list"></div>
+        </div>
+
+        <!-- Cross-Category Citizen Charter SLA Filter Table -->
+        <div class="card-panel">
+          <div class="sla-header-row">
+            <h2 style="margin:0;font-size:1.18rem" data-i18n="sla_title">সিটিজেন চার্টার — নির্ধারিত ফি ও সময়সীমা</h2>
+            <div class="sla-filter-wrap">
+              <input id="sla-search-input" class="form-input" type="search" data-i18n-placeholder="sla_search_placeholder" placeholder="সেবা, ফি বা কর্মকর্তার নাম দিয়ে ফিল্টার করুন..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="sla-table">
+              <thead>
+                <tr>
+                  <th>সেবার নাম / Service</th>
+                  <th>নির্ধারিত ফি / Fee</th>
+                  <th>সময়সীমা / SLA</th>
+                  <th>দায়িত্বপ্রাপ্ত কর্মকর্তা / Officer</th>
+                </tr>
+              </thead>
+              <tbody id="sla-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 4: LIVE TRACKER & STRAY ANIMAL WELFARE COMPLAINT BOX
+           ================================================================ -->
+      <section class="app-view" data-app-view="track" aria-label="Live Tracker and Animal Welfare Reporting">
+        <div class="app-hero-card">
+          <h2 style="font-size:1.35rem" data-i18n="tracker_title">আবেদনের অবস্থা যাচাই করুন</h2>
+          <p data-i18n="tracker_sub">হোল্ডিং ট্যাক্স, ট্রেড লাইসেন্স, মিউটেশন বা প্রাণী কল্যাণ ট্র্যাকিং নম্বর দিন:</p>
+          <form id="tracker-form" class="tracker-form">
+            <label for="tracker-input" class="sr-only">Application Tracking ID</label>
+            <input id="tracker-input" class="tracker-input" type="text" value="DNCC-2026-84921" />
+            <button type="submit" class="btn btn-sm" style="background:#facc15;color:#0f172a;font-weight:700" data-i18n="tracker_btn">যাচাই করুন</button>
+          </form>
+          <div class="quick-chips" style="margin-top:10px">
+            <button type="button" class="chip-btn" data-track-sample="DNCC-2026-84921">DNCC-2026-84921 (Tax)</button>
+            <button type="button" class="chip-btn" data-track-sample="DNCC-AW-2026-48120">DNCC-AW-2026-48120 (Animal Welfare)</button>
+          </div>
+          <div id="tracker-output" class="tracker-result" aria-live="polite"></div>
+        </div>
+
+        <div id="app-animal-box-host"></div>
+      </section>
+
+      <!-- ================================================================
+           TAB 5: INTERACTIVE AUTOMATED QA TEST LAB
+           ================================================================ -->
+      <section class="app-view" data-app-view="qa" aria-label="Interactive Automated QA Test Lab">
+        <div class="card-panel">
+          <div class="qa-summary-bar">
+            <div>
+              <h2 style="margin:0 0 4px;font-size:1.25rem" data-app-label="qa_title">অটোমেটেড ফিচার ও সার্চ QA টেস্ট ল্যাব</h2>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-700)" id="qa-summary-text">এক ক্লিকে সকল ১৪টি নতুন নাগরিক সার্চ, Banglish, টাইপো, DSCC গার্ড, ট্র্যাকিং ও অ্যাক্সেসিবিলিটি টেস্ট চালান।</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" id="btn-run-qa" class="btn btn-primary" data-app-label="qa_run_btn">▶ সকল টেস্ট চালান</button>
+              <button type="button" id="btn-export-qa" class="btn btn-secondary btn-sm" data-app-label="qa_copy_btn">রিপোর্ট কপি করুন</button>
+            </div>
+          </div>
+
+          <div id="qa-results-list" class="qa-test-list" style="margin-top:16px"></div>
+        </div>
+
+        <div class="card-panel">
+          <h3 style="margin:0 0 6px;font-size:1.1rem" data-app-label="qa_demo_title">এক-ক্লিক লাইভ ডেমো সিনারিও (ক্লিক করলেই সরাসরি অ্যাপে টেস্ট হবে)</h3>
+          <p style="margin:0 0 14px;font-size:0.85rem;color:var(--ink-600)" data-app-label="qa_demo_sub">যেকোনো নাগরিক প্রশ্নে ক্লিক করুন—অ্যাপ স্বয়ংক্রিয়ভাবে সঠিক ট্যাবে গিয়ে লাইভ ফলাফল দেখাবে।</p>
+          <div id="qa-scenarios-grid" class="qa-scenarios-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile App Bottom Navigation Bar -->
+  <nav class="app-bottom-nav" aria-label="Mobile App Navigation">
+    <button type="button" class="app-bottom-btn active" data-app-tab="search">
+      <span class="b-ico" aria-hidden="true">🔍</span>
+      <span data-app-label="mob_search">সার্চ</span>
+    </button>
+    <button type="button" class="app-bottom-btn" data-app-tab="wards">
+      <span class="b-ico" aria-hidden="true">📍</span>
+      <span data-app-label="mob_wards">ওয়ার্ড</span>
+    </button>
+    <button type="button" class="app-bottom-btn" data-app-tab="services">
+      <span class="b-ico" aria-hidden="true">🧾</span>
+      <span data-app-label="mob_services">সেবা/ফি</span>
+    </button>
+    <button type="button" class="app-bottom-btn" data-app-tab="track">
+      <span class="b-ico" aria-hidden="true">🐾</span>
+      <span data-app-label="mob_track">ট্র্যাক</span>
+    </button>
+    <button type="button" class="app-bottom-btn" data-app-tab="qa">
+      <span class="b-ico" aria-hidden="true">🧪</span>
+      <span data-app-label="mob_qa">টেস্ট ল্যাব</span>
+    </button>
+  </nav>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="app-shell.js"></script>
+</body>
+</html>

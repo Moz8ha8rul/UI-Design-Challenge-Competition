@@ -1,0 +1,19 @@
+{
+  "name": "DNCC Smart Citizen App — Dhaka North Civic Hub",
+  "short_name": "DNCC App",
+  "description": "Installable bilingual Dhaka North City Corporation citizen app with unified Banglish/fuzzy search, 54-ward & DSCC router, voice search, live tracker, animal welfare reporting, and QA test lab.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#064e3b",
+  "theme_color": "#006a4e",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
