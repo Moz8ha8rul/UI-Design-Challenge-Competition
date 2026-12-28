@@ -66,6 +66,13 @@
         </nav>
 
         <div class="header-actions">
+          <button type="button" class="header-search-btn" data-open-global-search aria-label="Search all Dhaka civic data" data-i18n-title="search_header_btn" title="সকল তথ্য খুঁজুন">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <kbd class="kbd-hint">Ctrl K</kbd>
+          </button>
           <a href="tel:16106" class="hotline-pill">☎ <span data-i18n="hotline_short">১৬১০৬</span></a>
           <a href="login.html" class="btn btn-primary btn-sm header-login-desktop" data-i18n="citizen_login">নাগরিক লগইন</a>
           <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">☰</button>
@@ -102,7 +109,30 @@
         <div>
           <div class="hero-eyebrow">ডিজিটাল ই-রেভিনিউ · Citizen Services Hub</div>
           <h1 class="hero-title" style="font-size:clamp(1.65rem,2.8vw,2.35rem)" data-i18n="inner_title">নাগরিক সেবাসমূহ ও ই-রেভিনিউ হাব</h1>
-          <p class="hero-subtitle" style="margin-bottom:0" data-i18n="inner_sub">হোল্ডিং ট্যাক্স পরিশোধ, ট্রেড লাইসেন্স নবায়ন এবং জন্ম-মৃত্যু নিবন্ধনের অনলাইন সেবা, নির্ধারিত ফি ও আবেদনের অবস্থান যাচাই করুন।</p>
+          <p class="hero-subtitle" style="margin-bottom:18px" data-i18n="inner_sub">হোল্ডিং ট্যাক্স পরিশোধ, ট্রেড লাইসেন্স নবায়ন এবং জন্ম-মৃত্যু নিবন্ধনের অনলাইন সেবা, নির্ধারিত ফি ও আবেদনের অবস্থান যাচাই করুন।</p>
+
+          <div class="services-search-wrap hero-search-wrap">
+            <form class="hero-search-form" role="search">
+              <svg class="hero-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <label for="services-search-input" class="sr-only">Search all services, fees, documents, wards, and FAQs</label>
+              <input id="services-search-input" class="hero-search-input" type="search" autocomplete="off" data-i18n-placeholder="services_search_placeholder" placeholder="সকল সেবা, সিটিজেন চার্টার ফি, কাগজপত্র, এলাকা বা প্রশ্ন খুঁজুন..." />
+              <div class="hero-search-actions">
+                <button type="button" id="services-voice-btn" class="voice-btn" aria-pressed="false" aria-label="Voice Search" data-i18n-title="search_voice_title" title="কণ্ঠে অনুসন্ধান করুন (বাংলা / ইংরেজি)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                </button>
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="search_btn">খুঁজুন</button>
+              </div>
+            </form>
+            <div id="services-search-status" class="search-live-status hero-live-status" aria-live="polite"></div>
+            <div id="services-search-dropdown" class="search-results-dropdown" aria-label="Services hub search results"></div>
+          </div>
         </div>
 
         <div class="tracker-widget">
@@ -184,7 +214,13 @@
 
           <!-- Citizen Charter Official SLA Table -->
           <div class="card-panel">
-            <h2 style="margin:0;font-size:1.2rem" data-i18n="sla_title">সিটিজেন চার্টার — নির্ধারিত ফি ও সময়সীমা</h2>
+            <div class="sla-header-row">
+              <h2 style="margin:0;font-size:1.2rem" data-i18n="sla_title">সিটিজেন চার্টার — নির্ধারিত ফি ও সময়সীমা</h2>
+              <div class="sla-filter-wrap">
+                <label for="sla-search-input" class="sr-only">Filter Citizen Charter table</label>
+                <input id="sla-search-input" class="form-input" type="search" data-i18n-placeholder="sla_search_placeholder" placeholder="সেবা, ফি বা কর্মকর্তার নাম দিয়ে ফিল্টার করুন..." />
+              </div>
+            </div>
             <div class="table-wrap">
               <table class="sla-table">
                 <thead>

@@ -23,8 +23,17 @@ window.DNCC_DATA = {
       hero_eyebrow: "ডিজিটাল নাগরিক পোর্টাল · ১০টি অঞ্চল · ৫৪টি ওয়ার্ড",
       hero_title: "ঢাকা উত্তরের সকল নাগরিক সেবা, এখন এক জায়গায়",
       hero_sub: "হোল্ডিং ট্যাক্স পরিশোধ, ট্রেড লাইসেন্স নবায়ন, জন্ম নিবন্ধন ও জরুরি অভিযোগ দাখিল করুন দ্রুত, নিরাপদে এবং স্বচ্ছভাবে।",
-      search_placeholder: "কী সেবা খুঁজছেন? যেমন: হোল্ডিং ট্যাক্স, ট্রেড লাইসেন্স, ডেঙ্গু, ওয়ার্ড...",
+      search_placeholder: "যেকোনো সেবা, এলাকা, ওয়ার্ড, ফি, হটলাইন, নোটিশ বা ট্র্যাকিং নম্বর খুঁজুন...",
       search_btn: "খুঁজুন",
+      search_voice_title: "কণ্ঠে অনুসন্ধান করুন (বাংলা / ইংরেজি)",
+      search_header_btn: "সকল তথ্য খুঁজুন",
+      search_modal_title: "ঢাকা নাগরিক সকল তথ্য অনুসন্ধান (সেবা, ওয়ার্ড, হটলাইন, নোটিশ ও ফি)",
+      search_modal_placeholder: "লিখুন বা বলুন: বনানী, মিরপুর-১০, হোল্ডিং ট্যাক্স, নামজারী, ৯৯৯, ডেঙ্গু, DNCC-2026-84921...",
+      notice_search_placeholder: "নোটিশ, ই-জিপি দরপত্র বা আদেশ খুঁজুন...",
+      zone_area_label: "এলাকা বা ওয়ার্ডের নাম লিখুন (যেমন: বনানী, মিরপুর-১০, ওয়ার্ড ১৮, ধানমন্ডি)",
+      zone_area_placeholder: "এলাকার নাম লিখুন (বাংলা / English / Banglish)...",
+      services_search_placeholder: "সকল সেবা, সিটিজেন চার্টার ফি, কাগজপত্র, এলাকা বা প্রশ্ন খুঁজুন...",
+      sla_search_placeholder: "সেবা, ফি বা কর্মকর্তার নাম দিয়ে ফিল্টার করুন...",
       popular_label: "জনপ্রিয়:",
       chip_tax: "হোল্ডিং ট্যাক্স",
       chip_trade: "ট্রেড লাইসেন্স",
@@ -191,8 +200,17 @@ window.DNCC_DATA = {
       hero_eyebrow: "Digital Citizen Portal · 10 Zones · 54 Wards",
       hero_title: "All Dhaka North Citizen Services, Now in One Place",
       hero_sub: "Pay holding tax, renew trade licenses, apply for birth registration, and submit civic grievances quickly, transparently, and securely.",
-      search_placeholder: "What service do you need? e.g. Holding Tax, Trade License, Dengue, Ward...",
+      search_placeholder: "Search any service, area, ward, fee, hotline, notice, or tracking ID...",
       search_btn: "Search",
+      search_voice_title: "Voice Search (Bangla / English)",
+      search_header_btn: "Search All Data",
+      search_modal_title: "Search All Dhaka Civic Data (Services, Wards, Hotlines, Notices & Fees)",
+      search_modal_placeholder: "Type or speak: Banani, Mirpur-10, jonmo nibondhon, 999, dengue, DNCC-2026-84921...",
+      notice_search_placeholder: "Filter notices, e-GP tenders, or orders...",
+      zone_area_label: "Type your neighborhood or ward (e.g. Banani, Mirpur-10, Ward 18, Dhanmondi)",
+      zone_area_placeholder: "Type area name (English / Bangla / Banglish)...",
+      services_search_placeholder: "Search all services, Citizen Charter fees, documents, wards, or FAQs...",
+      sla_search_placeholder: "Filter by service, fee, SLA, or officer...",
       popular_label: "Popular:",
       chip_tax: "Holding Tax",
       chip_trade: "Trade License",
@@ -495,8 +513,174 @@ window.DNCC_DATA = {
         bn: "ডিএনসিসি পুষ্প মেলা এবং শীতকালীন পিঠা উৎসব ২০২৬ উদযাপন ও অংশগ্রহণ সংক্রান্ত সংবাদ বিজ্ঞপ্তি",
         en: "DNCC Flower Fair & Winter Pitha Festival 2026 Schedule and Citizen Participation"
       }
+    },
+    {
+      cat: "notice",
+      day: { bn: "২১", en: "21" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "১০% রিবেট", en: "10% Rebate" },
+      tagClass: "status-online",
+      title: {
+        bn: "অর্থবছর ২০২৬–২৭ এর হোল্ডিং ট্যাক্স অনলাইনে পরিশোধে ১০% রিবেট ও ই-রেভিনিউ সনদ সংক্রান্ত গণবিজ্ঞপ্তি",
+        en: "Public Notice: 10% Early-Payment Rebate on FY 2026–27 Holding Tax via DNCC e-Revenue"
+      }
+    },
+    {
+      cat: "tender",
+      day: { bn: "১৯", en: "19" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "ই-জিপি দরপত্র", en: "e-GP Tender" },
+      tagClass: "status-online",
+      title: {
+        bn: "অঞ্চল-৩ (গুলশান-বনানী) ও অঞ্চল-৫ (মোহাম্মদপুর) স্মার্ট বর্জ্য এসটিএস (STS) নির্মাণ ই-দরপত্র (IFT-2026/109)",
+        en: "e-GP Tender for Smart Secondary Transfer Station (STS) Waste Units in Zones 3 & 5 (IFT-2026/109)"
+      }
+    },
+    {
+      cat: "order",
+      day: { bn: "১৮", en: "18" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "স্বাস্থ্য ও মশক", en: "Health & Fogging" },
+      tagClass: "status-alert",
+      title: {
+        bn: "৫৪টি ওয়ার্ডে সকাল লার্ভিসাইডিং ও বিকাল ফগিং কার্যক্রম এবং বিনামূল্যে ডেঙ্গু পরীক্ষা কেন্দ্রের সময়সূচি",
+        en: "Directive: Morning Larviciding, Afternoon Fogging & Free Dengue Testing Centers Across 54 Wards"
+      }
     }
   ],
+
+  neighborhoods: [
+    { zoneId: 1, wardBn: "ওয়ার্ড ১", wardEn: "Ward 1", bn: "উত্তরা (সেক্টর ১–৯ ও বিমানবন্দর)", en: "Uttara (Sectors 1–9 & Airport)", aliases: "uttara sector 1 2 3 4 5 6 7 8 9 airport bimanbondor azampur jashimuddin rajlakshmi house building উত্তরা আজমপুর জসীমউদ্দীন রাজলক্ষ্মী বিমানবন্দর" },
+    { zoneId: 1, wardBn: "ওয়ার্ড ১৭", wardEn: "Ward 17", bn: "খিলক্ষেত, নিকুঞ্জ ১ ও ২, জোয়ারসাহারা ও কুড়িল", en: "Khilkhet, Nikunja 1 & 2, Joar Sahara & Kuril", aliases: "khilkhet nikunja kuril joarsahara le meridien খিলক্ষেত নিকুঞ্জ কুড়িল জোয়ারসাহারা" },
+    { zoneId: 2, wardBn: "ওয়ার্ড ২, ৩, ৫, ৬", wardEn: "Wards 2, 3, 5, 6", bn: "পল্লবী, মিরপুর ১১, মিরপুর ১২ ও রূপনগর", en: "Pallabi, Mirpur 11, Mirpur 12 & Rupnagar", aliases: "pallabi mirpur 11 12 rupnagar kalshi duaripara পল্লবী মিরপুর ১১ ১২ রূপনগর কালশী" },
+    { zoneId: 2, wardBn: "ওয়ার্ড ৪, ৭, ৮, ১৫", wardEn: "Wards 4, 7, 8, 15", bn: "মিরপুর ২, মিরপুর ৬, মিরপুর ১৪, ভাসানটেক ও মানিকদী", en: "Mirpur 2, Mirpur 6, Mirpur 14, Bhashantek & Manikdi", aliases: "mirpur 2 6 14 stadium bhashantek manikdi matikata cantonment মিরপুর ২ ৬ ১৪ স্টেডিয়াম ভাসানটেক মাটিকাটা" },
+    { zoneId: 3, wardBn: "ওয়ার্ড ১৮ ও ১৯", wardEn: "Wards 18 & 19", bn: "গুলশান ১ ও ২, বনানী, বারিধারা ও শাহজাদপুর", en: "Gulshan 1 & 2, Banani, Baridhara & Shahjadpur", aliases: "gulshan banani baridhara shahjadpur kalachandpur nadda গুলশান বনানী বারিধারা শাহজাদপুর কালাচাঁদপুর নদ্দা" },
+    { zoneId: 3, wardBn: "ওয়ার্ড ২০, ২১, ২২", wardEn: "Wards 20, 21, 22", bn: "মহাখালী, নিকেতন, মধ্য বাড্ডা ও উত্তর বাড্ডা", en: "Mohakhali, Niketan, Middle Badda & North Badda", aliases: "mohakhali niketan badda korail wireless gate মহাখালী নিকেতন বাড্ডা কড়াইল" },
+    { zoneId: 3, wardBn: "ওয়ার্ড ২৩, ২৪, ২৫, ৩৫, ৩৬", wardEn: "Wards 23, 24, 25, 35, 36", bn: "তেজগাঁও, নাখালপাড়া, মগবাজার, রামপুরা ও খিলগাঁও (উত্তর)", en: "Tejgaon, Nakhalpara, Moghbazar, Rampura & North Khilgaon", aliases: "tejgaon nakhalpara moghbazar rampura hatirjheel modhubag তেজগাঁও নাখালপাড়া মগবাজার রামপুরা হাতিরঝিল" },
+    { zoneId: 4, wardBn: "ওয়ার্ড ৯, ১০, ১১, ১২", wardEn: "Wards 9, 10, 11, 12", bn: "মিরপুর ১, গাবতলী, কল্যাণপুর, পাইকপাড়া ও আহমেদনগর", en: "Mirpur 1, Gabtoli, Kallyanpur, Paikpara & Ahmednagar", aliases: "mirpur 1 gabtoli kallyanpur paikpara ahmednagar mazar road মিরপুর ১ গাবতলী কল্যাণপুর পাইকপাড়া মাজার রোড" },
+    { zoneId: 4, wardBn: "ওয়ার্ড ১৩, ১৪, ১৬", wardEn: "Wards 13, 14, 16", bn: "মিরপুর ১০, শেওড়াপাড়া, কাজীপাড়া, কাফরুল ও ইব্রাহিমপুর", en: "Mirpur 10, Shewrapara, Kazipara, Kafrul & Ibrahimpur", aliases: "mirpur 10 shewrapara kazipara kafrul ibrahimpur pirerbag monipur মিরপুর ১০ শেওড়াপাড়া কাজীপাড়া কাফরুল পীরেরবাগ মনিপুর" },
+    { zoneId: 5, wardBn: "ওয়ার্ড ২৬, ২৭, ২৮", wardEn: "Wards 26, 27, 28", bn: "কারওয়ান বাজার, ফার্মগেট, শেরেবাংলা নগর ও আগারগাঁও", en: "Karwan Bazar, Farmgate, Sher-e-Bangla Nagar & Agargaon", aliases: "karwan bazar farmgate agargaon sher e bangla nagar bijoy sarani tejturi bazar indira road কারওয়ান বাজার ফার্মগেট আগারগাঁও শেরেবাংলা নগর" },
+    { zoneId: 5, wardBn: "ওয়ার্ড ২৯, ৩০, ৩১, ৩২, ৩৩, ৩৪", wardEn: "Wards 29–34", bn: "মোহাম্মদপুর, লালমাটিয়া, আদাবর, শ্যামলী, বসিলা ও রায়েরবাজার", en: "Mohammadpur, Lalmatia, Adabor, Shyamoli, Bosila & Rayerbazar", aliases: "mohammadpur lalmatia adabor shyamoli bosila rayerbazar tajmahal road japan garden city asad gate মোহাম্মদপুর লালমাটিয়া আদাবর শ্যামলী বসিলা রায়েরবাজার" },
+    { zoneId: 6, wardBn: "ওয়ার্ড ৫১, ৫২, ৫৩, ৫৪", wardEn: "Wards 51–54", bn: "উত্তরা সেক্টর ১০–১৪, দিয়াবাড়ি, কামারপাড়া ও তুরাগ", en: "Uttara Sectors 10–14, Diabari, Kamarpara & Turag", aliases: "uttara sector 10 11 12 13 14 diabari kamarpara turag metro depot উত্তরা দিয়াবাড়ি কামারপাড়া তুরাগ" },
+    { zoneId: 7, wardBn: "ওয়ার্ড ৪৭, ৪৮, ৪৯, ৫০", wardEn: "Wards 47–50", bn: "দক্ষিণখান, আশকোনা, কাওলা ও প্রেমবাগান", en: "Dakshinkhan, Ashkona, Kawla & Prembagan", aliases: "dakshinkhan ashkona kawla hajj camp দক্ষিণখান আশকোনা কাওলা" },
+    { zoneId: 8, wardBn: "ওয়ার্ড ৪৪, ৪৫, ৪৬", wardEn: "Wards 44–46", bn: "উত্তরখান, মাজার রোড ও মাষ্টারপাড়া", en: "Uttarkhan, Mazar Road & Masterpara", aliases: "uttarkhan masterpara dobadiya উত্তরখান মাষ্টারপাড়া" },
+    { zoneId: 9, wardBn: "ওয়ার্ড ৩৯, ৪০, ৪৩", wardEn: "Wards 39, 40, 43", bn: "ভাটারা, বসুন্ধরা আবাসিক এলাকা, নতুন বাজার ও নূরেরচালা", en: "Vatara, Bashundhara R/A, Natun Bazar & Nurerchala", aliases: "vatara bashundhara natun bazar nurerchala 300 feet kuratoli ভাটারা বসুন্ধরা নতুন বাজার নূরেরচালা" },
+    { zoneId: 10, wardBn: "ওয়ার্ড ৩৭, ৩৮, ৪১, ৪২", wardEn: "Wards 37, 38, 41, 42", bn: "সাতারকুল, আফতাবনগর, দক্ষিণ বাড্ডা ও বেরাইদ", en: "Satarkul, Aftabnagar, South Badda & Beraid", aliases: "satarkul aftabnagar beraid merul badda banasree north সাতারকুল আফতাবনগর মেরুল বাড্ডা বেরাইদ" }
+  ],
+
+  dsccAreas: [
+    { bn: "ধানমন্ডি", en: "Dhanmondi", aliases: "dhanmondi jigatola satmasjid road shankar ধানমন্ডি ঝিগাতলা শংকর" },
+    { bn: "মতিঝিল ও দিলকুশা", en: "Motijheel & Dilkusha", aliases: "motijheel dilkusha fakirapool arambagh মতিঝিল দিলকুশা ফকিরাপুল" },
+    { bn: "পুরান ঢাকা (লালবাগ, চকবাজার, ওয়ারী, সূত্রাপুর, সদরঘাট)", en: "Old Dhaka (Lalbagh, Chawkbazar, Wari, Sutrapur, Sadarghat)", aliases: "old dhaka puran dhaka lalbagh chawkbazar wari sutrapur sadarghat bangshal kotwali gendaria narinda পুরান ঢাকা লালবাগ চকবাজার ওয়ারী সূত্রাপুর সদরঘাট বংশাল" },
+    { bn: "শাহবাগ, নিউ মার্কেট, আজিমপুর ও এলিফ্যান্ট রোড", en: "Shahbagh, New Market, Azimpur & Elephant Road", aliases: "shahbagh new market azimpur elephant road nilkhet science lab katabon शाहবাগ শাহবাগ নিউ মার্কেট আজিমপুর এলিফ্যান্ট রোড নীলক্ষেত সায়েন্স ল্যাব" },
+    { bn: "পল্টন, গুলিস্তান, কাকরাইল, শান্তিনগর ও মালিবাগ (দক্ষিণ)", en: "Paltan, Gulistan, Kakrail, Shantinagar & South Malibagh", aliases: "paltan gulistan kakrail shantinagar malibagh ramna eskaton siddheshwari পল্টন গুলিস্তান কাকরাইল শান্তিনগর রমনা ইস্কাটন" },
+    { bn: "যাত্রাবাড়ী, খিলগাঁও (দক্ষিণ), মুগদা, সবুজবাগ ও ডেমরা", en: "Jatrabari, Khilgaon, Mugda, Sabujbagh & Demra", aliases: "jatrabari sayedabad mugda sabujbagh demra bashabo goran shahjahanpur যাত্রাবাড়ী সায়েদাবাদ মুগদা সবুজবাগ ডেমরা বাসাবো গোড়ান" },
+    { bn: "কলাবাগান, পান্থপথ (দক্ষিণ), হাজারীবাগ ও কামরাঙ্গীরচর", en: "Kalabagan, Hazaribagh & Kamrangirchar", aliases: "kalabagan green road hazaribagh kamrangirchar কলাবাগান গ্রিন রোড হাজারীবাগ কামরাঙ্গীরচর" }
+  ],
+
+  facilities: [
+    {
+      id: "fac-dengue-hosp",
+      kind: "health",
+      zoneId: 3,
+      href: "services.html#other",
+      badge: { bn: "বিনামূল্যে পরীক্ষা", en: "Free Screening" },
+      title: { bn: "ডিএনসিসি ডেডিকেটেড কোভিড ও ডেঙ্গু হাসপাতাল (মহাখালী)", en: "DNCC Dedicated Dengue & Urban Hospital (Mohakhali)" },
+      desc: { bn: "মহাখালী · প্রতিদিন সকাল ৮টা–দুপুর ২টা বিনামূল্যে ডেঙ্গু NS1 পরীক্ষা ও ২৪/৭ জরুরি সেবা।", en: "Mohakhali · Free Dengue NS1 testing daily 8 AM–2 PM and 24/7 emergency fever care." },
+      keywords: "dengue test hospital mohakhali fever ns1 free clinic ডেঙ্গু পরীক্ষা হাসপাতাল মহাখালী জ্বর ক্লিনিক"
+    },
+    {
+      id: "fac-fogging",
+      kind: "health",
+      zoneId: 1,
+      href: "#notices",
+      badge: { bn: "দৈনিক সময়সূচি", en: "Daily Schedule" },
+      title: { bn: "ওয়ার্ডভিত্তিক মশক নিধন (লার্ভিসাইডিং ও ফগিং সময়সূচি)", en: "Ward-Wise Mosquito Control (Larviciding & Fogging Schedule)" },
+      desc: { bn: "সকল ৫৪টি ওয়ার্ড · সকাল ৮:০০–১১:৩০ লার্ভিসাইডিং এবং বিকাল ৪:০০–৬:৩০ ফগিং। অভিযোগ: ১৬১০৬।", en: "All 54 Wards · Morning 8:00–11:30 AM larviciding & afternoon 4:00–6:30 PM fogging. Report missed lanes: 16106." },
+      keywords: "mosquito fogging larvicide mosha moshok spray schedule মশা মশক ফগিং স্প্রে সময়সূচি"
+    },
+    {
+      id: "fac-graveyard-banani",
+      kind: "graveyard",
+      zoneId: 3,
+      href: "services.html#other",
+      badge: { bn: "স্মার্ট কবরস্থান", en: "Smart Graveyard" },
+      title: { bn: "বনানী, মিরপুর শহীদ বুদ্ধিজীবী, উত্তরা ৪/১২ ও রায়েরবাজার কবরস্থান", en: "Banani, Mirpur Martyred Intellectuals, Uttara Sec-4/12 & Rayerbazar Graveyards" },
+      desc: { bn: "ডিজিটাল দাফন নিবন্ধন, কিউআর সনদ, কবর সংরক্ষণ তথ্য ও স্মার্ট গ্র্যাভইয়ার্ড অ্যাপ।", en: "Digital burial registration, QR certificates, grave plot lookup & DNCC Smart Graveyard registry." },
+      keywords: "graveyard burial kobor koborosthan dafon banani mirpur rayerbazar uttara কবর কবরস্থান দাফন বনানী মিরপুর রায়েরবাজার উত্তরা"
+    },
+    {
+      id: "fac-community-hall",
+      kind: "hall",
+      zoneId: 1,
+      href: "services.html#other",
+      badge: { bn: "অনলাইন বুকিং", en: "Online Booking" },
+      title: { bn: "উত্তরা, মোহাম্মদপুর ও মিরপুর ডিএনসিসি কমিউনিটি সেন্টার", en: "Uttara, Mohammadpur & Mirpur DNCC Community Centers" },
+      desc: { bn: "হালনাগাদ সরকারি ভাড়ার তালিকা, বিয়ের/সামাজিক অনুষ্ঠানের তারিখ যাচাই ও অনলাইন রিজার্ভেশন।", en: "Updated official rental tariff, wedding/event date availability, and online hall reservation." },
+      keywords: "community center hall booking bhara rate chart uttara mohammadpur mirpur কমিউনিটি সেন্টার হল বুকিং ভাড়া উত্তরা মোহাম্মদপুর মিরপুর"
+    },
+    {
+      id: "fac-heat-cooling",
+      kind: "health",
+      zoneId: 5,
+      href: "#zones",
+      badge: { bn: "তাপদাহ সতর্কতা", en: "Heat Advisory" },
+      title: { bn: "ডিএনসিসি বিশুদ্ধ খাবার পানি ও হিট-স্ট্রোক কুলিং পয়েন্ট (৫৪ ওয়ার্ড)", en: "DNCC Clean Drinking Water & Heat-Stroke Cooling Points (54 Wards)" },
+      desc: { bn: "ফার্মগেট, মিরপুর-১০, উত্তরা আজমপুর, মহাখালী ও বাড্ডা মোড়ে বিনামূল্যে শীতল পানি ও প্রাথমিক সেবা।", en: "Free chilled drinking water, shade points & heat-stroke first aid at Farmgate, Mirpur-10, Azampur, Mohakhali & Badda." },
+      keywords: "heat stroke aqi air quality water cooling shade গরমের তাপদাহ বায়ু মান পানি কুলিং"
+    },
+    {
+      id: "fac-vet-rescue",
+      kind: "animal",
+      zoneId: 3,
+      href: "services.html#animal-welfare",
+      badge: { bn: "২৪/৭ প্রাণী কল্যাণ", en: "24/7 Animal Care" },
+      title: { bn: "ডিএনসিসি ভেটেরিনারি ক্লিনিক, জলাতঙ্ক টিকা ও পথপ্রাণী রেসকিউ সেল", en: "DNCC Veterinary Clinic, Anti-Rabies Vaccination & Stray Rescue Cell" },
+      desc: { bn: "নির্যাতিত বা আহত পথকুকুর/বিড়াল উদ্ধার, বিনামূল্যে জলাতঙ্ক (Anti-Rabies) টিকা ও মানবিক বন্ধ্যাকরণ (CNVR)।", en: "Rescue for injured or abused stray dogs/cats, free Anti-Rabies vaccination, and humane CNVR sterilization." },
+      keywords: "dog cat stray animal vet rabies vaccination cnvr rescue abuse kukur biral কুকুর বিড়াল পথপ্রাণী জলাতঙ্ক টিকা রেসকিউ নির্যাতন"
+    }
+  ],
+
+  synonyms: {
+    "jonmo": ["birth", "জন্ম", "bdris"],
+    "nibondhon": ["registration", "নিবন্ধন", "birth", "death"],
+    "mrittu": ["death", "মৃত্যু", "সনদ"],
+    "namjari": ["mutation", "নামজারী", "holding"],
+    "kor": ["tax", "কর", "holding", "rebate"],
+    "bokea": ["dues", "বকেয়া", "tax"],
+    "ribet": ["rebate", "রিবেট", "10%"],
+    "byabsha": ["trade", "business", "ট্রেড", "লাইসেন্স"],
+    "dokan": ["trade", "shop", "ট্রেড", "লাইসেন্স"],
+    "moyla": ["waste", "garbage", "বর্জ্য", "sts"],
+    "aborjona": ["waste", "বর্জ্য"],
+    "mosha": ["mosquito", "dengue", "fogging", "মশা", "মশক", "ডেঙ্গু"],
+    "moshok": ["mosquito", "fogging", "মশক", "ডেঙ্গু"],
+    "kukur": ["dog", "stray", "animal", "rabies", "কুকুর", "পথপ্রাণী"],
+    "biral": ["cat", "stray", "animal", "বিড়াল", "পথপ্রাণী"],
+    "prani": ["animal", "welfare", "প্রাণী", "পথপ্রাণী"],
+    "marche": ["abuse", "beating", "নির্যাতন", "animal"],
+    "kobor": ["graveyard", "burial", "কবর", "কবরস্থান"],
+    "koborosthan": ["graveyard", "কবরস্থান"],
+    "dafon": ["burial", "দাফন", "graveyard"],
+    "rasta": ["road", "digging", "streetlight", "রাস্তা", "সড়ক"],
+    "bati": ["streetlight", "led", "সড়কবাতি"],
+    "ovijog": ["grs", "grievance", "complaint", "অভিযোগ"],
+    "complain": ["grs", "grievance", "complaint", "অভিযোগ"],
+    "agun": ["fire", "102", "ফায়ার"],
+    "pulish": ["police", "999", "জরুরি"],
+    "police": ["999", "emergency", "জরুরি"],
+    "ambulance": ["999", "emergency", "hospital", "জরুরি"],
+    "bhara": ["rental", "rate", "community", "ভাড়া", "কমিউনিটি"],
+    "dorpotro": ["tender", "e-gp", "দরপত্র"],
+    "dudok": ["acc", "106", "দুদক", "corruption"],
+    "bribe": ["106", "acc", "দুদক", "integrity"],
+    "bhumi": ["land", "16122", "ভূমি"],
+    "bidyut": ["electricity", "16999", "বিদ্যুৎ"],
+    "current": ["electricity", "16999", "বিদ্যুৎ"],
+    "shishu": ["child", "1098", "109", "শিশু", "ভিটামিন"],
+    "nari": ["women", "109", "নারী"],
+    "tika": ["vaccination", "vitamin", "rabies", "টিকা", "ভিটামিন"]
+  },
 
   zones: [
     { id: 1, bn: "অঞ্চল-১ (উত্তরা)", en: "Zone 1 (Uttara)", wards: "ওয়ার্ড ১, ১৭", wardsEn: "Wards 1, 17", office: "আঞ্চলিক কার্যালয়, সেক্টর-৬, উত্তরা, ঢাকা", officeEn: "Regional Office, Sector 6, Uttara, Dhaka", phone: "০২-৪৮৯৫২২১০" },

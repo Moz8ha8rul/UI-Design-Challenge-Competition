@@ -10,6 +10,9 @@
     highContrast: localStorage.getItem("dncc_hc") === "1",
     readingGuide: false,
     noticeTab: "all",
+    noticeQuery: "",
+    slaQuery: "",
+    zoneAreaQuery: "",
     innerCat: (window.location.hash || "#tax").replace("#", "") || "tax"
   };
 
@@ -220,6 +223,9 @@
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
       el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
     });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
+    });
   }
 
   function renderServicesGrid() {
@@ -243,30 +249,427 @@
     `).join("");
   }
 
+  /* ================= UNIFIED DHAKA SEARCH ENGINE HELPERS ================= */
+  const BN_DIGITS = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+  const RECENT_SEARCH_KEY = "dncc_recent_searches";
+  const activeSearchRefreshers = [];
+
+  function bnToEnDigits(str) {
+    return String(str || "").replace(/[০-৯]/g, (d) => BN_DIGITS[d] || d);
+  }
+
+  function normalizeSearchText(str) {
+    return bnToEnDigits(str)
+      .toLowerCase()
+      .replace(/[.,/#!$%^&*;:{}=_`~()'"?।–—-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function isWithinEditDistance1(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, edits = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      edits++;
+      if (edits > 1) return false;
+      if (a.length > b.length) i++;
+      else if (b.length > a.length) j++;
+      else { i++; j++; }
+    }
+    if (i < a.length || j < b.length) edits++;
+    return edits <= 1;
+  }
+
+  function getQueryTokenGroups(rawQuery) {
+    const norm = normalizeSearchText(rawQuery);
+    if (!norm) return [];
+    const syn = DATA.synonyms || {};
+    return norm.split(" ").filter(Boolean).map((tok) => {
+      const variants = new Set([tok]);
+      if (syn[tok]) syn[tok].forEach((v) => variants.add(normalizeSearchText(v)));
+      Object.keys(syn).forEach((k) => {
+        if (tok.length >= 4 && (k.startsWith(tok) || isWithinEditDistance1(tok, k))) {
+          variants.add(k);
+          syn[k].forEach((v) => variants.add(normalizeSearchText(v)));
+        }
+      });
+      return Array.from(variants).filter(Boolean);
+    });
+  }
+
+  function scoreSearchEntry(entry, rawQuery, tokenGroups) {
+    const normQ = normalizeSearchText(rawQuery);
+    if (!normQ) return 0;
+    const hay = entry._hay;
+    const titleHay = entry._titleHay;
+    const words = entry._words;
+    let score = 0;
+
+    if (titleHay.includes(normQ)) score += 90;
+    else if (hay.includes(normQ)) score += 45;
+
+    let matchedGroups = 0;
+    for (const group of tokenGroups) {
+      let bestGroupScore = 0;
+      for (const variant of group) {
+        if (titleHay.includes(variant)) {
+          bestGroupScore = Math.max(bestGroupScore, 36);
+        } else if (hay.includes(variant)) {
+          bestGroupScore = Math.max(bestGroupScore, 20);
+        } else if (variant.length >= 4) {
+          for (let w = 0; w < words.length; w++) {
+            const word = words[w];
+            if (word.length >= 4 && (word.startsWith(variant) || isWithinEditDistance1(variant, word))) {
+              bestGroupScore = Math.max(bestGroupScore, 14);
+              break;
+            }
+          }
+        }
+      }
+      if (bestGroupScore > 0) {
+        matchedGroups++;
+        score += bestGroupScore;
+      }
+    }
+
+    if (matchedGroups === 0) return 0;
+    if (matchedGroups === tokenGroups.length) score += 25;
+    else if (tokenGroups.length > 1 && matchedGroups < Math.ceil(tokenGroups.length * 0.6)) return 0;
+    return score + (entry.boost || 0);
+  }
+
+  function highlightText(text, rawQuery) {
+    const safe = escapeHtml(text || "");
+    const tokens = normalizeSearchText(rawQuery).split(" ").filter((t) => t.length >= 2);
+    if (!tokens.length) return safe;
+    const escaped = tokens.map((tok) => tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    try {
+      const re = new RegExp(`(${escaped.join("|")})`, "gi");
+      return safe.replace(re, '<mark class="search-hl">$1</mark>');
+    } catch {
+      return safe;
+    }
+  }
+
+  function getRecentSearches() {
+    try {
+      return JSON.parse(localStorage.getItem(RECENT_SEARCH_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveRecentSearch(q) {
+    const clean = String(q || "").trim();
+    if (clean.length < 2) return;
+    const list = getRecentSearches().filter((item) => item.toLowerCase() !== clean.toLowerCase());
+    list.unshift(clean);
+    try {
+      localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(list.slice(0, 5)));
+    } catch {}
+  }
+
+  function clearRecentSearches() {
+    try { localStorage.removeItem(RECENT_SEARCH_KEY); } catch {}
+  }
+
+  function detectTrackingQuery(rawQuery) {
+    const norm = bnToEnDigits(String(rawQuery || "").trim()).toUpperCase();
+    const m = norm.match(/^DNCC-(?:AW-)?\d{4}-\d{3,6}$/);
+    return m ? m[0] : null;
+  }
+
+  function detectDsccArea(rawQuery) {
+    const norm = normalizeSearchText(rawQuery);
+    if (!norm || norm.length < 3 || !DATA.dsccAreas) return null;
+    const tokens = norm.split(" ").filter((t) => t.length >= 3);
+    for (const area of DATA.dsccAreas) {
+      const hay = normalizeSearchText(`${area.bn} ${area.en} ${area.aliases}`);
+      if (hay.includes(norm)) return area;
+      const hayWords = hay.split(" ");
+      for (const tok of tokens) {
+        if (tok.length >= 4 && hayWords.some((w) => w === tok || (w.length >= 5 && isWithinEditDistance1(tok, w)))) {
+          return area;
+        }
+      }
+    }
+    return null;
+  }
+
+  let cachedUnifiedIndex = null;
+
+  function buildUnifiedIndex() {
+    if (cachedUnifiedIndex) return cachedUnifiedIndex;
+    const items = [];
+    const pushItem = (item) => {
+      const titleHay = normalizeSearchText(`${item.title.bn} ${item.title.en}`);
+      const hay = normalizeSearchText(`${item.title.bn} ${item.title.en} ${item.sub.bn} ${item.sub.en} ${item.keywords || ""}`);
+      items.push({
+        ...item,
+        _titleHay: titleHay,
+        _hay: hay,
+        _words: Array.from(new Set(hay.split(" ").filter(Boolean)))
+      });
+    };
+
+    // 1. Core Services + Animal Welfare Complaint Box
+    DATA.services.forEach((s) => {
+      pushItem({
+        id: `srv-${s.id}`,
+        domain: "service",
+        title: s.title,
+        sub: { bn: `${s.desc.bn} · ${s.sla.bn}`, en: `${s.desc.en} · ${s.sla.en}` },
+        badge: s.status,
+        badgeClass: s.statusClass || "status-online",
+        href: s.href,
+        cat: s.cat,
+        keywords: `${s.id} ${s.cat} ${s.sla.bn} ${s.sla.en}`,
+        boost: 10
+      });
+    });
+
+    pushItem({
+      id: "srv-animal-welfare-box",
+      domain: "service",
+      title: {
+        bn: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স (ভিডিও আপলোড)",
+        en: "Stray & Street Animal Welfare Complaint Box (Video Upload)"
+      },
+      sub: {
+        bn: "পথকুকুর, বিড়াল বা সড়কের প্রাণী মারধর/নির্যাতনের গোপন অভিযোগ ও ভিডিও প্রমাণ আপলোড (২–৬ ঘণ্টা)।",
+        en: "Report beating, hitting, or cruelty against stray dogs/cats with confidential video/photo upload (2–6 hrs)."
+      },
+      badge: { bn: "অভিযোগ বক্স", en: "Complaint Box" },
+      badgeClass: "status-alert",
+      href: "services.html#animal-welfare",
+      action: "open-animal",
+      keywords: "kukur biral dog cat stray animal abuse cruelty beating video upload কুকুর বিড়াল পথপ্রাণী নির্যাতন",
+      boost: 12
+    });
+
+    // 2. Sub-Services, Citizen Charter SLAs & Required Documents across all 5 inner categories
+    Object.keys(DATA.innerCategories).forEach((catKey) => {
+      const catObj = DATA.innerCategories[catKey];
+      catObj.cards.forEach((c, idx) => {
+        pushItem({
+          id: `sub-${catKey}-${idx}`,
+          domain: "service",
+          title: c.title,
+          sub: c.desc,
+          badge: c.badge,
+          badgeClass: "status-online",
+          href: `services.html#${catKey}`,
+          innerCat: catKey,
+          keywords: `${catKey} ${c.cta.bn} ${c.cta.en}`,
+          boost: 6
+        });
+      });
+
+      catObj.sla.forEach((r, idx) => {
+        pushItem({
+          id: `sla-${catKey}-${idx}`,
+          domain: "charter",
+          title: { bn: r.sBn, en: r.sEn },
+          sub: {
+            bn: `ফি: ${r.feeBn} · সময়সীমা: ${r.timeBn} · ${r.offBn}`,
+            en: `Fee: ${r.feeEn} · SLA: ${r.timeEn} · ${r.offEn}`
+          },
+          badge: { bn: "ফি ও সময়সীমা", en: "Fee & SLA" },
+          badgeClass: "status-info",
+          href: `services.html#${catKey}`,
+          innerCat: catKey,
+          keywords: `fee sla charter ${r.feeBn} ${r.feeEn} ${r.timeBn} ${r.timeEn} ${r.offBn} ${r.offEn} ফি সময়সীমা চার্টার`,
+          boost: 4
+        });
+      });
+
+      catObj.docs.forEach((d, idx) => {
+        pushItem({
+          id: `doc-${catKey}-${idx}`,
+          domain: "charter",
+          title: d,
+          sub: {
+            bn: `প্রয়োজনীয় কাগজপত্র · বিভাগ: ${catKey}`,
+            en: `Required Document · Category: ${catKey}`
+          },
+          badge: { bn: "কাগজপত্র", en: "Document" },
+          badgeClass: "status-amber",
+          href: `services.html#${catKey}`,
+          innerCat: catKey,
+          keywords: `document paper kagoj nid deed khatian certificate দলিল কাগজপত্র এনআইডি ${catKey}`
+        });
+      });
+    });
+
+    // 3. DNCC Zones 1–10 & Neighborhoods (54 Wards)
+    DATA.zones.forEach((z) => {
+      pushItem({
+        id: `zone-${z.id}`,
+        domain: "zone",
+        title: { bn: `${z.bn} (${z.wards})`, en: `${z.en} (${z.wardsEn})` },
+        sub: { bn: `${z.office} · ফোন: ${z.phone}`, en: `${z.officeEn} · Phone: ${z.phone}` },
+        badge: { bn: `অঞ্চল-${z.id}`, en: `Zone ${z.id}` },
+        badgeClass: "status-online",
+        href: `index.html?zone=${z.id}#zones`,
+        zoneId: z.id,
+        phone: z.phone,
+        keywords: `zone ${z.id} অঞ্চল ${z.id} ${z.wards} ${z.wardsEn} ${z.office} ${z.officeEn} ${z.phone}`,
+        boost: 8
+      });
+    });
+
+    (DATA.neighborhoods || []).forEach((n, idx) => {
+      const z = DATA.zones.find((item) => item.id === n.zoneId) || DATA.zones[0];
+      pushItem({
+        id: `area-${idx}`,
+        domain: "zone",
+        title: { bn: `${n.bn} → ${z.bn} (${n.wardBn})`, en: `${n.en} → ${z.en} (${n.wardEn})` },
+        sub: { bn: `আঞ্চলিক কার্যালয়: ${z.office} · ফোন: ${z.phone}`, en: `Regional Office: ${z.officeEn} · Phone: ${z.phone}` },
+        badge: { bn: n.wardBn, en: n.wardEn },
+        badgeClass: "status-online",
+        href: `index.html?zone=${z.id}#zones`,
+        zoneId: z.id,
+        phone: z.phone,
+        keywords: `${n.aliases} ${n.wardBn} ${n.wardEn} ${z.bn} ${z.en} area elaka ward`,
+        boost: 14
+      });
+    });
+
+    // 4. All 23 National & Municipal Hotlines
+    DATA.hotlines.forEach((h) => {
+      pushItem({
+        id: `hl-${h.num}`,
+        domain: "hotline",
+        title: { bn: `${h.bn} — ${h.bnNum}`, en: `${h.en} — ${h.num}` },
+        sub: { bn: `২৪/৭ জরুরি কল করুন: ${h.bnNum} (${h.num})`, en: `Tap to call 24/7 emergency helpline: ${h.num}` },
+        badge: { bn: `কল ${h.bnNum}`, en: `Call ${h.num}` },
+        badgeClass: h.primary ? "status-alert" : "status-info",
+        href: `tel:${h.num}`,
+        isTel: true,
+        keywords: `hotline call emergency phone number ${h.num} ${h.bnNum} হটলাইন নম্বর জরুরি কল`,
+        boost: h.primary ? 15 : 7
+      });
+    });
+
+    // 5. Civic Facilities (Dengue Clinics, Fogging, Graveyards, Halls, Cooling Points, Vet)
+    (DATA.facilities || []).forEach((f) => {
+      pushItem({
+        id: f.id,
+        domain: "facility",
+        title: f.title,
+        sub: f.desc,
+        badge: f.badge,
+        badgeClass: "status-amber",
+        href: f.href,
+        zoneId: f.zoneId,
+        keywords: f.keywords,
+        boost: 8
+      });
+    });
+
+    // 6. Notices, e-GP Tenders, Office Orders & News
+    DATA.notices.forEach((n, idx) => {
+      pushItem({
+        id: `notice-${idx}`,
+        domain: "notice",
+        title: n.title,
+        sub: { bn: `${n.day.bn} ${n.month.bn} · ${n.tag.bn} · PDF ডাউনলোড`, en: `${n.day.en} ${n.month.en} · ${n.tag.en} · PDF Download` },
+        badge: n.tag,
+        badgeClass: n.tagClass || "status-info",
+        href: "index.html#notices",
+        noticeCat: n.cat,
+        keywords: `notice tender order news pdf ${n.cat} ${n.tag.bn} ${n.tag.en} নোটিশ দরপত্র আদেশ`,
+        boost: 5
+      });
+    });
+
+    // 7. FAQs & Tax Estimator
+    DATA.faqs.forEach((f, idx) => {
+      pushItem({
+        id: `faq-${idx}`,
+        domain: "charter",
+        title: { bn: f.qBn, en: f.qEn },
+        sub: { bn: f.aBn, en: f.aEn },
+        badge: { bn: "সাধারণ জিজ্ঞাসা", en: "FAQ" },
+        badgeClass: "status-info",
+        href: "services.html#tax",
+        scrollTarget: "faq-list",
+        keywords: `faq question answer prosno uttor প্রশ্ন উত্তর ${f.aBn} ${f.aEn}`
+      });
+    });
+
+    pushItem({
+      id: "tool-tax-estimator",
+      domain: "charter",
+      title: { bn: "হোল্ডিং ট্যাক্স ও ১০% রিবেট ক্যালকুলেটর", en: "Holding Tax & 10% Early Rebate Calculator" },
+      sub: { bn: "বার্ষিক মূল্যায়ন অনুযায়ী আবাসিক (১২%) ও বাণিজ্যিক (১৪%) কর ও ১০% ছাড় তাৎক্ষণিক হিসাব করুন।", en: "Calculate residential (12%) & commercial (14%) holding tax with 10% early-payment rebate." },
+      badge: { bn: "ক্যালকুলেটর", en: "Calculator" },
+      badgeClass: "status-online",
+      href: "services.html#tax",
+      scrollTarget: "est-val-input",
+      keywords: "calculator estimate tax rebate 10% residential commercial হিসাব ক্যালকুলেটর রিবেট ছাড়",
+      boost: 9
+    });
+
+    // 8. Governance, RTI, Budget & Acts
+    [
+      { bn: "সিটিজেন চার্টার ও সেবা প্রতিশ্রুতি (SLA)", en: "Citizen Charter & Service Delivery SLA", href: "index.html#governance", kw: "citizen charter sla সিটিজেন চার্টার" },
+      { bn: "বার্ষিক বাজেট ২০২৬–২৭ ও SGI কৌশলপত্র ২০৩০", en: "Annual Municipal Budget 2026–27 & SGI 2030 Plan", href: "index.html#governance", kw: "budget sgi 2030 project বাজেট প্রকল্প" },
+      { bn: "তথ্য অধিকার (RTI Desk) ও জাতীয় শুদ্ধাচার কৌশল", en: "Right to Information (RTI Desk) & National Integrity", href: "index.html#governance", kw: "rti integrity nis তথ্য অধিকার শুদ্ধাচার" },
+      { bn: "স্থানীয় সরকার (সিটি কর্পোরেশন) আইন ২০০৯ ও কর তফসিল ২০১৬", en: "Local Government (City Corp.) Act 2009 & Ideal Tax Schedule 2016", href: "index.html#governance", kw: "law act 2009 tax schedule 2016 apa আইন তফসিল" }
+    ].forEach((g, idx) => {
+      pushItem({
+        id: `gov-${idx}`,
+        domain: "charter",
+        title: { bn: g.bn, en: g.en },
+        sub: { bn: "প্রশাসন, স্বচ্ছতা ও আইনগত তথ্য (Section 05)", en: "Governance, Accountability & Legal Records (Section 05)" },
+        badge: { bn: "প্রশাসন", en: "Governance" },
+        badgeClass: "status-info",
+        href: g.href,
+        keywords: g.kw
+      });
+    });
+
+    cachedUnifiedIndex = items;
+    return items;
+  }
+
   function renderNotices() {
     const list = document.getElementById("notice-list");
     if (!list) return;
-    const filtered = state.noticeTab === "all"
-      ? DATA.notices
-      : DATA.notices.filter((n) => n.cat === state.noticeTab);
+    const q = (state.noticeQuery || "").trim();
+    const tokenGroups = q ? getQueryTokenGroups(q) : [];
 
-    list.innerHTML = filtered.map((n) => `
-      <article class="notice-row">
-        <div class="notice-main">
-          <div class="notice-date-box">
-            <div class="notice-date-day">${n.day[state.lang]}</div>
-            <div class="notice-date-mo">${n.month[state.lang]}</div>
-          </div>
-          <div>
-            <h3 class="notice-title">${n.title[state.lang]}</h3>
-            <div class="notice-meta">
-              <span class="status-pill ${n.tagClass}">${n.tag[state.lang]}</span>
+    const filtered = DATA.notices.filter((n) => {
+      const tabMatch = state.noticeTab === "all" || n.cat === state.noticeTab;
+      if (!tabMatch) return false;
+      if (!q) return true;
+      const hay = normalizeSearchText(`${n.title.bn} ${n.title.en} ${n.tag.bn} ${n.tag.en} ${n.cat} ${n.day.en} ${n.day.bn}`);
+      return tokenGroups.every((grp) => grp.some((v) => hay.includes(v)));
+    });
+
+    if (!filtered.length) {
+      list.innerHTML = `<div class="search-empty-box">${state.lang === "bn" ? "আপনার অনুসন্ধানে কোনো নোটিশ বা দরপত্র পাওয়া যায়নি। ফিল্টার পরিবর্তন করে দেখুন।" : "No matching notices or tenders found. Try clearing the filter or switching tabs."}</div>`;
+    } else {
+      list.innerHTML = filtered.map((n) => `
+        <article class="notice-row">
+          <div class="notice-main">
+            <div class="notice-date-box">
+              <div class="notice-date-day">${n.day[state.lang]}</div>
+              <div class="notice-date-mo">${n.month[state.lang]}</div>
+            </div>
+            <div>
+              <h3 class="notice-title">${q ? highlightText(n.title[state.lang], q) : escapeHtml(n.title[state.lang])}</h3>
+              <div class="notice-meta">
+                <span class="status-pill ${n.tagClass}">${n.tag[state.lang]}</span>
+              </div>
             </div>
           </div>
-        </div>
-        <a href="#notices" class="pdf-pill" aria-label="Download PDF">PDF ↓</a>
-      </article>
-    `).join("");
+          <a href="#notices" class="pdf-pill" aria-label="Download PDF">PDF ↓</a>
+        </article>
+      `).join("");
+    }
 
     document.querySelectorAll("[data-notice-tab]").forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-notice-tab") === state.noticeTab);
@@ -277,18 +680,58 @@
     const sel = document.getElementById("zone-select");
     const out = document.getElementById("zone-result");
     if (!sel || !out) return;
-    const prev = sel.value || "1";
+
+    const params = new URLSearchParams(window.location.search);
+    const urlZone = params.get("zone");
+    const prev = (!sel.dataset.init && urlZone) ? urlZone : (sel.value || "1");
+    sel.dataset.init = "1";
+
     sel.innerHTML = DATA.zones.map((z) =>
       `<option value="${z.id}">${state.lang === "bn" ? z.bn : z.en} (${state.lang === "bn" ? z.wards : z.wardsEn})</option>`
     ).join("");
-    sel.value = prev;
+    if (DATA.zones.some((z) => String(z.id) === String(prev))) sel.value = String(prev);
+
+    const areaQuery = (state.zoneAreaQuery || "").trim();
+    const dsccHit = areaQuery ? detectDsccArea(areaQuery) : null;
+
+    if (dsccHit) {
+      out.innerHTML = `
+        <div class="dscc-alert-inline">
+          <div class="zone-result-name" style="color:var(--amber-700)">⚠️ ${state.lang === "bn" ? `${dsccHit.bn} — ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) এলাকা` : `${dsccHit.en} — Dhaka South City Corporation (DSCC) Area`}</div>
+          <div class="zone-result-meta">${state.lang === "bn" ? "এই এলাকাটি ডিএনসিসি'র পরিবর্তে ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC)-এর অধীনে। সরাসরি সেবা পেতে নিচের লিংকে যান:" : "This neighborhood is served by Dhaka South City Corporation (DSCC) rather than DNCC. Access official DSCC services below:"}</div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <a href="https://dscc.gov.bd" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${state.lang === "bn" ? "DSCC পোর্টাল (dscc.gov.bd) ↗" : "Visit DSCC Portal (dscc.gov.bd) ↗"}</a>
+            <a href="tel:333" class="btn btn-secondary btn-sm">☎ ${state.lang === "bn" ? "জাতীয় তথ্য ৩৩৩" : "Call 333"}</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    let matchedArea = null;
+    if (areaQuery) {
+      const normA = normalizeSearchText(areaQuery);
+      const areas = DATA.neighborhoods || [];
+      matchedArea = areas.find((n) => normalizeSearchText(`${n.bn} ${n.en} ${n.aliases}`).includes(normA))
+        || areas.find((n) => {
+          const hay = normalizeSearchText(`${n.bn} ${n.en} ${n.wardBn} ${n.wardEn} ${n.aliases}`);
+          return hay.includes(normA) || normA.split(" ").every((tok) => tok.length >= 2 && hay.includes(tok));
+        });
+      if (matchedArea) sel.value = String(matchedArea.zoneId);
+    }
 
     const z = DATA.zones.find((item) => String(item.id) === sel.value) || DATA.zones[0];
+    const zoneAreas = (DATA.neighborhoods || []).filter((n) => n.zoneId === z.id);
+    const areaLine = matchedArea
+      ? `<div class="zone-match-pill">✓ ${state.lang === "bn" ? `পাওয়া গেছে: ${matchedArea.bn} (${matchedArea.wardBn})` : `Matched: ${matchedArea.en} (${matchedArea.wardEn})`}</div>`
+      : (zoneAreas.length ? `<div class="zone-result-meta">${state.lang === "bn" ? "প্রধান এলাকাসমূহ" : "Key Areas"}: ${zoneAreas.map((a) => state.lang === "bn" ? a.bn : a.en).join(" · ")}</div>` : "");
+
     out.innerHTML = `
+      ${areaLine}
       <div class="zone-result-name">${state.lang === "bn" ? `আঞ্চলিক নির্বাহী কর্মকর্তার কার্যালয়, ${z.bn}` : `Regional Executive Officer, ${z.en}`}</div>
       <div class="zone-result-meta">${state.lang === "bn" ? "অন্তর্ভুক্ত ওয়ার্ড" : "Covered Wards"}: <strong>${state.lang === "bn" ? z.wards : z.wardsEn}</strong></div>
       <div class="zone-result-meta">${state.lang === "bn" ? "ঠিকানা" : "Address"}: ${state.lang === "bn" ? z.office : z.officeEn}</div>
-      <div class="zone-result-meta">${state.lang === "bn" ? "ফোন" : "Phone"}: <strong>${z.phone}</strong></div>
+      <div class="zone-result-meta">${state.lang === "bn" ? "ফোন" : "Phone"}: <a href="tel:${bnToEnDigits(z.phone).replace(/[^0-9+]/g, "")}" style="color:var(--brand-700);font-weight:700;text-decoration:underline">${z.phone}</a></div>
     `;
   }
 
@@ -321,9 +764,9 @@
   function renderAllHotlinesModal(query) {
     const list = document.getElementById("all-hotlines-list");
     if (!list) return;
-    const q = (query || "").trim().toLowerCase();
+    const q = normalizeSearchText(query || "");
     const items = DATA.hotlines.filter((h) =>
-      !q || h.num.includes(q) || h.bnNum.includes(q) || h.bn.toLowerCase().includes(q) || h.en.toLowerCase().includes(q)
+      !q || h.num.includes(q) || bnToEnDigits(h.bnNum).includes(q) || normalizeSearchText(h.bn).includes(q) || normalizeSearchText(h.en).includes(q)
     );
     list.innerHTML = items.map((h) => `
       <a class="all-hotline-item" href="tel:${h.num}">
@@ -333,68 +776,599 @@
     `).join("");
   }
 
-  function setupSmartSearch() {
-    const input = document.getElementById("hero-search-input");
-    const drop = document.getElementById("search-dropdown");
-    if (!input || !drop) return;
+  /* ================= UNIFIED INTERACTIVE SEARCH CONTROLLER ================= */
+  function attachVoiceSearch(btn, input, onResult, statusEl) {
+    if (!btn || !input || btn.dataset.voiceBound) return;
+    btn.dataset.voiceBound = "1";
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    function runFilter(val) {
-      const q = val.trim().toLowerCase();
-      if (!q) {
-        drop.classList.remove("open");
+    btn.addEventListener("click", () => {
+      if (!SpeechRec) {
+        if (statusEl) {
+          statusEl.textContent = state.lang === "bn"
+            ? "এই ব্রাউজারে ভয়েস সার্চ সমর্থিত নয়—অনুগ্রহ করে টাইপ করুন (বাংলা / English / Banglish)।"
+            : "Voice search is not supported in this browser—please type in English, Bangla, or Banglish.";
+          statusEl.classList.add("show");
+        }
+        input.focus();
         return;
       }
-      const searchPool = [
-        ...DATA.services,
-        {
-          id: "animal-welfare-box",
-          href: "services.html#animal-welfare",
-          status: { bn: "নির্ধারিত অভিযোগ বক্স", en: "Complaint Box" },
-          title: {
-            bn: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স (কুকুর ও বিড়াল)",
-            en: "Stray & Street Animal Welfare Complaint Box (Dogs & Cats)"
-          },
-          desc: {
-            bn: "পথকুকুর, পথবিড়াল বা সড়কের প্রাণী মারধর, আঘাত ও নির্যাতনের ভিডিও/ছবি প্রমাণ আপলোড এবং দ্রুত উদ্ধার অভিযোগ।",
-            en: "Report beating, hitting, cruelty, or abuse against stray dogs, cats, or street animals with video and photo evidence upload."
-          }
-        }
-      ];
-      const matches = searchPool.filter((s) =>
-        s.title.bn.toLowerCase().includes(q) ||
-        s.title.en.toLowerCase().includes(q) ||
-        s.desc.bn.toLowerCase().includes(q) ||
-        s.desc.en.toLowerCase().includes(q)
-      );
-      if (!matches.length) {
-        drop.innerHTML = `<div class="search-result-item"><span>${state.lang === "bn" ? "কোনো সরাসরি সেবা পাওয়া যায়নি। ১৬১০৬ নম্বরে কল করুন।" : "No matching service found. Call 16106 for assistance."}</span></div>`;
-      } else {
-        drop.innerHTML = matches.map((m) => `
-          <a class="search-result-item" href="${m.href}">
-            <span class="search-result-title">${m.title[state.lang]}</span>
-            <span class="search-result-cat">${m.status[state.lang]}</span>
-          </a>
-        `).join("");
+
+      const rec = new SpeechRec();
+      rec.lang = state.lang === "bn" ? "bn-BD" : "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      btn.classList.add("listening");
+      btn.setAttribute("aria-pressed", "true");
+      if (statusEl) {
+        statusEl.textContent = state.lang === "bn" ? "🎤 শুনছি... আপনার প্রশ্ন বা এলাকার নাম বলুন" : "🎤 Listening... Speak a service, area, or hotline";
+        statusEl.classList.add("show");
       }
-      drop.classList.add("open");
-    }
 
-    input.addEventListener("input", () => runFilter(input.value));
-    input.addEventListener("focus", () => { if (input.value) runFilter(input.value); });
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".hero-search-wrap")) drop.classList.remove("open");
-    });
-
-    document.querySelectorAll("[data-chip-query]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        input.value = chip.textContent.trim();
-        runFilter(input.value);
-        input.focus();
-      });
+      rec.onresult = (event) => {
+        const transcript = event.results && event.results[0] && event.results[0][0] ? event.results[0][0].transcript : "";
+        if (transcript) {
+          input.value = transcript;
+          onResult(transcript);
+          input.focus();
+        }
+      };
+      rec.onerror = () => {
+        if (statusEl) {
+          statusEl.textContent = state.lang === "bn" ? "মাইক্রোফোন অনুমতি পাওয়া যায়নি বা কথা শোনা যায়নি।" : "Could not capture voice—please check microphone permission or type.";
+          statusEl.classList.add("show");
+        }
+      };
+      rec.onend = () => {
+        btn.classList.remove("listening");
+        btn.setAttribute("aria-pressed", "false");
+      };
+      try { rec.start(); } catch {}
     });
   }
 
+  function handleUnifiedResultActivate(item, closeFn) {
+    if (item.isTel) {
+      window.location.href = item.href;
+      return;
+    }
+    if (item.action === "open-animal") {
+      const awModal = document.getElementById("animal-welfare-modal");
+      const awModalBody = document.getElementById("animal-welfare-modal-body");
+      if (awModal && awModalBody) {
+        if (closeFn) closeFn();
+        awModal.classList.add("open");
+        renderAnimalComplaintBox(awModalBody, { inModal: true });
+        return;
+      }
+    }
+    if (item.zoneId && document.getElementById("zone-select")) {
+      if (closeFn) closeFn();
+      state.zoneAreaQuery = "";
+      const areaIn = document.getElementById("zone-area-input");
+      if (areaIn) areaIn.value = "";
+      const sel = document.getElementById("zone-select");
+      sel.value = String(item.zoneId);
+      renderZoneFinder();
+      document.getElementById("zones").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (item.noticeCat && document.getElementById("notice-list")) {
+      if (closeFn) closeFn();
+      state.noticeTab = item.noticeCat === "notice" ? "all" : item.noticeCat;
+      renderNotices();
+      document.getElementById("notices").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (item.innerCat && document.getElementById("inner-action-cards")) {
+      if (closeFn) closeFn();
+      state.innerCat = item.innerCat;
+      renderInnerHub();
+      const target = item.scrollTarget ? document.getElementById(item.scrollTarget) : document.getElementById("inner-action-cards");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (item.scrollTarget && document.getElementById(item.scrollTarget)) {
+      if (closeFn) closeFn();
+      document.getElementById(item.scrollTarget).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (closeFn) closeFn();
+    window.location.href = item.href;
+  }
+
+  function mountUnifiedSearch(cfg) {
+    const { input, panel, voiceBtn, statusEl, form, container, isModal, closeFn } = cfg;
+    if (!input || !panel) return;
+
+    let activeDomain = "all";
+    let activeIdx = -1;
+    let currentItems = [];
+
+    const DOMAIN_LABELS = {
+      all: { bn: "সকল", en: "All" },
+      service: { bn: "সেবা", en: "Services" },
+      zone: { bn: "এলাকা ও ওয়ার্ড", en: "Wards & Zones" },
+      hotline: { bn: "হটলাইন", en: "Hotlines" },
+      facility: { bn: "সুবিধাদি", en: "Facilities" },
+      notice: { bn: "নোটিশ/দরপত্র", en: "Notices" },
+      charter: { bn: "ফি, দলিল ও FAQ", en: "Fees & FAQs" }
+    };
+
+    function renderPanel(rawVal) {
+      const val = (rawVal || "").trim();
+      const lang = state.lang;
+      activeIdx = -1;
+
+      if (!val) {
+        if (statusEl) {
+          statusEl.textContent = "";
+          statusEl.classList.remove("show");
+        }
+        const recents = getRecentSearches();
+        if (!recents.length && !isModal) {
+          panel.classList.remove("open");
+          return;
+        }
+        const quickSuggestions = lang === "bn"
+          ? ["বনানী", "মিরপুর-১০", "হোল্ডিং ট্যাক্স", "নামজারী", "ডেঙ্গু", "কুকুর নির্যাতন", "৯৯৯", "ধানমন্ডি", "DNCC-2026-84921"]
+          : ["Banani", "Mirpur-10", "jonmo nibondhon", "Holding Tax", "Dengue", "kukur", "999", "Dhanmondi", "DNCC-2026-84921"];
+
+        panel.innerHTML = `
+          <div class="search-empty-state">
+            ${recents.length ? `
+              <div class="search-recent-head">
+                <span>${lang === "bn" ? "সাম্প্রতিক অনুসন্ধান" : "Recent Searches"}</span>
+                <button type="button" class="search-clear-recent">${lang === "bn" ? "মুছুন" : "Clear"}</button>
+              </div>
+              <div class="search-suggestion-pills">
+                ${recents.map((r) => `<button type="button" class="search-pill-btn" data-suggest-q="${escapeHtml(r)}">↺ ${escapeHtml(r)}</button>`).join("")}
+              </div>
+            ` : ""}
+            <div class="search-recent-head" style="margin-top:${recents.length ? "12px" : "0"}">
+              <span>${lang === "bn" ? "দ্রুত পরীক্ষা করুন (বাংলা / English / Banglish / ওয়ার্ড / ট্র্যাকিং)" : "Try Searching (English / Bangla / Banglish / Area / Tracking ID)"}</span>
+            </div>
+            <div class="search-suggestion-pills">
+              ${quickSuggestions.map((s) => `<button type="button" class="search-pill-btn" data-suggest-q="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join("")}
+            </div>
+          </div>
+        `;
+        panel.classList.add("open");
+        wireSuggestions();
+        return;
+      }
+
+      const index = buildUnifiedIndex();
+      const tokenGroups = getQueryTokenGroups(val);
+      const trackCode = detectTrackingQuery(val);
+      const dsccHit = detectDsccArea(val);
+
+      const scored = [];
+      for (const entry of index) {
+        const sc = scoreSearchEntry(entry, val, tokenGroups);
+        if (sc > 0) scored.push({ entry, sc });
+      }
+      scored.sort((a, b) => b.sc - a.sc);
+
+      const counts = { all: scored.length, service: 0, zone: 0, hotline: 0, facility: 0, notice: 0, charter: 0 };
+      scored.forEach((s) => { counts[s.entry.domain] = (counts[s.entry.domain] || 0) + 1; });
+
+      if (activeDomain !== "all" && !counts[activeDomain]) activeDomain = "all";
+      const visible = (activeDomain === "all" ? scored : scored.filter((s) => s.entry.domain === activeDomain)).slice(0, isModal ? 18 : 10);
+      currentItems = visible.map((v) => v.entry);
+
+      if (statusEl) {
+        statusEl.textContent = lang === "bn"
+          ? `${scored.length}টি তথ্য পাওয়া গেছে`
+          : `${scored.length} matching records found`;
+      }
+
+      const tabsHtml = scored.length ? `
+        <div class="search-filter-bar" role="tablist" aria-label="Filter results by category">
+          ${Object.keys(DOMAIN_LABELS).filter((d) => d === "all" || counts[d] > 0).map((d) => `
+            <button type="button" role="tab" class="search-cat-pill ${activeDomain === d ? "active" : ""}" data-search-domain="${d}" aria-selected="${activeDomain === d}">
+              ${DOMAIN_LABELS[d][lang]} <span class="search-pill-count">${counts[d]}</span>
+            </button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      let specialHtml = "";
+      if (trackCode) {
+        const isAw = trackCode.startsWith("DNCC-AW-");
+        specialHtml += `
+          <div class="search-instant-card instant-track">
+            <div>
+              <div class="instant-kicker">${lang === "bn" ? "⚡ তাৎক্ষণিক আবেদন ট্র্যাকার" : "⚡ Instant Live Application Tracker"}</div>
+              <strong>${escapeHtml(trackCode)}</strong> —
+              <span>${isAw
+                ? (lang === "bn" ? "প্রাণী কল্যাণ সেল · প্রমাণ যাচাই চলমান (ধাপ ২/৪)" : "Animal Welfare Cell · Evidence Review (Step 2/4)")
+                : (lang === "bn" ? "অঞ্চল-১ (উত্তরা) · ফি পরিশোধ অপেক্ষমাণ (ধাপ ৩/৪)" : "Zone 1 (Uttara) · Awaiting Digital Payment (Step 3/4)")}</span>
+            </div>
+            <a href="services.html?track=${encodeURIComponent(trackCode)}${isAw ? "#animal-welfare" : "#tax"}" class="btn btn-primary btn-sm">${lang === "bn" ? "বিস্তারিত ট্র্যাক →" : "Full Tracker →"}</a>
+          </div>
+        `;
+      }
+      if (dsccHit) {
+        specialHtml += `
+          <div class="search-instant-card instant-dscc">
+            <div>
+              <div class="instant-kicker">⚠️ ${lang === "bn" ? "ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) এলাকা" : "Dhaka South City Corporation (DSCC) Jurisdiction"}</div>
+              <strong>${escapeHtml(dsccHit[lang])}</strong> —
+              <span>${lang === "bn" ? "এই এলাকাটি DSCC-এর অধীনে। সরাসরি সেবা পেতে dscc.gov.bd পোর্টাল দেখুন।" : "This area is under Dhaka South City Corporation (DSCC), not DNCC."}</span>
+            </div>
+            <a href="https://dscc.gov.bd" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">dscc.gov.bd ↗</a>
+          </div>
+        `;
+      }
+
+      let bodyHtml = "";
+      if (!currentItems.length && !specialHtml) {
+        bodyHtml = `
+          <div class="search-empty-box">
+            <strong>${lang === "bn" ? `“${escapeHtml(val)}” এর কোনো সরাসরি ফলাফল পাওয়া যায়নি।` : `No exact results found for “${escapeHtml(val)}”.`}</strong>
+            <p style="margin:6px 0 10px;font-size:0.84rem;color:var(--ink-600)">${lang === "bn" ? "এলাকার নাম (বনানী, মিরপুর-১০), সেবা (ট্যাক্স, নামজারী, ডেঙ্গু) অথবা ২৪/৭ হটলাইন ১৬১০৬ নম্বরে কল করুন।" : "Try an area name (Banani, Mirpur-10), Banglish term (jonmo nibondhon, namjari), or call DNCC 24/7 hotline 16106."}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="tel:16106" class="btn btn-primary btn-sm">☎ ${lang === "bn" ? "কল করুন ১৬১০৬" : "Call 16106"}</a>
+              <a href="services.html" class="btn btn-secondary btn-sm">${lang === "bn" ? "সকল সেবাসমূহ দেখুন →" : "Browse All Services →"}</a>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="search-results-list" role="listbox">
+            ${currentItems.map((item, idx) => `
+              <a id="${panel.id}-opt-${idx}" role="option" aria-selected="false" class="search-result-item" data-sr-idx="${idx}" href="${item.href}">
+                <div class="search-result-main">
+                  <div class="search-result-title">${highlightText(item.title[lang], val)}</div>
+                  <div class="search-result-sub">${highlightText(item.sub[lang], val)}</div>
+                </div>
+                <span class="status-pill ${item.badgeClass}">${item.badge[lang]}</span>
+              </a>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      const footerHint = `
+        <div class="search-panel-footer">
+          <span>${lang === "bn" ? "↑↓ নেভিগেট · Enter খুলুন · Esc বন্ধ" : "↑↓ Navigate · Enter Open · Esc Close"}</span>
+          <span>${lang === "bn" ? `মোট ${scored.length}টি তথ্য` : `${scored.length} total matches`}</span>
+        </div>
+      `;
+
+      panel.innerHTML = `${tabsHtml}${specialHtml}${bodyHtml}${footerHint}`;
+      panel.classList.add("open");
+
+      panel.querySelectorAll("[data-search-domain]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          activeDomain = btn.getAttribute("data-search-domain");
+          renderPanel(input.value);
+          input.focus();
+        });
+      });
+
+      panel.querySelectorAll("[data-sr-idx]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          const idx = parseInt(el.getAttribute("data-sr-idx"), 10);
+          const item = currentItems[idx];
+          if (!item) return;
+          e.preventDefault();
+          saveRecentSearch(input.value);
+          handleUnifiedResultActivate(item, closeFn);
+        });
+      });
+    }
+
+    function wireSuggestions() {
+      panel.querySelectorAll("[data-suggest-q]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const q = btn.getAttribute("data-suggest-q");
+          input.value = q;
+          activeDomain = "all";
+          renderPanel(q);
+          input.focus();
+        });
+      });
+      const clearBtn = panel.querySelector(".search-clear-recent");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          clearRecentSearches();
+          renderPanel("");
+        });
+      }
+    }
+
+    function updateKeyboardHighlight() {
+      const options = panel.querySelectorAll("[data-sr-idx]");
+      options.forEach((opt, i) => {
+        const sel = i === activeIdx;
+        opt.classList.toggle("kbd-active", sel);
+        opt.setAttribute("aria-selected", String(sel));
+        if (sel) {
+          input.setAttribute("aria-activedescendant", opt.id);
+          opt.scrollIntoView({ block: "nearest" });
+        }
+      });
+      if (activeIdx < 0) input.removeAttribute("aria-activedescendant");
+    }
+
+    input.addEventListener("input", () => {
+      activeDomain = "all";
+      renderPanel(input.value);
+    });
+    input.addEventListener("focus", () => renderPanel(input.value));
+    input.addEventListener("keydown", (e) => {
+      if (!panel.classList.contains("open")) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (currentItems.length) {
+          activeIdx = (activeIdx + 1) % currentItems.length;
+          updateKeyboardHighlight();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (currentItems.length) {
+          activeIdx = (activeIdx - 1 + currentItems.length) % currentItems.length;
+          updateKeyboardHighlight();
+        }
+      } else if (e.key === "Enter" && activeIdx >= 0 && currentItems[activeIdx]) {
+        e.preventDefault();
+        saveRecentSearch(input.value);
+        handleUnifiedResultActivate(currentItems[activeIdx], closeFn);
+      } else if (e.key === "Escape") {
+        if (isModal && closeFn) closeFn();
+        else panel.classList.remove("open");
+      }
+    });
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        const val = input.value.trim();
+        if (!val) {
+          e.preventDefault();
+          renderPanel("");
+          input.focus();
+          return;
+        }
+        saveRecentSearch(val);
+        if (activeIdx >= 0 && currentItems[activeIdx]) {
+          e.preventDefault();
+          handleUnifiedResultActivate(currentItems[activeIdx], closeFn);
+          return;
+        }
+        const trackCode = detectTrackingQuery(val);
+        if (trackCode) {
+          e.preventDefault();
+          window.location.href = `services.html?track=${encodeURIComponent(trackCode)}${trackCode.startsWith("DNCC-AW-") ? "#animal-welfare" : "#tax"}`;
+          return;
+        }
+        if (form.getAttribute("action") === "services.html") {
+          e.preventDefault();
+          window.location.href = `services.html?q=${encodeURIComponent(val)}`;
+        } else {
+          e.preventDefault();
+          renderPanel(val);
+        }
+      });
+    }
+
+    if (!isModal && container) {
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(container)) panel.classList.remove("open");
+      });
+    }
+
+    attachVoiceSearch(voiceBtn, input, (text) => {
+      activeDomain = "all";
+      renderPanel(text);
+    }, statusEl);
+
+    activeSearchRefreshers.push(() => {
+      if (panel.classList.contains("open")) renderPanel(input.value);
+    });
+
+    return { renderPanel };
+  }
+
+  function ensureGlobalSearchModal() {
+    let modal = document.getElementById("global-search-modal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "global-search-modal";
+      modal.className = "modal-backdrop";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-labelledby", "global-search-modal-title");
+      modal.innerHTML = `
+        <div class="modal-dialog modal-wide global-search-dialog">
+          <div class="modal-header">
+            <h3 id="global-search-modal-title" style="margin:0" data-i18n="search_modal_title">ঢাকা নাগরিক সকল তথ্য অনুসন্ধান</h3>
+            <button type="button" id="btn-close-global-search" class="modal-close" aria-label="Close">✕</button>
+          </div>
+          <form id="global-search-form" class="global-search-bar" role="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-500);flex-shrink:0">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input id="global-search-input" class="hero-search-input" type="search" autocomplete="off" data-i18n-placeholder="search_modal_placeholder" placeholder="লিখুন বা বলুন: বনানী, মিরপুর-১০, হোল্ডিং ট্যাক্স, ৯৯৯..." />
+            <button type="button" id="global-voice-btn" class="voice-btn" aria-pressed="false" data-i18n-title="search_voice_title" title="Voice Search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+          </form>
+          <div id="global-search-status" class="search-live-status" aria-live="polite"></div>
+          <div id="global-search-results" class="global-search-results open"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    const closeModal = () => modal.classList.remove("open");
+    const openModal = (prefill) => {
+      applyTranslations();
+      modal.classList.add("open");
+      const inp = document.getElementById("global-search-input");
+      if (inp) {
+        if (typeof prefill === "string") inp.value = prefill;
+        setTimeout(() => {
+          inp.focus();
+          api.renderPanel(inp.value);
+        }, 30);
+      }
+    };
+
+    const api = mountUnifiedSearch({
+      input: document.getElementById("global-search-input"),
+      panel: document.getElementById("global-search-results"),
+      voiceBtn: document.getElementById("global-voice-btn"),
+      statusEl: document.getElementById("global-search-status"),
+      form: document.getElementById("global-search-form"),
+      isModal: true,
+      closeFn: closeModal
+    });
+
+    const closeBtn = document.getElementById("btn-close-global-search");
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    document.querySelectorAll("[data-open-global-search]").forEach((btn) => {
+      btn.addEventListener("click", () => openModal());
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      const typing = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (modal.classList.contains("open")) closeModal();
+        else openModal();
+      } else if (e.key === "/" && !typing && !modal.classList.contains("open")) {
+        e.preventDefault();
+        openModal();
+      } else if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    return { openModal, closeModal };
+  }
+
+  function setupSmartSearch() {
+    // 1. Homepage Hero Unified Search
+    const heroInput = document.getElementById("hero-search-input");
+    const heroDrop = document.getElementById("search-dropdown");
+    if (heroInput && heroDrop) {
+      const heroApi = mountUnifiedSearch({
+        input: heroInput,
+        panel: heroDrop,
+        voiceBtn: document.getElementById("hero-voice-btn"),
+        statusEl: document.getElementById("hero-search-status"),
+        form: heroInput.closest("form"),
+        container: ".hero-search-wrap",
+        isModal: false
+      });
+
+      document.querySelectorAll("[data-chip-query]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const q = chip.getAttribute("data-chip-query") || chip.textContent.trim();
+          heroInput.value = q;
+          heroApi.renderPanel(q);
+          heroInput.focus();
+        });
+      });
+    }
+
+    // 2. Services Hub Unified Search (services.html)
+    const srvInput = document.getElementById("services-search-input");
+    const srvDrop = document.getElementById("services-search-dropdown");
+    if (srvInput && srvDrop) {
+      const srvApi = mountUnifiedSearch({
+        input: srvInput,
+        panel: srvDrop,
+        voiceBtn: document.getElementById("services-voice-btn"),
+        statusEl: document.getElementById("services-search-status"),
+        form: srvInput.closest("form"),
+        container: ".services-search-wrap",
+        isModal: false
+      });
+      const params = new URLSearchParams(window.location.search);
+      const urlQ = params.get("q");
+      if (urlQ) {
+        srvInput.value = urlQ;
+        srvApi.renderPanel(urlQ);
+      }
+    }
+
+    // 3. Global Ctrl+K Command Palette on ALL pages
+    ensureGlobalSearchModal();
+
+    // 4. Inline Notice Board Search (index.html)
+    const noticeInput = document.getElementById("notice-search-input");
+    if (noticeInput) {
+      noticeInput.addEventListener("input", () => {
+        state.noticeQuery = noticeInput.value;
+        renderNotices();
+      });
+    }
+
+    // 5. Inline Zone / Area Resolver Input (index.html)
+    const zoneAreaInput = document.getElementById("zone-area-input");
+    if (zoneAreaInput) {
+      zoneAreaInput.addEventListener("input", () => {
+        state.zoneAreaQuery = zoneAreaInput.value;
+        renderZoneFinder();
+      });
+    }
+
+    // 6. Inline Citizen Charter SLA Table Filter (services.html)
+    const slaInput = document.getElementById("sla-search-input");
+    if (slaInput) {
+      slaInput.addEventListener("input", () => {
+        state.slaQuery = slaInput.value;
+        renderSlaTable();
+      });
+    }
+  }
+
   /* ================= INNER PAGE: SERVICES HUB ================= */
+  function renderSlaTable() {
+    const slaBody = document.getElementById("sla-table-body");
+    if (!slaBody) return;
+    const catObj = DATA.innerCategories[state.innerCat] || DATA.innerCategories.tax;
+    const q = (state.slaQuery || "").trim();
+
+    let rows = catObj.sla;
+    if (q) {
+      const allRows = Object.keys(DATA.innerCategories).flatMap((k) => DATA.innerCategories[k].sla);
+      const tokenGroups = getQueryTokenGroups(q);
+      rows = allRows.filter((r) => {
+        const hay = normalizeSearchText(`${r.sBn} ${r.sEn} ${r.feeBn} ${r.feeEn} ${r.timeBn} ${r.timeEn} ${r.offBn} ${r.offEn}`);
+        return tokenGroups.every((grp) => grp.some((v) => hay.includes(v)));
+      });
+    }
+
+    if (!rows.length) {
+      slaBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--ink-600)">${state.lang === "bn" ? "কোনো মিল পাওয়া যায়নি।" : "No matching Citizen Charter records found."}</td></tr>`;
+      return;
+    }
+
+    slaBody.innerHTML = rows.map((r) => `
+      <tr>
+        <td><strong>${q ? highlightText(state.lang === "bn" ? r.sBn : r.sEn, q) : escapeHtml(state.lang === "bn" ? r.sBn : r.sEn)}</strong></td>
+        <td>${q ? highlightText(state.lang === "bn" ? r.feeBn : r.feeEn, q) : escapeHtml(state.lang === "bn" ? r.feeBn : r.feeEn)}</td>
+        <td><span class="status-pill status-online">${state.lang === "bn" ? r.timeBn : r.timeEn}</span></td>
+        <td>${state.lang === "bn" ? r.offBn : r.offEn}</td>
+      </tr>
+    `).join("");
+  }
+
   function renderInnerHub() {
     const cardsEl = document.getElementById("inner-action-cards");
     if (!cardsEl) return;
@@ -427,17 +1401,7 @@
       docsEl.innerHTML = catObj.docs.map((d) => `<li>✓ <span>${d[state.lang]}</span></li>`).join("");
     }
 
-    const slaBody = document.getElementById("sla-table-body");
-    if (slaBody) {
-      slaBody.innerHTML = catObj.sla.map((r) => `
-        <tr>
-          <td><strong>${state.lang === "bn" ? r.sBn : r.sEn}</strong></td>
-          <td>${state.lang === "bn" ? r.feeBn : r.feeEn}</td>
-          <td><span class="status-pill status-online">${state.lang === "bn" ? r.timeBn : r.timeEn}</span></td>
-          <td>${state.lang === "bn" ? r.offBn : r.offEn}</td>
-        </tr>
-      `).join("");
-    }
+    renderSlaTable();
 
     const faqEl = document.getElementById("faq-list");
     if (faqEl) {
@@ -952,6 +1916,7 @@
     if (awModal && awModalBody && awModal.classList.contains("open")) {
       renderAnimalComplaintBox(awModalBody, { inModal: true });
     }
+    activeSearchRefreshers.forEach((fn) => fn());
   }
 
   /* ================= GLOBAL EVENT LISTENERS ================= */
