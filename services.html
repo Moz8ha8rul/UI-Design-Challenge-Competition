@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নাগরিক সেবাসমূহ ও ই-রেভিনিউ হাব | ঢাকা উত্তর সিটি কর্পোরেশন (DNCC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_to_content">মূল অংশে যান</a>
+  <div id="reading-guide" aria-hidden="true"></div>
+
+  <!-- SECTION 01: Consistent Utility & Accessibility Bar + Header -->
+  <div class="site-header-wrap">
+    <div class="utility-bar" role="region" aria-label="Accessibility and language toolbar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <a href="https://bangladesh.gov.bd" target="_blank" rel="noopener" class="portal-badge">
+            <span class="portal-dot" aria-hidden="true"></span>
+            <span data-i18n="portal_name">বাংলাদেশ জাতীয় তথ্য বাতায়ন</span>
+          </a>
+          <a href="#main-content" class="utility-skip-inline" data-i18n="skip_to_content">মূল অংশে যান</a>
+        </div>
+        <div class="utility-controls">
+          <div class="a11y-group">
+            <button type="button" id="btn-font-dec" class="a11y-btn">A-</button>
+            <button type="button" id="btn-font-reset" class="a11y-btn">A</button>
+            <button type="button" id="btn-font-inc" class="a11y-btn">A+</button>
+          </div>
+          <div class="a11y-group">
+            <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
+            <button type="button" id="btn-guide" class="a11y-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
+          </div>
+          <div class="lang-switch">
+            <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="main-nav-bar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-lockup">
+          <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="21" fill="#006A4E" stroke="#A7F3D0" stroke-width="2" />
+            <circle cx="22" cy="22" r="10" fill="#B91C1C" />
+            <path d="M22 14L24.5 20H19.5L22 14Z" fill="#FFFFFF" />
+            <rect x="17" y="21" width="10" height="6" rx="1.5" fill="#FFFFFF" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title" data-i18n="brand_title">ঢাকা উত্তর সিটি কর্পোরেশন</span>
+            <span class="brand-sub" data-i18n="brand_sub">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="services.html" class="nav-link active" data-i18n="nav_services">সেবাসমূহ</a>
+          <a href="index.html#notices" class="nav-link" data-i18n="nav_notices">নোটিশ ও দরপত্র</a>
+          <a href="index.html#services" class="nav-link" data-i18n="nav_health">স্বাস্থ্য ও ডেঙ্গু</a>
+          <a href="index.html#zones" class="nav-link" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</a>
+          <a href="index.html#governance" class="nav-link" data-i18n="nav_governance">প্রশাসন</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:16106" class="hotline-pill">☎ <span data-i18n="hotline_short">১৬১০৬</span></a>
+          <a href="login.html" class="btn btn-primary btn-sm header-login-desktop" data-i18n="citizen_login">নাগরিক লগইন</a>
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">☰</button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="index.html" class="nav-link" data-i18n="bc_home">হোম</a>
+          <a href="services.html" class="nav-link active" data-i18n="nav_services">সেবাসমূহ</a>
+          <a href="index.html#notices" class="nav-link" data-i18n="nav_notices">নোটিশ ও দরপত্র</a>
+          <a href="index.html#zones" class="nav-link" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</a>
+        </div>
+        <a href="login.html" class="btn btn-primary" style="width:100%" data-i18n="citizen_login">নাগরিক লগইন</a>
+      </div>
+    </header>
+  </div>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="index.html" data-i18n="bc_home">হোম</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" data-i18n="bc_services">নাগরিক সেবাসমূহ ও ই-রেভিনিউ হাব</li>
+      </ol>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Inner Hero + Live Application Tracker -->
+    <section class="inner-hero">
+      <div class="container inner-hero-grid">
+        <div>
+          <div class="hero-eyebrow">ডিজিটাল ই-রেভিনিউ · Citizen Services Hub</div>
+          <h1 class="hero-title" style="font-size:clamp(1.65rem,2.8vw,2.35rem)" data-i18n="inner_title">নাগরিক সেবাসমূহ ও ই-রেভিনিউ হাব</h1>
+          <p class="hero-subtitle" style="margin-bottom:0" data-i18n="inner_sub">হোল্ডিং ট্যাক্স পরিশোধ, ট্রেড লাইসেন্স নবায়ন এবং জন্ম-মৃত্যু নিবন্ধনের অনলাইন সেবা, নির্ধারিত ফি ও আবেদনের অবস্থান যাচাই করুন।</p>
+        </div>
+
+        <div class="tracker-widget">
+          <h2 style="margin:0 0 4px;font-size:1.05rem" data-i18n="tracker_title">আবেদনের অবস্থা যাচাই করুন</h2>
+          <p style="margin:0;font-size:0.82rem;color:#d1fae5" data-i18n="tracker_sub">হোল্ডিং ট্যাক্স, ট্রেড লাইসেন্স বা মিউটেশন ট্র্যাকিং নম্বর দিন:</p>
+          <form id="tracker-form" class="tracker-form">
+            <label for="tracker-input" class="sr-only">Application Tracking ID</label>
+            <input id="tracker-input" class="tracker-input" type="text" value="DNCC-2026-84921" />
+            <button type="submit" class="btn btn-sm" style="background:#facc15;color:#0f172a;font-weight:700" data-i18n="tracker_btn">যাচাই করুন</button>
+          </form>
+          <div id="tracker-output" class="tracker-result" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <strong>DNCC-2026-84921</strong>
+              <span style="color:#a7f3d0">অঞ্চল-১ (উত্তরা) · ফি পরিশোধ অপেক্ষমাণ</span>
+            </div>
+            <div class="tracker-steps">
+              <div class="t-step done">১. গৃহীত ✓</div>
+              <div class="t-step done">২. যাচাই ✓</div>
+              <div class="t-step current">৩. ফি পরিশোধ</div>
+              <div class="t-step">৪. কিউআর সনদ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Switcher -->
+    <div class="category-tabs-wrap">
+      <div class="container">
+        <div class="category-tabs" role="tablist" aria-label="Service Categories">
+          <button type="button" class="cat-tab-btn active" role="tab" data-cat-tab="tax" data-i18n="cat_tax">হোল্ডিং ট্যাক্স ও ই-রেভিনিউ</button>
+          <button type="button" class="cat-tab-btn" role="tab" data-cat-tab="trade" data-i18n="cat_trade">ট্রেড লাইসেন্স</button>
+          <button type="button" class="cat-tab-btn" role="tab" data-cat-tab="birth" data-i18n="cat_birth">জন্ম ও মৃত্যু নিবন্ধন</button>
+          <button type="button" class="cat-tab-btn" role="tab" data-cat-tab="other" data-i18n="cat_other">কবরস্থান, হল ও রাস্তা খনন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Workspace -->
+    <section class="section-block" style="padding-top:36px">
+      <div class="container workspace-grid">
+        <div>
+          <div id="inner-action-cards" class="action-cards-grid"></div>
+
+          <!-- 4-Step Process -->
+          <div class="card-panel" style="margin-bottom:24px">
+            <h2 style="margin:0;font-size:1.2rem" data-i18n="process_title">ধাপে ধাপে অনলাইন সেবা প্রক্রিয়া</h2>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-num">1</div>
+                <h4 data-i18n="step1_t">অনলাইন ফরম পূরণ</h4>
+                <p data-i18n="step1_d">হোল্ডিং বা লাইসেন্স নম্বর ও এনআইডি তথ্য দিয়ে আবেদন জমা দিন।</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">2</div>
+                <h4 data-i18n="step2_t">অঞ্চল যাচাইকরণ</h4>
+                <p data-i18n="step2_d">সংশ্লিষ্ট আঞ্চলিক রাজস্ব কর্মকর্তা দলিল ও তথ্য যাচাই করবেন।</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">3</div>
+                <h4 data-i18n="step3_t">ডিজিটাল পেমেন্ট</h4>
+                <p data-i18n="step3_d">একপে, বিকাশ, নগদ বা সোনালী ব্যাংকের মাধ্যমে নিরাপদ ফি পরিশোধ।</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">4</div>
+                <h4 data-i18n="step4_t">কিউআর সনদ ডাউনলোড</h4>
+                <p data-i18n="step4_d">তাৎক্ষণিক কিউআর-কোডযুক্ত ডিজিটাল রসিদ ও সনদ ডাউনলোড করুন।</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Required Documents -->
+          <div class="card-panel" style="margin-bottom:24px">
+            <h2 style="margin:0;font-size:1.2rem" data-i18n="docs_title">প্রয়োজনীয় কাগজপত্র</h2>
+            <ul id="inner-docs-list" class="checklist"></ul>
+          </div>
+
+          <!-- Citizen Charter Official SLA Table -->
+          <div class="card-panel">
+            <h2 style="margin:0;font-size:1.2rem" data-i18n="sla_title">সিটিজেন চার্টার — নির্ধারিত ফি ও সময়সীমা</h2>
+            <div class="table-wrap">
+              <table class="sla-table">
+                <thead>
+                  <tr>
+                    <th>সেবার নাম / Service</th>
+                    <th>নির্ধারিত ফি / Fee</th>
+                    <th>সময়সীমা / SLA</th>
+                    <th>দায়িত্বপ্রাপ্ত কর্মকর্তা / Officer</th>
+                  </tr>
+                </thead>
+                <tbody id="sla-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar: Tax Estimator + Helpdesk + FAQ -->
+        <aside class="side-stack">
+          <div class="card-panel">
+            <h2 style="margin:0 0 6px;font-size:1.15rem" data-i18n="est_title">আনুমানিক হোল্ডিং ট্যাক্স ও ফি ক্যালকুলেটর</h2>
+            <p style="margin:0 0 16px;font-size:0.85rem;color:var(--ink-600)" data-i18n="est_desc">বার্ষিক মূল্যায়ন অনুযায়ী আনুমানিক কর ও ১০% সময়মতো পরিশোধ রিবেট হিসাব করুন।</p>
+
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div>
+                <label for="est-type-select" class="form-label" data-i18n="est_type">ভবনের ধরণ</label>
+                <select id="est-type-select" class="form-select">
+                  <option value="residential">আবাসিক (Residential — 12%)</option>
+                  <option value="commercial">বাণিজ্যিক (Commercial — 14%)</option>
+                </select>
+              </div>
+              <div>
+                <label for="est-val-input" class="form-label" data-i18n="est_value">আনুমানিক বার্ষিক মূল্যায়ন (টাকা)</label>
+                <input id="est-val-input" class="form-input" type="number" min="10000" step="10000" value="240000" />
+              </div>
+              <button type="button" id="est-calc-btn" class="btn btn-primary" data-i18n="est_btn">হিসাব দেখুন</button>
+            </div>
+            <div id="est-result-box" class="estimator-result" aria-live="polite"></div>
+          </div>
+
+          <div class="card-panel">
+            <h3 style="margin:0 0 8px;font-size:1.05rem" data-i18n="helpdesk_title">ই-রেভিনিউ অটোমেশন হেল্পডেস্ক</h3>
+            <p style="margin:0 0 12px;font-size:0.85rem;color:var(--ink-600)" data-i18n="helpdesk_desc">যেকোনো কারিগরি সহায়তা, বকেয়া যাচাই বা রিবেট সংক্রান্ত প্রশ্নের জন্য সরাসরি যোগাযোগ করুন।</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <a href="tel:16106" class="hotline-pill">☎ ১৬১০৬ · 16106</a>
+              <a href="login.html" class="btn btn-secondary btn-sm">নাগরিক লগইন →</a>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h3 style="margin:0 0 8px;font-size:1.05rem" data-i18n="faq_title">সাধারণ জিজ্ঞাসা (FAQ)</h3>
+            <div id="faq-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 06: Emergency Strip & Footer -->
+  <section class="emergency-strip" aria-labelledby="emergency-heading">
+    <div class="container">
+      <div class="emergency-header">
+        <h2 id="emergency-heading" class="emergency-title" data-i18n="emergency_title">জরুরি যোগাযোগ ও জাতীয় হটলাইন (২৪/৭)</h2>
+        <button type="button" id="btn-open-hotlines" class="btn btn-outline-light btn-sm" data-i18n="btn_all_hotlines">সকল ২৩টি হটলাইন দেখুন</button>
+      </div>
+      <div id="hotline-strip-grid" class="hotline-grid"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0">
+        <span data-i18n="footer_attribution">পরিকল্পনা ও বাস্তবায়ন: মন্ত্রিপরিষদ বিভাগ, এটুআই (a2i), বিসিসি, ডিওআইসিটি ও বেসিস।</span>
+        <span data-i18n="footer_updated">সর্বশেষ হালনাগাদ: ২৮ ডিসেম্বর ২০২৬ · WCAG 2.1 AA</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="hotlines-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hotlines-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="hotlines-modal-title" style="margin:0" data-i18n="modal_hotlines_title">সকল ২৩টি জাতীয় ও সিটি কর্পোরেশন জরুরি হটলাইন</h3>
+        <button type="button" id="btn-close-hotlines" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <input id="hotline-search-input" class="form-input" type="search" data-i18n-placeholder="modal_hotlines_search" placeholder="হটলাইন বা সেবার নাম খুঁজুন..." />
+      <div id="all-hotlines-list" class="all-hotlines-grid"></div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

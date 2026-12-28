@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNCC UI Redesign — a2i Challenge 4-Screen Showcase &amp; PDF Export</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #064e3b;
+      border-bottom: 1px solid rgba(167, 243, 208, 0.25);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bar h1 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .bar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: #ffffff;
+      color: #064e3b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pill-btn.ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .board {
+      max-width: 1520px;
+      margin: 32px auto 64px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    .screen-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 20px;
+      page-break-after: always;
+    }
+    .screen-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      background: #006a4e;
+      color: #ecfdf5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .frame-wrap {
+      overflow-x: auto;
+      background: #020617;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    iframe {
+      border: 1px solid #334155;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .desk-frame { width: 1440px; height: 920px; }
+    .mob-frame { width: 390px; height: 844px; }
+    @media print {
+      .bar { display: none; }
+      body { background: #ffffff; color: #0f172a; }
+      .screen-card { border: none; background: #ffffff; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <h1>DNCC Portal Redesign — a2i UI Design Challenge 2026 (4 Required Screens)</h1>
+    </div>
+    <div class="bar-actions">
+      <a class="pill-btn ghost" href="index.html">Open Homepage</a>
+      <a class="pill-btn ghost" href="services.html">Open Services Hub</a>
+      <a class="pill-btn ghost" href="login.html">Open Citizen Login</a>
+      <a class="pill-btn ghost" href="https://www.figma.com/design/HNS4glNyry0UClY2GrVI6y" target="_blank" rel="noopener">Open Figma File ↗</a>
+      <button type="button" class="pill-btn" onclick="window.print()">Print / Save 4-Page PDF</button>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="screen-card">
+      <div class="screen-head">
+        <div><span class="tag">SCREEN 01 / 04</span> <strong>DNCC Homepage — Desktop (1440px)</strong></div>
+        <span>6-Section Citizen Architecture · WCAG 2.1 AA</span>
+      </div>
+      <div class="frame-wrap">
+        <iframe class="desk-frame" src="index.html" title="DNCC Homepage Desktop"></iframe>
+      </div>
+    </section>
+
+    <section class="screen-card">
+      <div class="screen-head">
+        <div><span class="tag">SCREEN 02 / 04</span> <strong>DNCC Homepage — Mobile (390px)</strong></div>
+        <span>44px+ Touch Targets · Compact Accessibility Bar</span>
+      </div>
+      <div class="frame-wrap">
+        <iframe class="mob-frame" src="index.html" title="DNCC Homepage Mobile"></iframe>
+      </div>
+    </section>
+
+    <section class="screen-card">
+      <div class="screen-head">
+        <div><span class="tag">SCREEN 03 / 04</span> <strong>Citizen Services Hub &amp; e-Revenue — Desktop (1440px)</strong></div>
+        <span>Live Tracker · Citizen Charter SLA Table · 10% Rebate Tax Estimator</span>
+      </div>
+      <div class="frame-wrap">
+        <iframe class="desk-frame" src="services.html" title="DNCC Citizen Services Hub Desktop"></iframe>
+      </div>
+    </section>
+
+    <section class="screen-card">
+      <div class="screen-head">
+        <div><span class="tag">SCREEN 04 / 04</span> <strong>Citizen Services Hub &amp; e-Revenue — Mobile (390px)</strong></div>
+        <span>Responsive Service Tabs &amp; Mobile Tax Estimator</span>
+      </div>
+      <div class="frame-wrap">
+        <iframe class="mob-frame" src="services.html" title="DNCC Citizen Services Hub Mobile"></iframe>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নাগরিক লগইন (myGov ও ই-রেভিনিউ) | ঢাকা উত্তর সিটি কর্পোরেশন (DNCC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .login-shell {
+      min-height: calc(100vh - 41px);
+      display: grid;
+      grid-template-columns: minmax(360px, 0.92fr) minmax(0, 1.08fr);
+    }
+    .login-brand-col {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(16, 185, 129, 0.24), transparent 45%),
+        linear-gradient(135deg, #04392b 0%, #064e3b 55%, #006a4e 100%);
+      color: #ffffff;
+      padding: 56px 56px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .login-trust-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .login-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(2, 44, 34, 0.45);
+      border: 1px solid rgba(167, 243, 208, 0.22);
+    }
+    .login-form-col {
+      background: var(--surface-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--ink-600);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--surface-card);
+      color: var(--brand-700);
+      box-shadow: var(--shadow-xs);
+    }
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--ink-500);
+    }
+    .or-divider::before,
+    .or-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+    .login-feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      color: var(--brand-900);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .login-feedback.show {
+      display: block;
+    }
+    @media (max-width: 960px) {
+      .login-shell {
+        grid-template-columns: 1fr;
+      }
+      .login-brand-col {
+        padding: 28px 20px;
+      }
+      .login-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#login-main" class="skip-link" data-i18n="skip_to_content">মূল অংশে যান</a>
+  <div id="reading-guide" aria-hidden="true"></div>
+
+  <!-- Consistent Utility Accessibility Bar -->
+  <div class="utility-bar" role="region" aria-label="Accessibility toolbar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <a href="index.html" class="portal-badge">
+          <span class="portal-dot" aria-hidden="true"></span>
+          <span>← <span data-i18n="brand_title">ঢাকা উত্তর সিটি কর্পোরেশন</span></span>
+        </a>
+      </div>
+      <div class="utility-controls">
+        <div class="a11y-group">
+          <button type="button" id="btn-font-dec" class="a11y-btn">A-</button>
+          <button type="button" id="btn-font-reset" class="a11y-btn">A</button>
+          <button type="button" id="btn-font-inc" class="a11y-btn">A+</button>
+        </div>
+        <div class="a11y-group">
+          <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
+          <button type="button" id="btn-guide" class="a11y-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
+        </div>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
+          <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="login-main" class="login-shell">
+    <!-- Left Civic Identity Panel -->
+    <section class="login-brand-col">
+      <div>
+        <a href="index.html" class="brand-lockup" style="margin-bottom:24px">
+          <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="21" fill="#006A4E" stroke="#A7F3D0" stroke-width="2" />
+            <circle cx="22" cy="22" r="10" fill="#B91C1C" />
+            <path d="M22 14L24.5 20H19.5L22 14Z" fill="#FFFFFF" />
+            <rect x="17" y="21" width="10" height="6" rx="1.5" fill="#FFFFFF" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title" style="color:#ffffff" data-i18n="brand_title">ঢাকা উত্তর সিটি কর্পোরেশন</span>
+            <span class="brand-sub" style="color:#a7f3d0">Dhaka North City Corporation · e-Revenue</span>
+          </span>
+        </a>
+
+        <div class="hero-eyebrow">একক নাগরিক অ্যাকাউন্ট · myGov &amp; DNCC SSO</div>
+        <h1 style="margin:0 0 12px;font-size:clamp(1.6rem,2.4vw,2.15rem);line-height:1.25" data-i18n="login_headline">আপনার সকল সিটি কর্পোরেশন সেবা এখন একটি নিরাপদ অ্যাকাউন্টে</h1>
+        <p style="margin:0;color:#d1fae5;font-size:0.95rem">Sign in once with your National ID (NID) or myGov account to pay holding tax, renew trade licenses, download QR receipts, and track live applications.</p>
+
+        <div class="login-trust-stack">
+          <div class="login-trust-item">
+            <span aria-hidden="true" style="color:#a7f3d0;font-weight:700">✓</span>
+            <div>
+              <div style="font-weight:600;font-size:0.9rem">তাৎক্ষণিক হোল্ডিং ট্যাক্স রসিদ ও ১০% রিবেট</div>
+              <div style="font-size:0.78rem;color:#a7f3d0">Instant QR Holding Tax receipts &amp; early-payment rebate</div>
+            </div>
+          </div>
+          <div class="login-trust-item">
+            <span aria-hidden="true" style="color:#a7f3d0;font-weight:700">✓</span>
+            <div>
+              <div style="font-weight:600;font-size:0.9rem">ট্রেড লাইসেন্স নবায়ন ও আবেদন ট্র্যাকার</div>
+              <div style="font-size:0.78rem;color:#a7f3d0">One-click Trade License renewal &amp; live zone verification</div>
+            </div>
+          </div>
+          <div class="login-trust-item">
+            <span aria-hidden="true" style="color:#a7f3d0;font-weight:700">✓</span>
+            <div>
+              <div style="font-weight:600;font-size:0.9rem">২৫৬-বিট এনক্রিপ্টেড এনআইডি / ওটিপি সুরক্ষা</div>
+              <div style="font-size:0.78rem;color:#a7f3d0">NID + SMS OTP verified citizen privacy (WCAG 2.1 AA)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:0.82rem;color:#a7f3d0">
+        সহায়তা প্রয়োজন? ২৪/৭ কল সেন্টার: <strong style="color:#ffffff">১৬১০৬</strong> · erevenue.dncc.gov.bd
+      </div>
+    </section>
+
+    <!-- Right Accessible Login Card -->
+    <section class="login-form-col">
+      <div class="login-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <h2 style="margin:0;font-size:1.3rem" data-i18n="citizen_login">নাগরিক লগইন · Citizen Login</h2>
+          <a href="tel:16106" class="hotline-pill">☎ ১৬১০৬</a>
+        </div>
+
+        <p style="margin:0;font-size:0.875rem;color:var(--ink-600)" data-i18n="login_card_sub">আপনার মোবাইল নম্বর অথবা জাতীয় পরিচয়পত্র (NID) দিয়ে লগইন করুন।</p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="nid">নাগরিক (NID / মোবাইল)</button>
+          <button type="button" class="auth-tab" data-auth-tab="holding">হোল্ডিং / ট্রেড নম্বর</button>
+        </div>
+
+        <form id="citizen-login-form" style="display:flex;flex-direction:column;gap:14px">
+          <div>
+            <label id="id-field-label" for="citizen-id" class="form-label">জাতীয় পরিচয়পত্র (NID) বা মোবাইল নম্বর</label>
+            <input id="citizen-id" class="form-input" type="text" required placeholder="017XX-XXXXXX / 10 or 17 digit NID" />
+          </div>
+          <div>
+            <label for="citizen-pass" class="form-label">পাসওয়ার্ড অথবা ৬-সংখ্যার ওটিপি (Password / OTP)</label>
+            <input id="citizen-pass" class="form-input" type="password" required placeholder="••••••••••••" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.84rem">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" checked />
+              <span>আমাকে মনে রাখুন</span>
+            </label>
+            <a href="#forgot" style="color:var(--brand-700);font-weight:600">পাসওয়ার্ড ভুলে গেছেন?</a>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="login_btn_submit">সাইন ইন করুন · Sign In with OTP →</button>
+        </form>
+
+        <div id="login-feedback" class="login-feedback" role="status" aria-live="polite"></div>
+
+        <div class="or-divider">অথবা · OR</div>
+
+        <a href="services.html" class="btn btn-secondary" style="width:100%;background:var(--brand-50)" data-i18n="login_mygov_btn">মাইগভ (myGov.bd) দিয়ে একক লগইন করুন</a>
+
+        <div style="text-align:center;font-size:0.84rem;color:var(--ink-600)">
+          নতুন নাগরিক অ্যাকাউন্ট নেই? <a href="services.html" style="color:var(--brand-700);font-weight:700">বিনামূল্যে নিবন্ধন করুন →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-auth-tab]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isHolding = btn.getAttribute("data-auth-tab") === "holding";
+        document.getElementById("id-field-label").textContent = isHolding
+          ? "হোল্ডিং নম্বর বা ট্রেড লাইসেন্স নম্বর (Holding / License ID)"
+          : "জাতীয় পরিচয়পত্র (NID) বা মোবাইল নম্বর";
+        document.getElementById("citizen-id").placeholder = isHolding
+          ? "e.g. DNCC-Z1-45210 / TRAD-DNCC-00912"
+          : "017XX-XXXXXX / 10 or 17 digit NID";
+      });
+    });
+
+    document.getElementById("citizen-login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fb = document.getElementById("login-feedback");
+      fb.textContent = "✓ ডেমো ভেরিফিকেশন সফল! ই-রেভিনিউ নাগরিক সেবাসমূহ পোর্টালে নিয়ে যাওয়া হচ্ছে...";
+      fb.classList.add("show");
+      setTimeout(() => { window.location.href = "services.html"; }, 1200);
+    });
+  </script>
+</body>
+</html>

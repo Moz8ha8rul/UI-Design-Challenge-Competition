@@ -1,0 +1,701 @@
+/* ==========================================================================
+   DNCC Redesign — Complete Bilingual Content & Real Civic Dataset (BN / EN)
+   ========================================================================== */
+
+window.DNCC_DATA = {
+  i18n: {
+    bn: {
+      skip_to_content: "মূল অংশে যান",
+      portal_name: "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+      contrast_label: "হাই কন্ট্রাস্ট",
+      guide_label: "রিডিং গাইড",
+      brand_title: "ঢাকা উত্তর সিটি কর্পোরেশন",
+      brand_sub: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+      nav_services: "সেবাসমূহ",
+      nav_notices: "নোটিশ ও দরপত্র",
+      nav_health: "স্বাস্থ্য ও ডেঙ্গু",
+      nav_zones: "অঞ্চল ও ওয়ার্ড",
+      nav_governance: "প্রশাসন",
+      citizen_login: "নাগরিক লগইন",
+      hotline_short: "১৬১০৬",
+
+      // Hero
+      hero_eyebrow: "ডিজিটাল নাগরিক পোর্টাল · ১০টি অঞ্চল · ৫৪টি ওয়ার্ড",
+      hero_title: "ঢাকা উত্তরের সকল নাগরিক সেবা, এখন এক জায়গায়",
+      hero_sub: "হোল্ডিং ট্যাক্স পরিশোধ, ট্রেড লাইসেন্স নবায়ন, জন্ম নিবন্ধন ও জরুরি অভিযোগ দাখিল করুন দ্রুত, নিরাপদে এবং স্বচ্ছভাবে।",
+      search_placeholder: "কী সেবা খুঁজছেন? যেমন: হোল্ডিং ট্যাক্স, ট্রেড লাইসেন্স, ডেঙ্গু, ওয়ার্ড...",
+      search_btn: "খুঁজুন",
+      popular_label: "জনপ্রিয়:",
+      chip_tax: "হোল্ডিং ট্যাক্স",
+      chip_trade: "ট্রেড লাইসেন্স",
+      chip_birth: "জন্ম নিবন্ধন",
+      chip_dengue: "ডেঙ্গু ও মশক নিধন",
+      chip_graveyard: "স্মার্ট কবরস্থান",
+      chip_grs: "অভিযোগ (GRS)",
+
+      live_panel_title: "দৈনিক নাগরিক আপডেট",
+      live_badge: "লাইভ · ২৮ ডিসে ২০২৬",
+      metric_waste_label: "দৈনিক বর্জ্য অপসারণ",
+      metric_waste_val: "৩,৬২৭ মে. টন",
+      metric_waste_tag: "সক্রিয়",
+      metric_vit_label: "ভিটামিন ‘এ’ প্লাস ক্যাম্পেইন",
+      metric_vit_val: "ওয়ার্ডভিত্তিক কেন্দ্রসমূহ",
+      metric_vit_tag: "চলমান",
+      metric_air_label: "বায়ু মান ও হিট স্ট্রোক তথ্য",
+      metric_air_val: "লাইভ ড্যাশবোর্ড দেখুন",
+      metric_air_tag: "সতর্কতা",
+
+      // Section 03
+      sec_services_kicker: "নাগরিক অগ্রাধিকার সেবা",
+      sec_services_title: "প্রধান নাগরিক সেবাসমূহ",
+      sec_services_desc: "সবচেয়ে বেশি ব্যবহৃত ডিজিটাল সেবাসমূহ—সুস্পষ্ট সময়সীমা, নির্ধারিত ফি ও সরাসরি অনলাইন আবেদনসহ।",
+      btn_all_services: "ই-রেভিনিউ ও সকল সেবাসমূহ দেখুন",
+
+      // Section 04
+      sec_info_kicker: "তথ্য ও বিজ্ঞপ্তি",
+      sec_info_title: "নোটিশ বোর্ড, দরপত্র ও আঞ্চলিক তথ্য",
+      sec_info_desc: "সাম্প্রতিক সরকারি বিজ্ঞপ্তি, দরপত্র, অফিস আদেশ এবং আপনার অঞ্চলের কার্যালয়ের তথ্য।",
+      tab_all: "সকল নোটিশ",
+      tab_tender: "দরপত্র ও ই-জিপি",
+      tab_order: "অফিস আদেশ",
+      tab_news: "খবর ও কার্যক্রম",
+      btn_archive: "সকল নোটিশ আর্কাইভ দেখুন",
+      zone_finder_title: "আপনার অঞ্চল ও ওয়ার্ড খুঁজুন",
+      zone_finder_desc: "ঢাকা উত্তর সিটি কর্পোরেশনের ১০টি আঞ্চলিক কার্যালয় ও দায়িত্বপ্রাপ্ত কর্মকর্তার তথ্য।",
+      zone_select_label: "অঞ্চল নির্বাচন করুন (অঞ্চল ১ – ১০)",
+      civic_dash_title: "পরিবেশ ও নগর স্বাস্থ্য ড্যাশবোর্ড",
+      dash_dengue: "ডেঙ্গু ও মশক নিধন",
+      dash_dengue_sub: "দৈনিক ফগিং ও পরীক্ষা কেন্দ্র",
+      dash_air: "বায়ু মান সূচক (AQI)",
+      dash_air_sub: "পিএইচসি লাইভ মনিটরিং",
+      dash_heat: "হিট স্ট্রোক ড্যাশবোর্ড",
+      dash_heat_sub: "তাপদাহ ও নিরাপদ আশ্রয়",
+      dash_map: "ডিএনসিসি নগর ভবন",
+      dash_map_sub: "গুলশান-২ · রবি–বৃহঃ ৯টা–৫টা",
+
+      // Section 05
+      sec_gov_kicker: "সুশাসন ও জবাবদিহিতা",
+      sec_gov_title: "প্রশাসন ও স্বচ্ছতা",
+      sec_gov_desc: "নেতৃত্ব, সিটিজেন চার্টার, বাজেট, তথ্য অধিকার এবং বার্ষিক কর্মসম্পাদন প্রতিবেদন।",
+
+      // Section 06
+      emergency_title: "জরুরি যোগাযোগ ও জাতীয় হটলাইন (২৪/৭)",
+      btn_all_hotlines: "সকল ২৩টি হটলাইন দেখুন",
+      footer_address: "নগর ভবন, প্লট ২৩-২৬, সড়ক ৪৬, গুলশান-২, ঢাকা-১২১২, বাংলাদেশ।",
+      footer_hours: "অফিস সময়: রবিবার – বৃহস্পতিবার, সকাল ৯:০০ – বিকাল ৫:০০",
+      footer_col_services: "নাগরিক সেবাসমূহ",
+      footer_col_gov: "স্বচ্ছতা ও নীতিমালা",
+      footer_col_access: "জাতীয় পোর্টাল ও অ্যাক্সেসিবিলিটি",
+      footer_attribution: "পরিকল্পনা ও বাস্তবায়ন: মন্ত্রিপরিষদ বিভাগ, এটুআই (a2i), বিসিসি, ডিওআইসিটি ও বেসিস।",
+      footer_updated: "সর্বশেষ হালনাগাদ: ২৮ ডিসেম্বর ২০২৬ · WCAG 2.1 AA",
+
+      // Inner Page (Services Hub)
+      bc_home: "হোম",
+      bc_services: "নাগরিক সেবাসমূহ ও ই-রেভিনিউ হাব",
+      inner_title: "নাগরিক সেবাসমূহ ও ই-রেভিনিউ হাব",
+      inner_sub: "হোল্ডিং ট্যাক্স পরিশোধ, ট্রেড লাইসেন্স নবায়ন এবং জন্ম-মৃত্যু নিবন্ধনের অনলাইন সেবা, নির্ধারিত ফি ও আবেদনের অবস্থান যাচাই করুন।",
+      tracker_title: "আবেদনের অবস্থা যাচাই করুন",
+      tracker_sub: "হোল্ডিং ট্যাক্স, ট্রেড লাইসেন্স বা মিউটেশন ট্র্যাকিং নম্বর দিন:",
+      tracker_btn: "যাচাই করুন",
+      cat_tax: "হোল্ডিং ট্যাক্স ও ই-রেভিনিউ",
+      cat_trade: "ট্রেড লাইসেন্স",
+      cat_birth: "জন্ম ও মৃত্যু নিবন্ধন",
+      cat_other: "কবরস্থান, হল ও রাস্তা খনন",
+      process_title: "ধাপে ধাপে অনলাইন সেবা প্রক্রিয়া",
+      docs_title: "প্রয়োজনীয় কাগজপত্র",
+      sla_title: "সিটিজেন চার্টার — নির্ধারিত ফি ও সময়সীমা",
+      est_title: "আনুমানিক হোল্ডিং ট্যাক্স ও ফি ক্যালকুলেটর",
+      est_desc: "বার্ষিক মূল্যায়ন অনুযায়ী আনুমানিক কর ও ১০% সময়মতো পরিশোধ রিবেট হিসাব করুন।",
+      est_zone: "অঞ্চল নির্বাচন করুন",
+      est_type: "ভবনের ধরণ",
+      est_value: "আনুমানিক বার্ষিক মূল্যায়ন (টাকা)",
+      est_btn: "হিসাব দেখুন",
+      helpdesk_title: "ই-রেভিনিউ অটোমেশন হেল্পডেস্ক",
+      faq_title: "সাধারণ জিজ্ঞাসা (FAQ)",
+      modal_hotlines_title: "সকল ২৩টি জাতীয় ও সিটি কর্পোরেশন জরুরি হটলাইন",
+      modal_hotlines_search: "হটলাইন বা সেবার নাম খুঁজুন...",
+      modal_login_title: "নাগরিক ই-রেভিনিউ ও মাইগভ (myGov) লগইন",
+      step1_t: "অনলাইন ফরম পূরণ",
+      step1_d: "হোল্ডিং বা লাইসেন্স নম্বর ও এনআইডি তথ্য দিয়ে আবেদন জমা দিন।",
+      step2_t: "অঞ্চল যাচাইকরণ",
+      step2_d: "সংশ্লিষ্ট আঞ্চলিক রাজস্ব কর্মকর্তা দলিল ও তথ্য যাচাই করবেন।",
+      step3_t: "ডিজিটাল পেমেন্ট",
+      step3_d: "একপে, বিকাশ, নগদ বা সোনালী ব্যাংকের মাধ্যমে নিরাপদ ফি পরিশোধ।",
+      step4_t: "কিউআর সনদ ডাউনলোড",
+      step4_d: "তাৎক্ষণিক কিউআর-কোডযুক্ত ডিজিটাল রসিদ ও সনদ ডাউনলোড করুন।",
+      helpdesk_desc: "যেকোনো কারিগরি সহায়তা, বকেয়া যাচাই বা রিবেট সংক্রান্ত প্রশ্নের জন্য সরাসরি যোগাযোগ করুন।",
+      login_headline: "আপনার সকল সিটি কর্পোরেশন সেবা এখন একটি নিরাপদ অ্যাকাউন্টে",
+      login_card_sub: "আপনার মোবাইল নম্বর অথবা জাতীয় পরিচয়পত্র (NID) দিয়ে লগইন করুন।",
+      login_btn_submit: "সাইন ইন করুন (OTP) →",
+      login_mygov_btn: "মাইগভ (myGov.bd) দিয়ে একক লগইন করুন",
+      gov_c1: "সিটিজেন চার্টার",
+      gov_c1_1: "› সেবা প্রদান প্রতিশ্রুতি ও সময়সীমা (SLA)",
+      gov_c1_2: "› ফোকাল পয়েন্ট ও পরিবীক্ষণ কমিটি",
+      gov_c1_3: "› ত্রৈমাসিক / বার্ষিক মূল্যায়ন প্রতিবেদন",
+      gov_c2: "বাজেট ও প্রকল্প",
+      gov_c2_1: "› বার্ষিক বাজেট ২০২৬–২৭ ও আয়-ব্যয়",
+      gov_c2_2: "› SGI পরিচালন কৌশলপত্র ২০২০–২০৩০",
+      gov_c2_3: "› ই-জিপি (e-GP) দরপত্র ও প্রকল্পসমূহ",
+      gov_c3: "তথ্য অধিকার ও শুদ্ধাচার",
+      gov_c3_1: "› তথ্য প্রদানকারী কর্মকর্তা (RTI Desk)",
+      gov_c3_2: "› জাতীয় শুদ্ধাচার কৌশল কর্মপরিকল্পনা",
+      gov_c3_3: "› অভিযোগ প্রতিকার ব্যবস্থাপনা (GRS)",
+      gov_c4: "আইন ও বার্ষিক প্রতিবেদন",
+      gov_c4_1: "› স্থানীয় সরকার (সিটি কর্পোরেশন) আইন ২০০৯",
+      gov_c4_2: "› সিটি কর্পোরেশন আদর্শ কর তফসিল, ২০১৬",
+      gov_c4_3: "› বার্ষিক কর্মসম্পাদন চুক্তি ও প্রতিবেদন (APA)",
+      f_srv_1: "ই-রেভিনিউ ও হোল্ডিং ট্যাক্স",
+      f_srv_2: "ট্রেড লাইসেন্স ইস্যু ও নবায়ন",
+      f_srv_3: "জন্ম ও মৃত্যু নিবন্ধন",
+      f_srv_4: "স্মার্ট কবরস্থান ও কমিউনিটি হল",
+      f_gov_1: "সিটিজেন চার্টার ও আরটিআই",
+      f_gov_2: "নোটিশ বোর্ড ও ই-জিপি দরপত্র",
+      f_gov_3: "অভিযোগ প্রতিকার (GRS)",
+      f_gov_4: "নাগরিক লগইন (myGov / e-Revenue)",
+      f_acc_1: "বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+      f_acc_2: "মাইগভ (myGov.bd)",
+      f_acc_3: "ডিএনসিসি ই-রেভিনিউ পোর্টাল",
+      f_acc_4: "a2i UI Design Challenge 2026"
+    },
+
+    en: {
+      skip_to_content: "Skip to main content",
+      portal_name: "Bangladesh National Portal",
+      contrast_label: "High Contrast",
+      guide_label: "Reading Guide",
+      brand_title: "Dhaka North City Corporation",
+      brand_sub: "Government of Bangladesh",
+      nav_services: "Services",
+      nav_notices: "Notices & Tenders",
+      nav_health: "Health & Dengue",
+      nav_zones: "Zones & Wards",
+      nav_governance: "Governance",
+      citizen_login: "Citizen Login",
+      hotline_short: "16106",
+
+      // Hero
+      hero_eyebrow: "Digital Citizen Portal · 10 Zones · 54 Wards",
+      hero_title: "All Dhaka North Citizen Services, Now in One Place",
+      hero_sub: "Pay holding tax, renew trade licenses, apply for birth registration, and submit civic grievances quickly, transparently, and securely.",
+      search_placeholder: "What service do you need? e.g. Holding Tax, Trade License, Dengue, Ward...",
+      search_btn: "Search",
+      popular_label: "Popular:",
+      chip_tax: "Holding Tax",
+      chip_trade: "Trade License",
+      chip_birth: "Birth Registration",
+      chip_dengue: "Dengue & Mosquito",
+      chip_graveyard: "Smart Graveyard",
+      chip_grs: "Grievance (GRS)",
+
+      live_panel_title: "Daily Civic Status",
+      live_badge: "Live · 28 Dec 2026",
+      metric_waste_label: "Daily Waste Cleared",
+      metric_waste_val: "3,627 Metric Tons",
+      metric_waste_tag: "Active",
+      metric_vit_label: "Vitamin 'A' Plus Campaign",
+      metric_vit_val: "Ward-Wise Camp Centers",
+      metric_vit_tag: "Ongoing",
+      metric_air_label: "Air Quality & Heat Advisory",
+      metric_air_val: "Open Live Dashboards",
+      metric_air_tag: "Monitor",
+
+      // Section 03
+      sec_services_kicker: "Citizen-First Digital Services",
+      sec_services_title: "Core Citizen Services",
+      sec_services_desc: "Most-requested municipal services organized with clear SLAs, transparent fees, and direct online access.",
+      btn_all_services: "Open e-Revenue & Services Hub",
+
+      // Section 04
+      sec_info_kicker: "Updates & Public Records",
+      sec_info_title: "Notice Board, Tenders & Zone Info",
+      sec_info_desc: "Official circulars, e-GP tenders, office orders, and quick directory for all 10 DNCC regional zones.",
+      tab_all: "All Notices",
+      tab_tender: "Tenders & e-GP",
+      tab_order: "Office Orders",
+      tab_news: "News & Events",
+      btn_archive: "View Full Notice Archive",
+      zone_finder_title: "Find Your Zone & Ward Office",
+      zone_finder_desc: "Locate your Regional Executive Officer across DNCC Zones 1 to 10.",
+      zone_select_label: "Select Regional Zone (Zone 1 – 10)",
+      civic_dash_title: "Urban Health & Environment Dashboards",
+      dash_dengue: "Dengue & Mosquito Control",
+      dash_dengue_sub: "Fogging schedule & test clinics",
+      dash_air: "Air Quality Index (AQI)",
+      dash_air_sub: "PHC live public monitoring",
+      dash_heat: "Heat Stroke Dashboard",
+      dash_heat_sub: "Thermal alerts & cooling points",
+      dash_map: "DNCC Nagar Bhaban",
+      dash_map_sub: "Gulshan-2 · Sun–Thu 9 AM–5 PM",
+
+      // Section 05
+      sec_gov_kicker: "Accountability & Open Data",
+      sec_gov_title: "Governance & Transparency",
+      sec_gov_desc: "Leadership directory, Citizen Charter commitments, municipal budget, Right to Information, and APA reports.",
+
+      // Section 06
+      emergency_title: "Emergency Contacts & National Hotlines (24/7)",
+      btn_all_hotlines: "View All 23 Hotlines",
+      footer_address: "Nagar Bhaban, Plot 23-26, Road 46, Gulshan-2, Dhaka-1212, Bangladesh.",
+      footer_hours: "Office Hours: Sunday – Thursday, 9:00 AM – 5:00 PM",
+      footer_col_services: "Citizen Services",
+      footer_col_gov: "Transparency & Policies",
+      footer_col_access: "National Portal & Accessibility",
+      footer_attribution: "Planning & Implementation: Cabinet Division, a2i, BCC, DOICT & BASIS.",
+      footer_updated: "Last Updated: 28 December 2026 · WCAG 2.1 AA",
+
+      // Inner Page
+      bc_home: "Home",
+      bc_services: "Citizen Services & e-Revenue Hub",
+      inner_title: "Citizen Services & e-Revenue Hub",
+      inner_sub: "Apply online, estimate holding tax or trade license fees, review Citizen Charter timelines, and track your application status.",
+      tracker_title: "Track Your Application",
+      tracker_sub: "Enter Holding Tax, Trade License, or Mutation tracking ID:",
+      tracker_btn: "Track Status",
+      cat_tax: "Holding Tax & e-Revenue",
+      cat_trade: "Trade License",
+      cat_birth: "Birth & Death Reg.",
+      cat_other: "Graveyard, Halls & Permits",
+      process_title: "Step-by-Step Online Process",
+      docs_title: "Required Documents",
+      sla_title: "Citizen Charter — Official Fee & Delivery SLA",
+      est_title: "Holding Tax & Fee Estimator",
+      est_desc: "Estimate annual municipal holding tax including the 10% early-payment rebate.",
+      est_zone: "Select DNCC Zone",
+      est_type: "Property Usage",
+      est_value: "Estimated Annual Valuation (BDT)",
+      est_btn: "Calculate Estimate",
+      helpdesk_title: "e-Revenue Automation Helpdesk",
+      faq_title: "Frequently Asked Questions",
+      modal_hotlines_title: "All 23 National & Municipal Emergency Hotlines",
+      modal_hotlines_search: "Search hotline number or service...",
+      modal_login_title: "Citizen e-Revenue & myGov Sign In",
+      step1_t: "Submit Online Form",
+      step1_d: "Apply with your Holding/License number and National ID details.",
+      step2_t: "Zone Verification",
+      step2_d: "Regional revenue officers review and verify your documents.",
+      step3_t: "Digital Payment",
+      step3_d: "Pay securely via EkPay, bKash, Nagad, or Sonali Bank.",
+      step4_t: "Download QR Receipt",
+      step4_d: "Receive your verified QR-coded digital receipt or certificate.",
+      helpdesk_desc: "Contact our automated helpdesk for technical support, due verification, or rebate inquiries.",
+      login_headline: "All Your Municipal Services in One Secure Citizen Account",
+      login_card_sub: "Sign in with your Mobile Number or National ID (NID).",
+      login_btn_submit: "Sign In with OTP →",
+      login_mygov_btn: "Continue with myGov (myGov.bd) SSO",
+      gov_c1: "Citizen Charter",
+      gov_c1_1: "› Service Delivery Commitments (SLA)",
+      gov_c1_2: "› Focal Point & Monitoring Committee",
+      gov_c1_3: "› Quarterly & Annual Evaluation Reports",
+      gov_c2: "Budget & Projects",
+      gov_c2_1: "› Annual Municipal Budget 2026–27",
+      gov_c2_2: "› SGI Strategic Plan 2020–2030",
+      gov_c2_3: "› e-GP Tenders & Development Projects",
+      gov_c3: "RTI & Integrity",
+      gov_c3_1: "› RTI Designated Information Officer",
+      gov_c3_2: "› National Integrity Strategy Action Plan",
+      gov_c3_3: "› Grievance Redress System (GRS)",
+      gov_c4: "Laws & APA Reports",
+      gov_c4_1: "› Local Government (City Corp.) Act 2009",
+      gov_c4_2: "› Ideal Tax Schedule 2016",
+      gov_c4_3: "› Annual Performance Agreement (APA)",
+      f_srv_1: "e-Revenue & Holding Tax",
+      f_srv_2: "Trade License Issue & Renewal",
+      f_srv_3: "Birth & Death Registration",
+      f_srv_4: "Smart Graveyard & Community Halls",
+      f_gov_1: "Citizen Charter & RTI",
+      f_gov_2: "Notice Board & e-GP Tenders",
+      f_gov_3: "Grievance Redress (GRS)",
+      f_gov_4: "Citizen Login (myGov / e-Revenue)",
+      f_acc_1: "Bangladesh National Portal",
+      f_acc_2: "myGov (myGov.bd)",
+      f_acc_3: "DNCC e-Revenue Portal",
+      f_acc_4: "a2i UI Design Challenge 2026"
+    }
+  },
+
+  services: [
+    {
+      id: "holding-tax",
+      cat: "tax",
+      icon: "building",
+      tone: "emerald",
+      href: "services.html#tax",
+      status: { bn: "অনলাইন সেবা", en: "Online" },
+      statusClass: "status-online",
+      title: { bn: "ই-রেভিনিউ ও হোল্ডিং ট্যাক্স", en: "e-Revenue & Holding Tax" },
+      desc: {
+        bn: "অনলাইনে হোল্ডিং ট্যাক্স পরিশোধ, নতুন হোল্ডিং নম্বর আবেদন, বকেয়া যাচাই এবং হোল্ডিং নামজারী (মিউটেশন)।",
+        en: "Pay municipal holding tax online, request a new holding number, verify dues, or submit property mutation."
+      },
+      sla: { bn: "তাৎক্ষণিক রসিদ · ১০% রিবেট", en: "Instant Receipt · 10% Rebate" },
+      cta: { bn: "পরিশোধ ও আবেদন", en: "Pay & Apply" }
+    },
+    {
+      id: "trade-license",
+      cat: "trade",
+      icon: "briefcase",
+      tone: "blue",
+      href: "services.html#trade",
+      status: { bn: "ই-ট্রেড লাইসেন্স", en: "e-License" },
+      statusClass: "status-info",
+      title: { bn: "ট্রেড লাইসেন্স ইস্যু ও নবায়ন", en: "Trade License Issue & Renewal" },
+      desc: {
+        bn: "নতুন ব্যবসার ট্রেড লাইসেন্স আবেদন, বার্ষিক নবায়ন, কিউআর ভেরিফিকেশন এবং আদর্শ কর তফসিল ২০১৬।",
+        en: "Apply for a new business trade license, renew annually online, verify QR certificates, and check Tax Schedule 2016."
+      },
+      sla: { bn: "সময়: ৩–৫ কর্মদিবস", en: "SLA: 3–5 Working Days" },
+      cta: { bn: "আবেদন ও নবায়ন", en: "Issue / Renew" }
+    },
+    {
+      id: "birth-death",
+      cat: "birth",
+      icon: "idcard",
+      tone: "emerald",
+      href: "services.html#birth",
+      status: { bn: "অঞ্চলভিত্তিক", en: "Zone-Wise" },
+      statusClass: "status-online",
+      title: { bn: "জন্ম ও মৃত্যু নিবন্ধন", en: "Birth & Death Registration" },
+      desc: {
+        bn: "জন্ম ও মৃত্যু সনদের অনলাইন আবেদন, সংশোধন নির্দেশিকা এবং অঞ্চলভিত্তিক দায়িত্বপ্রাপ্ত কর্মকর্তার তালিকা।",
+        en: "Online birth and death certificate applications, correction guidelines, and designated zone registrar contacts."
+      },
+      sla: { bn: "সময়: ৭ কর্মদিবস", en: "SLA: 7 Working Days" },
+      cta: { bn: "নিবন্ধন ও তালিকা", en: "Register & Directory" }
+    },
+    {
+      id: "dengue-health",
+      cat: "health",
+      icon: "heart",
+      tone: "crimson",
+      href: "#notices",
+      status: { bn: "লাইভ ড্যাশবোর্ড", en: "Live Monitor" },
+      statusClass: "status-alert",
+      title: { bn: "ডেঙ্গু, মশক নিধন ও নগর স্বাস্থ্য", en: "Dengue, Mosquito & Urban Health" },
+      desc: {
+        bn: "দৈনিক ডেঙ্গু পরিস্থিতি, ওয়ার্ডভিত্তিক ফগিং সময়সূচি, ভিটামিন ‘এ’ প্লাস কেন্দ্র এবং প্রাথমিক স্বাস্থ্যসেবা।",
+        en: "Daily Dengue dashboard, ward mosquito fogging schedules, Vitamin A+ camp centers, and primary health clinics."
+      },
+      sla: { bn: "বিনামূল্যে ডেঙ্গু পরীক্ষা", en: "Free Dengue Screening" },
+      cta: { bn: "স্বাস্থ্য সেবা দেখুন", en: "Open Health Hub" }
+    },
+    {
+      id: "graveyard-hall",
+      cat: "other",
+      icon: "calendar",
+      tone: "amber",
+      href: "services.html#other",
+      status: { bn: "স্মার্ট বুকিং", en: "Smart Portal" },
+      statusClass: "status-amber",
+      title: { bn: "স্মার্ট কবরস্থান ও কমিউনিটি সেন্টার", en: "Smart Graveyard & Community Halls" },
+      desc: {
+        bn: "ডিজিটাল কবরস্থান ব্যবস্থাপনা ও সনদ, উত্তরা ও আঞ্চলিক কমিউনিটি সেন্টার বুকিং এবং হালনাগাদ ভাড়ার তালিকা।",
+        en: "Smart graveyard registry & mobile app, Uttara and zone community center booking, and transparent rate charts."
+      },
+      sla: { bn: "স্বচ্ছ নির্ধারিত ভাড়া", en: "Transparent Rate Chart" },
+      cta: { bn: "বুকিং ও রেইট চার্ট", en: "Book & Rates" }
+    },
+    {
+      id: "waste-grs",
+      cat: "other",
+      icon: "shield",
+      tone: "emerald",
+      href: "services.html#other",
+      status: { bn: "২৪/৭ অভিযোগ", en: "24/7 GRS" },
+      statusClass: "status-online",
+      title: { bn: "বর্জ্য, রাস্তা খনন ও অভিযোগ (GRS)", en: "Waste, Road Permits & GRS" },
+      desc: {
+        bn: "অনলাইনে নাগরিক অভিযোগ দাখিল (grs.gov.bd), রাস্তা খননের অনুমতি, বর্জ্য অপসারণ ও সড়কবাতি মেরামত।",
+        en: "Submit citizen grievances via GRS, request road digging permits, report waste issues or streetlight faults."
+      },
+      sla: { bn: "হটলাইন: ১৬১০৬", en: "Hotline: 16106" },
+      cta: { bn: "অভিযোগ দাখিল", en: "Submit Grievance" }
+    }
+  ],
+
+  notices: [
+    {
+      cat: "notice",
+      day: { bn: "২৮", en: "28" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "জরুরি বিজ্ঞপ্তি", en: "Urgent Notice" },
+      tagClass: "status-alert",
+      title: {
+        bn: "মাননীয় প্রধানমন্ত্রীর শীতবস্ত্র বিতরণ কর্মসূচি বাস্তবায়ন সংক্রান্ত জরুরি বিজ্ঞপ্তি",
+        en: "Urgent Notice regarding the Hon'ble Prime Minister's Winter Clothing Distribution Program"
+      }
+    },
+    {
+      cat: "order",
+      day: { bn: "২৭", en: "27" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "অফিস আদেশ", en: "Office Order" },
+      tagClass: "status-info",
+      title: {
+        bn: "“মোটর সাইকেল বরাদ্দ নীতিমালা ২০২৬” অনুমোদন ও মাঠ পর্যায়ে বাস্তবায়ন সংক্রান্ত আদেশ",
+        en: "Office Order on Approval and Implementation of 'Motorcycle Allocation Policy 2026'"
+      }
+    },
+    {
+      cat: "notice",
+      day: { bn: "২৪", en: "24" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "ভাড়া ও রেইট", en: "Rate Chart" },
+      tagClass: "status-amber",
+      title: {
+        bn: "উত্তরা কমিউনিটি সেন্টারের ভাড়া পুনঃনির্ধারণ ও অনলাইন বুকিং নির্দেশিকা সংক্রান্ত বিজ্ঞপ্তি",
+        en: "Revised Rental Tariff and Online Booking Guidelines for Uttara Community Center"
+      }
+    },
+    {
+      cat: "tender",
+      day: { bn: "২৩", en: "23" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "ই-জিপি দরপত্র", en: "e-GP Tender" },
+      tagClass: "status-online",
+      title: {
+        bn: "অঞ্চল-১ ও অঞ্চল-২ এর সড়কবাতি আধুনিকায়ন ও ড্রেনেজ সংস্কার কাজের ই-দরপত্র আহ্বান (IFT-2026/114)",
+        en: "e-GP Tender Invitation for LED Streetlight Modernization & Drainage Upgrade in Zones 1 & 2"
+      }
+    },
+    {
+      cat: "news",
+      day: { bn: "২৩", en: "23" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "কার্যক্রম ও খবর", en: "News & Events" },
+      tagClass: "status-info",
+      title: {
+        bn: "ডিএনসিসি পুষ্প মেলা এবং শীতকালীন পিঠা উৎসব ২০২৬ উদযাপন ও অংশগ্রহণ সংক্রান্ত সংবাদ বিজ্ঞপ্তি",
+        en: "DNCC Flower Fair & Winter Pitha Festival 2026 Schedule and Citizen Participation"
+      }
+    }
+  ],
+
+  zones: [
+    { id: 1, bn: "অঞ্চল-১ (উত্তরা)", en: "Zone 1 (Uttara)", wards: "ওয়ার্ড ১, ১৭", wardsEn: "Wards 1, 17", office: "আঞ্চলিক কার্যালয়, সেক্টর-৬, উত্তরা, ঢাকা", officeEn: "Regional Office, Sector 6, Uttara, Dhaka", phone: "০২-৪৮৯৫২২১০" },
+    { id: 2, bn: "অঞ্চল-২ (মিরপুর)", en: "Zone 2 (Mirpur)", wards: "ওয়ার্ড ২–৮, ১৫", wardsEn: "Wards 2–8, 15", office: "মিরপুর-২, স্টেডিয়াম সংলগ্ন, ঢাকা", officeEn: "Mirpur-2, Near National Stadium, Dhaka", phone: "০২-৫৮০৫৪১২০" },
+    { id: 3, bn: "অঞ্চল-৩ (মহাখালী ও গুলশান)", en: "Zone 3 (Mohakhali & Gulshan)", wards: "ওয়ার্ড ১৮–২৫, ৩৫, ৩৬", wardsEn: "Wards 18–25, 35, 36", office: "মহাখালী কমিউনিটি সেন্টার কমপ্লেক্স, ঢাকা", officeEn: "Mohakhali Community Center Complex, Dhaka", phone: "০২-৯৮৯৬১৪৫" },
+    { id: 4, bn: "অঞ্চল-৪ (মিরপুর-১০)", en: "Zone 4 (Mirpur-10)", wards: "ওয়ার্ড ৯–১৪, ১৬", wardsEn: "Wards 9–14, 16", office: "মিরপুর-১০ গোলচত্বর সংলগ্ন, ঢাকা", officeEn: "Near Mirpur-10 Circle, Dhaka", phone: "০২-৯০০৪৩২১" },
+    { id: 5, bn: "অঞ্চল-৫ (কারওয়ান বাজার ও মোহাম্মদপুর)", en: "Zone 5 (Karwan Bazar & Mohammadpur)", wards: "ওয়ার্ড ২৬–৩৪", wardsEn: "Wards 26–34", office: "কারওয়ান বাজার আঞ্চলিক কার্যালয়, ঢাকা", officeEn: "Karwan Bazar Regional Office, Dhaka", phone: "০২-৯১৩৪৫২২" },
+    { id: 6, bn: "অঞ্চল-৬ (উত্তরা ও তুরাগ)", en: "Zone 6 (Uttara & Turag)", wards: "ওয়ার্ড ৫১–৫৪", wardsEn: "Wards 51–54", office: "উত্তরা সেক্টর-১০, তুরাগ, ঢাকা", officeEn: "Sector 10, Uttara / Turag, Dhaka", phone: "০২-৪৮৯৬৩১১২" },
+    { id: 7, bn: "অঞ্চল-৭ (দক্ষিণখান)", en: "Zone 7 (Dakshinkhan)", wards: "ওয়ার্ড ৪৭–৫০", wardsEn: "Wards 47–50", office: "দক্ষিণখান আঞ্চলিক কার্যালয়, ঢাকা", officeEn: "Dakshinkhan Regional Office, Dhaka", phone: "০২-৪৮৯৫৭৭৪০" },
+    { id: 8, bn: "অঞ্চল-৮ (উত্তরখান)", en: "Zone 8 (Uttarkhan)", wards: "ওয়ার্ড ৪৪–৪৬", wardsEn: "Wards 44–46", office: "উত্তরখান মাজার রোড, ঢাকা", officeEn: "Uttarkhan Mazar Road, Dhaka", phone: "০২-৪৮৯৫৮৮২০" },
+    { id: 9, bn: "অঞ্চল-৯ (ভাটারা ও বাড্ডা)", en: "Zone 9 (Vatara & Badda)", wards: "ওয়ার্ড ৩৯, ৪০, ৪৩", wardsEn: "Wards 39, 40, 43", office: "ভাটারা আঞ্চলিক কার্যালয়, নতুন বাজার, ঢাকা", officeEn: "Vatara Regional Office, Natun Bazar, Dhaka", phone: "০২-৮৪১৬২৫০" },
+    { id: 10, bn: "অঞ্চল-১০ (সাতারকুল)", en: "Zone 10 (Satarkul)", wards: "ওয়ার্ড ৩৭, ৩৮, ৪১, ৪২", wardsEn: "Wards 37, 38, 41, 42", office: "সাতারকুল, বাড্ডা, ঢাকা", officeEn: "Satarkul, Badda, Dhaka", phone: "০২-৮৪১৭৯১০" }
+  ],
+
+  leaders: [
+    {
+      initials: "PM",
+      role: { bn: "মাননীয় প্রধানমন্ত্রীর কার্যালয়", en: "Office of the Hon'ble Prime Minister" },
+      name: { bn: "প্রধানমন্ত্রীর কার্যালয়", en: "Prime Minister's Office" },
+      org: { bn: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার", en: "Government of Bangladesh" }
+    },
+    {
+      initials: "MN",
+      role: { bn: "মাননীয় মন্ত্রীর দপ্তর", en: "Office of the Hon'ble Minister" },
+      name: { bn: "স্থানীয় সরকার মন্ত্রী মহোদয়ের দপ্তর", en: "Minister of LGRD & Cooperatives" },
+      org: { bn: "স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়", en: "Ministry of LGRD & Cooperatives" }
+    },
+    {
+      initials: "SM",
+      role: { bn: "মাননীয় প্রতিমন্ত্রীর দপ্তর", en: "Office of the Hon'ble State Minister" },
+      name: { bn: "প্রতিমন্ত্রী মহোদয়ের দপ্তর", en: "State Minister, Local Government" },
+      org: { bn: "স্থানীয় সরকার বিভাগ", en: "Local Government Division" }
+    },
+    {
+      initials: "AD",
+      role: { bn: "প্রশাসক, ডিএনসিসি", en: "Administrator, DNCC" },
+      name: { bn: "প্রশাসক মহোদয়ের দপ্তর", en: "Office of the Administrator" },
+      org: { bn: "ঢাকা উত্তর সিটি কর্পোরেশন", en: "Dhaka North City Corporation" }
+    }
+  ],
+
+  hotlines: [
+    { num: "16106", bnNum: "১৬১০৬", bn: "ডিএনসিসি কল সেন্টার", en: "DNCC Hotline", primary: true },
+    { num: "999", bnNum: "৯৯৯", bn: "জাতীয় জরুরি সেবা", en: "National Emergency" },
+    { num: "333", bnNum: "৩৩৩", bn: "সরকারি তথ্য ও সেবা", en: "Govt. Info & Services" },
+    { num: "102", bnNum: "১০২", bn: "ফায়ার সার্ভিস", en: "Fire Service" },
+    { num: "109", bnNum: "১০৯", bn: "নারী ও শিশু নির্যাতন প্রতিরোধ", en: "Women & Child Help" },
+    { num: "106", bnNum: "১০৬", bn: "দুদক হটলাইন", en: "Anti-Corruption (ACC)" },
+    { num: "1098", bnNum: "১০৯৮", bn: "শিশু সহায়তা ফোন", en: "Child Helpline" },
+    { num: "16107", bnNum: "১৬১০৭", bn: "বিআরটিএ সেবা", en: "BRTA Service" },
+    { num: "16122", bnNum: "১৬১২২", bn: "স্মার্ট ভূমি সেবা", en: "Smart Land Service" },
+    { num: "16445", bnNum: "১৬৪৪৫", bn: "পাসপোর্ট কল সেন্টার", en: "Passport Call Center" },
+    { num: "16575", bnNum: "১৬৫৭৫", bn: "ই-জিপি হেল্পডেস্ক", en: "e-GP Helpdesk" },
+    { num: "16999", bnNum: "১৬৯৯৯", bn: "বিদ্যুৎ হটলাইন", en: "Electricity Hotline" },
+    { num: "16131", bnNum: "১৬১৩১", bn: "সর্বজনীন পেনশন", en: "Universal Pension" },
+    { num: "16135", bnNum: "১৬১৩৫", bn: "প্রবাসী কল্যাণ", en: "Expatriate Call Center" },
+    { num: "16113", bnNum: "১৬১১৩", bn: "বিআইডব্লিউটিএ", en: "BIWTA Waterway" },
+    { num: "16171", bnNum: "১৬১৭১", bn: "মুক্তিযোদ্ধা কল্যাণ", en: "Freedom Fighter Welfare" },
+    { num: "16699", bnNum: "১৬৬৯৯", bn: "সরকারি আইনি সহায়তা", en: "National Legal Aid" },
+    { num: "16357", bnNum: "১৬৩৫৭", bn: "শ্রম হেল্পলাইন", en: "Labor Helpline" },
+    { num: "100", bnNum: "১০০", bn: "বিটিআরসি টেলিকম", en: "Telecom (BTRC)" },
+    { num: "103", bnNum: "১০৩", bn: "সুপ্রিম কোর্ট হেল্পলাইন", en: "Supreme Court" },
+    { num: "16109", bnNum: "১৬১০৯", bn: "কর্মচারী কল্যাণ বোর্ড", en: "BKKB Board" },
+    { num: "16111", bnNum: "১৬১১১", bn: "বাংলাদেশ কোস্ট গার্ড", en: "Coast Guard" },
+    { num: "01908888888", bnNum: "০১৯০৮৮৮৮৮৮৮", bn: "মাদকদ্রব্য নিয়ন্ত্রণ", en: "Narcotics Control" }
+  ],
+
+  innerCategories: {
+    tax: {
+      cards: [
+        {
+          badge: { bn: "তাৎক্ষণিক পেমেন্ট", en: "Instant Pay" },
+          title: { bn: "অনলাইনে হোল্ডিং ট্যাক্স পরিশোধ", en: "Pay Holding Tax Online" },
+          desc: { bn: "হোল্ডিং নম্বর দিয়ে বকেয়া দেখুন এবং বিকাশ, নগদ, একপে বা ব্যাংকের মাধ্যমে পরিশোধ করে কিউআর রসিদ নিন।", en: "Check dues by holding number and pay via EkPay, bKash, Nagad, or bank for an instant QR receipt." },
+          cta: { bn: "ট্যাক্স পরিশোধ করুন", en: "Pay Tax Now" }
+        },
+        {
+          badge: { bn: "১৫ কর্মদিবস", en: "15 Working Days" },
+          title: { bn: "নতুন হোল্ডিং নম্বর ও মূল্যায়ন", en: "New Holding Assessment" },
+          desc: { bn: "নতুন নির্মিত ভবন বা ফ্ল্যাটের হোল্ডিং নম্বর নিবন্ধন ও বার্ষিক কর মূল্যায়নের জন্য অনলাইন আবেদন।", en: "Register a newly constructed property or flat for a DNCC holding number and annual tax assessment." },
+          cta: { bn: "নতুন আবেদন", en: "Apply New Holding" }
+        },
+        {
+          badge: { bn: "৭–১০ কর্মদিবস", en: "7–10 Working Days" },
+          title: { bn: "হোল্ডিং নামজারী (মিউটেশন)", en: "Holding Mutation (Namjari)" },
+          desc: { bn: "মালিকানা পরিবর্তনের পর দলিল ও খতিয়ান সংযুক্ত করে অনলাইনে হোল্ডিং নামজারীর আবেদন করুন।", en: "Update property ownership records online by uploading registered deed and mutation khatian." },
+          cta: { bn: "নামজারী আবেদন", en: "Start Mutation" }
+        }
+      ],
+      docs: [
+        { bn: "জাতীয় পরিচয়পত্র (NID) এর সত্যায়িত কপি", en: "National ID (NID) copy of property owner" },
+        { bn: "মালিকানার রেজিস্টার্ড দলিল ও নামজারী খতিয়ান", en: "Registered land deed & updated mutation khatian" },
+        { bn: "সর্বশেষ হোল্ডিং ট্যাক্স পরিশোধের রসিদ (প্রযোজ্য ক্ষেত্রে)", en: "Latest paid holding tax receipt (if existing holding)" },
+        { bn: "রাজউক অনুমোদিত নকশা ও পাসপোর্ট সাইজ ছবি", en: "RAJUK approved building plan & passport photo" }
+      ],
+      sla: [
+        { sBn: "হোল্ডিং ট্যাক্স পরিশোধ ও রসিদ", sEn: "Online Holding Tax Payment & Receipt", feeBn: "বার্ষিক মূল্যায়নের ১২%", feeEn: "12% of Annual Value", timeBn: "তাৎক্ষণিক", timeEn: "Instant", offBn: "অটোমেটেড ই-রেভিনিউ", offEn: "Automated e-Revenue" },
+        { sBn: "নতুন হোল্ডিং নম্বর ইস্যু", sEn: "New Holding Number Registration", feeBn: "আবেদন ফি ৫০০ টাকা", feeEn: "BDT 500 App Fee", timeBn: "১৫ কর্মদিবস", timeEn: "15 Working Days", offBn: "কর কর্মকর্তা (অঞ্চল ১–১০)", offEn: "Tax Officer (Zones 1–10)" },
+        { sBn: "হোল্ডিং নামজারী (মিউটেশন)", sEn: "Property Holding Mutation", feeBn: "১,০০০ টাকা (নির্ধারিত)", feeEn: "BDT 1,000 Fixed", timeBn: "১০ কর্মদিবস", timeEn: "10 Working Days", offBn: "উপ-কর কর্মকর্তা", offEn: "Deputy Tax Officer" },
+        { sBn: "কর পুনর্মূল্যায়ন আপিল", sEn: "Tax Reassessment Appeal", feeBn: "বিনামূল্যে", feeEn: "Free of Charge", timeBn: "২১ কর্মদিবস", timeEn: "21 Working Days", offBn: "আঞ্চলিক নির্বাহী কর্মকর্তা", offEn: "Regional Executive Officer" }
+      ]
+    },
+    trade: {
+      cards: [
+        {
+          badge: { bn: "৩–৫ কর্মদিবস", en: "3–5 Working Days" },
+          title: { bn: "নতুন ই-ট্রেড লাইসেন্স আবেদন", en: "Apply New e-Trade License" },
+          desc: { bn: "ব্যবসার ধরণ অনুযায়ী আদর্শ কর তফসিল ২০১৬ দেখে অনলাইনে নতুন ট্রেড লাইসেন্সের আবেদন করুন।", en: "Apply online for a new commercial trade license under the City Corporation Ideal Tax Schedule 2016." },
+          cta: { bn: "নতুন লাইসেন্স আবেদন", en: "Apply Now" }
+        },
+        {
+          badge: { bn: "তাৎক্ষণিক নবায়ন", en: "Instant Renewal" },
+          title: { bn: "বার্ষিক ট্রেড লাইসেন্স নবায়ন", en: "Annual Trade License Renewal" },
+          desc: { bn: "পূর্ববর্তী লাইসেন্স নম্বর দিয়ে অনলাইনে ফি ও ভ্যাট পরিশোধ করে কিউআর সনদ ডাউনলোড করুন।", en: "Renew your existing business license online with automated fee/VAT calculation and QR certificate." },
+          cta: { bn: "নবায়ন করুন", en: "Renew License" }
+        },
+        {
+          badge: { bn: "যাচাইকরণ", en: "Verification" },
+          title: { bn: "ট্রেড লাইসেন্স কিউআর যাচাই", en: "Verify Trade License QR" },
+          desc: { bn: "ব্যাংকিং, টেন্ডার ও সরকারি কাজের জন্য যেকোনো ডিএনসিসি ট্রেড লাইসেন্সের সত্যতা যাচাই করুন।", en: "Verify authenticity of any DNCC-issued digital trade license for banking or e-GP tenders." },
+          cta: { bn: "যাচাই করুন", en: "Verify Now" }
+        }
+      ],
+      docs: [
+        { bn: "আবেদনকারীর জাতীয় পরিচয়পত্র (NID) ও ই-টিআইএন (e-TIN)", en: "Applicant's NID & valid e-TIN certificate" },
+        { bn: "দোকান বা অফিসের ভাড়ার চুক্তিপত্র / নিজস্ব মালিকানা দলিল", en: "Commercial rent agreement or ownership deed" },
+        { bn: "হালনাগাদ হোল্ডিং ট্যাক্স পরিশোধের রসিদ", en: "Up-to-date holding tax clearance receipt" },
+        { bn: "লিমিটেড কোম্পানির ক্ষেত্রে সার্টিফিকেট অব ইনকরপোরেশন", en: "Certificate of Incorporation (for Limited companies)" }
+      ],
+      sla: [
+        { sBn: "নতুন ই-ট্রেড লাইসেন্স ইস্যু", sEn: "New e-Trade License Issuance", feeBn: "তফসিল ২০১৬ অনুযায়ী + ১৫% ভ্যাট", feeEn: "Per 2016 Schedule + 15% VAT", timeBn: "৩–৫ কর্মদিবস", timeEn: "3–5 Working Days", offBn: "লাইসেন্স সুপারভাইজার", offEn: "License Supervisor" },
+        { sBn: "ট্রেড লাইসেন্স নবায়ন", sEn: "Annual Trade License Renewal", feeBn: "নবায়ন ফি + সাইনবোর্ড কর", feeEn: "Renewal Fee + Signboard Tax", timeBn: "তাৎক্ষণিক – ২৪ ঘণ্টা", timeEn: "Instant – 24 Hours", offBn: "ই-রেভিনিউ সিস্টেম", offEn: "e-Revenue Portal" },
+        { sBn: "ব্যবসার ঠিকানা / মালিকানা সংশোধন", sEn: "Address or Ownership Amendment", feeBn: "৫০০ টাকা", feeEn: "BDT 500", timeBn: "৫ কর্মদিবস", timeEn: "5 Working Days", offBn: "আঞ্চলিক রাজস্ব কর্মকর্তা", offEn: "Regional Revenue Officer" }
+      ]
+    },
+    birth: {
+      cards: [
+        {
+          badge: { bn: "০–৪৫ দিন ফ্রি", en: "Free (0–45 Days)" },
+          title: { bn: "নতুন জন্ম নিবন্ধন আবেদন", en: "New Birth Registration" },
+          desc: { bn: "শিশু বা নাগরিকের জন্ম নিবন্ধনের জন্য BDRIS পোর্টালে আবেদন করে ডিএনসিসি অঞ্চল অফিসে জমা দিন।", en: "Submit online birth registration via BDRIS and verify at your designated DNCC regional office." },
+          cta: { bn: "আবেদন শুরু করুন", en: "Start Application" }
+        },
+        {
+          badge: { bn: "৭ কর্মদিবস", en: "7 Working Days" },
+          title: { bn: "তথ্য সংশোধন ও পুনর্মুদ্রণ", en: "Correction & Re-issue" },
+          desc: { bn: "নাম, জন্মতারিখ বা পিতা-মাতার তথ্য সংশোধনের জন্য প্রমাণক কাগজসহ অনলাইন আবেদন করুন।", en: "Request name, date-of-birth, or parental record corrections with supporting documents." },
+          cta: { bn: "সংশোধন নির্দেশিকা", en: "Correction Guide" }
+        },
+        {
+          badge: { bn: "অঞ্চল ১–১০", en: "Zones 1–10" },
+          title: { bn: "মৃত্যু নিবন্ধন ও দায়িত্বপ্রাপ্ত কর্মকর্তা", en: "Death Registration & Officers" },
+          desc: { bn: "মৃত্যু সনদের আবেদন এবং ১০টি অঞ্চলের নিবন্ধক কর্মকর্তাদের সরাসরি যোগাযোগ নম্বর।", en: "Apply for official death certificates and view designated registrar officers across all 10 zones." },
+          cta: { bn: "কর্মকর্তার তালিকা", en: "View Registrars" }
+        }
+      ],
+      docs: [
+        { bn: "হাসপাতালের ছাড়পত্র বা ইপিআই (EPI) টিকা কার্ড", en: "Hospital discharge paper or EPI vaccination card" },
+        { bn: "পিতা ও মাতার জন্ম নিবন্ধন এবং জাতীয় পরিচয়পত্র", en: "Parents' birth certificates & National IDs" },
+        { bn: "ডিএনসিসি এলাকার হোল্ডিং ট্যাক্স বা ইউটিলিটি বিল", en: "DNCC holding tax receipt or utility bill (address proof)" },
+        { bn: "শিক্ষাগত সনদ (৫ বছরের বেশি বয়সীদের জন্য)", en: "School/board certificate (if age above 5 years)" }
+      ],
+      sla: [
+        { sBn: "নতুন জন্ম নিবন্ধন (০–৪৫ দিন)", sEn: "Birth Registration (0–45 Days)", feeBn: "বিনামূল্যে", feeEn: "Free", timeBn: "৩ কর্মদিবস", timeEn: "3 Working Days", offBn: "সহকারী স্বাস্থ্য কর্মকর্তা", offEn: "Asst. Health Officer" },
+        { sBn: "জন্ম নিবন্ধন (৫ বছরের ঊর্ধ্বে)", sEn: "Birth Registration (Above 5 Years)", feeBn: "৫০ টাকা", feeEn: "BDT 50", timeBn: "৭ কর্মদিবস", timeEn: "7 Working Days", offBn: "আঞ্চলিক নিবন্ধক", offEn: "Zone Registrar" },
+        { sBn: "মৃত্যু সনদ ইস্যু", sEn: "Death Certificate Issuance", feeBn: "বিনামূল্যে (৪৫ দিন)", feeEn: "Free (within 45 days)", timeBn: "৩ কর্মদিবস", timeEn: "3 Working Days", offBn: "আঞ্চলিক স্বাস্থ্য শাখা", offEn: "Zone Health Desk" }
+      ]
+    },
+    other: {
+      cards: [
+        {
+          badge: { bn: "মোবাইল অ্যাপ", en: "Web & App" },
+          title: { bn: "স্মার্ট কবরস্থান ব্যবস্থাপনা", en: "Smart Graveyard Management" },
+          desc: { bn: "দাফন নিবন্ধন, কবর সংরক্ষণ তথ্য, ডিজিটাল সনদ ও নীতিমালা।", en: "Digital burial registry, plot records, online certificates, and policy guidelines." },
+          cta: { bn: "কবরস্থান পোর্টাল", en: "Open Portal" }
+        },
+        {
+          badge: { bn: "হালনাগাদ ভাড়া", en: "Updated Rates" },
+          title: { bn: "কমিউনিটি সেন্টার বুকিং", en: "Community Center Booking" },
+          desc: { bn: "উত্তরা, মোহাম্মদপুর ও মিরপুর কমিউনিটি সেন্টারের তারিখ যাচাই ও অনলাইন বুকিং।", en: "Check availability and book Uttara, Mohammadpur, and Mirpur municipal community halls." },
+          cta: { bn: "বুকিং ও ভাড়া", en: "Book Hall" }
+        },
+        {
+          badge: { bn: "প্রকৌশল বিভাগ", en: "Engineering Dept" },
+          title: { bn: "রাস্তা খনন ও যন্ত্রপাতি ভাড়া", en: "Road Digging & Equipment Rental" },
+          desc: { bn: "ইউটিলিটি সংযোগের জন্য রাস্তা খনন অনুমতি ও যান-যন্ত্রপাতি ভাড়ার নিয়মাবলী।", en: "Apply for utility road-cutting clearance or municipal machinery rental with official tariff." },
+          cta: { bn: "অনুমতি আবেদন", en: "Request Permit" }
+        }
+      ],
+      docs: [
+        { bn: "আবেদনকারীর জাতীয় পরিচয়পত্র (NID)", en: "Applicant's National ID (NID)" },
+        { bn: "দাফনের ক্ষেত্রে চিকিৎসকের মৃত্যু সনদ", en: "Doctor's death confirmation (for burial)" },
+        { bn: "রাস্তা খননের ক্ষেত্রে ওয়াসা/তিতাস/ডেসকো ছাড়পত্র", en: "WASA / Titas / DESCO clearance (for road digging)" },
+        { bn: "নির্ধারিত ব্যাংক ড্রাফট বা অনলাইন পেমেন্ট রসিদ", en: "Applicable online payment receipt" }
+      ],
+      sla: [
+        { sBn: "স্মার্ট কবরস্থান দাফন সনদ", sEn: "Smart Graveyard Burial Certificate", feeBn: "নীতিমালা অনুযায়ী", feeEn: "Per Official Policy", timeBn: "২৪ ঘণ্টা", timeEn: "24 Hours", offBn: "সমাজ কল্যাণ বিভাগ", offEn: "Social Welfare Dept." },
+        { sBn: "কমিউনিটি সেন্টার বুকিং", sEn: "Community Center Reservation", feeBn: "হালনাগাদ রেইট চার্ট", feeEn: "Official Rate Chart", timeBn: "তাৎক্ষণিক", timeEn: "Instant", offBn: "সম্পত্তি বিভাগ", offEn: "Estate Department" },
+        { sBn: "রাস্তা খননের অনুমতি", sEn: "Road Digging Permit", feeBn: "রাস্তার ধরণ অনুযায়ী", feeEn: "Per Road Category", timeBn: "৭ কর্মদিবস", timeEn: "7 Working Days", offBn: "প্রকৌশল বিভাগ", offEn: "Engineering Dept." }
+      ]
+    }
+  },
+
+  faqs: [
+    {
+      qBn: "সময়মতো হোল্ডিং ট্যাক্স পরিশোধ করলে কি রিবেট পাওয়া যায়?",
+      qEn: "Is there a rebate for paying holding tax on time?",
+      aBn: "হ্যাঁ, অর্থবছরের প্রথম ত্রৈমাসিকের (জুলাই–সেপ্টেম্বর) মধ্যে পূর্ণ বার্ষিক হোল্ডিং ট্যাক্স অনলাইনে পরিশোধ করলে ১০% রিবেট (ছাড়) পাওয়া যায়।",
+      aEn: "Yes. Citizens who pay their full annual holding tax online within the first quarter (July–September) receive a 10% early-payment rebate."
+    },
+    {
+      qBn: "অনলাইনে ট্রেড লাইসেন্স নবায়ন করতে কত সময় লাগে?",
+      qEn: "How long does online trade license renewal take?",
+      aBn: "ই-রেভিনিউ পোর্টালে লাইসেন্স নম্বর যাচাই করে ফি ও ভ্যাট পরিশোধের সাথে সাথেই কিউআর-কোডযুক্ত ডিজিটাল ট্রেড লাইসেন্স ডাউনলোড করা যায়।",
+      aEn: "Once your license number is verified and fees/VAT are paid on the e-Revenue portal, the QR-verified digital trade license is available immediately or within 24 hours."
+    },
+    {
+      qBn: "জরুরি মশক নিধন বা বর্জ্য অপসারণের অভিযোগ কোথায় জানাব?",
+      qEn: "Where can I report urgent mosquito control or waste collection issues?",
+      aBn: "ডিএনসিসি'র ২৪/৭ হটলাইন ১৬১০৬ নম্বরে কল করুন অথবা কেন্দ্রীয় অভিযোগ প্রতিকার ব্যবস্থা (grs.gov.bd) এর মাধ্যমে আপনার ওয়ার্ড উল্লেখ করে অভিযোগ দাখিল করুন।",
+      aEn: "Call DNCC's 24/7 hotline 16106 or submit a ward-specific complaint online through the Grievance Redress System (grs.gov.bd)."
+    },
+    {
+      qBn: "দৃষ্টিপ্রতিবন্ধী বা বয়স্ক নাগরিকদের জন্য এই পোর্টালে কী সুবিধা আছে?",
+      qEn: "What accessibility features are built into this portal?",
+      aBn: "উপরের অ্যাক্সেসিবিলিটি বারে ফন্ট ছোট-বড় (A-/A+), হাই কন্ট্রাস্ট (WCAG AAA), রিডিং গাইড, কিবোর্ড নেভিগেশন এবং স্ক্রিন রিডার বান্ধব বাংলা-ইংরেজি সুবিধা রয়েছে।",
+      aEn: "The top accessibility bar provides live font resizing (A-/A+), WCAG AAA High Contrast mode, an interactive Reading Guide, full keyboard navigation, and screen-reader semantics in both Bangla and English."
+    }
+  ]
+};
