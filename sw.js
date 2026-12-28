@@ -1,4 +1,4 @@
-const CACHE_NAME = "dncc-citizen-app-v4";
+const CACHE_NAME = "dncc-citizen-app-v5";
 const ALLOWED_PATHS = new Set([
   "/",
   "/app.html",
@@ -14,7 +14,14 @@ const ALLOWED_PATHS = new Set([
   "/manifest.json",
   "/app-icon.svg",
   "/icon-192.png",
-  "/icon-512.png"
+  "/icon-512.png",
+  "/assets/leader-pm.jpg",
+  "/assets/leader-minister.jpg",
+  "/assets/leader-state-minister.jpg",
+  "/assets/leader-administrator.jpg",
+  "/assets/bg-heritage-pattern.svg",
+  "/assets/bg-jamdani-emerald.svg",
+  "/assets/bg-civic-waves.svg"
 ]);
 
 const ASSETS = [
@@ -31,7 +38,14 @@ const ASSETS = [
   "./manifest.json",
   "./app-icon.svg",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./assets/leader-pm.jpg",
+  "./assets/leader-minister.jpg",
+  "./assets/leader-state-minister.jpg",
+  "./assets/leader-administrator.jpg",
+  "./assets/bg-heritage-pattern.svg",
+  "./assets/bg-jamdani-emerald.svg",
+  "./assets/bg-civic-waves.svg"
 ];
 
 function isAllowedStaticAsset(url) {

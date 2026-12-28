@@ -3632,3 +3632,149 @@ html.high-contrast .sidebar-hotline-num {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* ==========================================================================
+   HERITAGE BACKGROUND DESIGNS & OFFICIAL MINISTER PORTRAIT FRAMES
+   ========================================================================== */
+.hero-pattern {
+  opacity: 0.92;
+  background-image:
+    url("assets/bg-jamdani-emerald.svg"),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 180px 180px, 48px 48px, 48px 48px;
+}
+
+.inner-hero,
+.app-hero-card,
+.victory-stage {
+  background-image:
+    url("assets/bg-jamdani-emerald.svg"),
+    radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.24), transparent 46%),
+    radial-gradient(circle at 12% 92%, rgba(185, 28, 28, 0.16), transparent 42%),
+    linear-gradient(135deg, #04392b 0%, #064e3b 56%, #006a4e 100%);
+  background-size: 160px 160px, auto, auto, auto;
+}
+
+.portal-shell-section {
+  background-color: #f4f7f5;
+  background-image:
+    url("assets/bg-civic-waves.svg"),
+    url("assets/bg-heritage-pattern.svg"),
+    radial-gradient(circle at 6% 14%, rgba(0, 106, 78, 0.08) 0, transparent 28%),
+    radial-gradient(circle at 94% 58%, rgba(185, 28, 28, 0.055) 0, transparent 26%);
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat;
+  background-position: bottom center, top left, top left, bottom right;
+  background-size: 100% 220px, 320px 320px, auto, auto;
+}
+
+body.app-mode {
+  background-color: #f4f7f5;
+  background-image:
+    url("assets/bg-heritage-pattern.svg"),
+    radial-gradient(circle at 92% 10%, rgba(0, 106, 78, 0.07) 0, transparent 32%);
+  background-repeat: repeat, no-repeat;
+  background-size: 320px 320px, auto;
+}
+
+.section-block {
+  background-image: radial-gradient(circle at 96% 8%, rgba(0, 106, 78, 0.045) 0, transparent 28%);
+}
+
+.section-block.alt-bg {
+  background-image: url("assets/bg-heritage-pattern.svg");
+  background-size: 320px 320px;
+}
+
+.directory-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfefd 100%);
+}
+
+.directory-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle at top right, rgba(0, 106, 78, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.card-panel {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(4px);
+}
+
+/* Official Minister Portrait Photos (Matches Official DNCC Portal Cards) */
+.sidebar-leader-photo-wrap {
+  width: 100%;
+  max-width: 214px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8fafc 0%, #ecfdf5 100%);
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  padding: 4px;
+}
+
+.sidebar-leader-photo {
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.leader-card-photo {
+  width: 132px;
+  height: 142px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--brand-100);
+  box-shadow: var(--shadow-xs);
+  background: #ffffff;
+}
+
+.leader-modal-photo {
+  width: 104px;
+  height: 112px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--brand-200);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.sidebar-card-head {
+  background-image:
+    url("assets/bg-jamdani-emerald.svg"),
+    linear-gradient(90deg, #007a3d 0%, #006a4e 100%);
+  background-size: 120px 120px, auto;
+}
+
+html.high-contrast .portal-shell-section,
+html.high-contrast body.app-mode,
+html.high-contrast .section-block,
+html.high-contrast .section-block.alt-bg,
+html.high-contrast .hero-pattern,
+html.high-contrast .inner-hero,
+html.high-contrast .app-hero-card,
+html.high-contrast .victory-stage,
+html.high-contrast .sidebar-card-head,
+html.high-contrast .directory-card,
+html.high-contrast .card-panel {
+  background-image: none !important;
+}
+
+html.high-contrast .sidebar-leader-photo-wrap {
+  background: #0a0a0a !important;
+  border-color: #facc15 !important;
+}

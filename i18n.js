@@ -771,6 +771,7 @@ window.DNCC_DATA = {
     {
       id: "pm",
       initials: "TR",
+      photo: "assets/leader-pm.jpg",
       tone: "emerald",
       role: { bn: "মাননীয় প্রধানমন্ত্রী", en: "Honorable Prime Minister" },
       name: { bn: "জনাব তারেক রহমান", en: "Mr. Tarique Rahman" },
@@ -783,6 +784,7 @@ window.DNCC_DATA = {
     {
       id: "minister",
       initials: "AM",
+      photo: "assets/leader-minister.jpg",
       tone: "blue",
       role: { bn: "মাননীয় মন্ত্রী", en: "Honorable Minister" },
       name: { bn: "জনাব ড. আব্দুল মঈন খান", en: "Mr. Dr. Abdul Moin Khan" },
@@ -795,6 +797,7 @@ window.DNCC_DATA = {
     {
       id: "state-minister",
       initials: "MS",
+      photo: "assets/leader-state-minister.jpg",
       tone: "emerald",
       role: { bn: "মাননীয় প্রতিমন্ত্রী", en: "Honorable State Minister" },
       name: { bn: "জনাব মীর শাহে আলম, এমপি", en: "Mr. Mir Shahe Alam, MP" },
@@ -807,6 +810,7 @@ window.DNCC_DATA = {
     {
       id: "administrator",
       initials: "AD",
+      photo: "assets/leader-administrator.jpg",
       tone: "amber",
       role: { bn: "প্রশাসক", en: "Administrator" },
       name: { bn: "প্রশাসক, ঢাকা উত্তর সিটি কর্পোরেশন", en: "Administrator, Dhaka North City Corporation" },

@@ -932,10 +932,12 @@
     if (!grid) return;
     grid.innerHTML = DATA.leaders.map((l) => `
       <article class="leader-card">
-        <div class="leader-avatar" aria-hidden="true">${l.initials}</div>
-        <span class="leader-role">${l.role[state.lang]}</span>
-        <h3 class="leader-name">${l.name[state.lang]}</h3>
-        <p class="leader-org">${l.org[state.lang]}</p>
+        ${l.photo
+          ? `<img class="leader-card-photo" src="${escapeHtml(l.photo)}" alt="${escapeHtml(l.name[state.lang])}" loading="lazy" />`
+          : `<div class="leader-avatar" aria-hidden="true">${escapeHtml(l.initials)}</div>`}
+        <span class="leader-role">${escapeHtml(l.role[state.lang])}</span>
+        <h3 class="leader-name">${escapeHtml(l.name[state.lang])}</h3>
+        <p class="leader-org">${escapeHtml(l.org[state.lang])}</p>
       </article>
     `).join("");
   }
@@ -2169,10 +2171,12 @@
     const lang = state.lang;
     titleEl.textContent = leader.role[lang];
     bodyEl.innerHTML = `
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
-        <div class="sidebar-leader-avatar" style="width:64px;height:64px;font-size:1.15rem">${escapeHtml(leader.initials)}</div>
-        <div>
-          <strong style="font-size:1.05rem;display:block;color:var(--ink-900)">${escapeHtml(leader.name[lang])}</strong>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap">
+        ${leader.photo
+          ? `<img class="leader-modal-photo" src="${escapeHtml(leader.photo)}" alt="${escapeHtml(leader.name[lang])}" />`
+          : `<div class="sidebar-leader-avatar" style="width:64px;height:64px;font-size:1.15rem">${escapeHtml(leader.initials)}</div>`}
+        <div style="flex:1;min-width:180px">
+          <strong style="font-size:1.08rem;display:block;color:var(--ink-900)">${escapeHtml(leader.name[lang])}</strong>
           <span style="font-size:0.84rem;color:var(--ink-600)">${escapeHtml(leader.org[lang])}</span>
         </div>
       </div>
@@ -2193,7 +2197,9 @@
       <article class="sidebar-card">
         <div class="sidebar-card-head">${escapeHtml(l.role[lang])}</div>
         <div class="sidebar-card-body sidebar-leader-card">
-          <div class="sidebar-leader-avatar" aria-hidden="true">${escapeHtml(l.initials)}</div>
+          ${l.photo
+            ? `<div class="sidebar-leader-photo-wrap"><img class="sidebar-leader-photo" src="${escapeHtml(l.photo)}" alt="${escapeHtml(l.name[lang])}" loading="lazy" /></div>`
+            : `<div class="sidebar-leader-avatar" aria-hidden="true">${escapeHtml(l.initials)}</div>`}
           <h3 class="sidebar-leader-name">${escapeHtml(l.name[lang])}</h3>
           <p class="sidebar-leader-org">${escapeHtml(l.org[lang])}</p>
           <button type="button" class="sidebar-details-btn" data-leader-idx="${idx}">${lang === "bn" ? "বিস্তারিত" : "Details"}</button>
