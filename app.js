@@ -4,9 +4,46 @@
 
 (function () {
   const DATA = window.DNCC_DATA;
+  function safeLang(v) {
+    return v === "en" ? "en" : "bn";
+  }
+
+  function safeFontScale(v) {
+    const n = parseFloat(v || "1");
+    if (!Number.isFinite(n)) return 1;
+    return Math.min(1.24, Math.max(0.88, n));
+  }
+
+  function sanitizeHref(raw) {
+    const url = String(raw || "").trim();
+    if (!url) return "#";
+    if (url.startsWith("#")) return url;
+    if (/^tel:[+0-9-]{3,20}$/i.test(url)) return url;
+    if (/^https:\/\/[a-z0-9.-]+(\/[^\s"'<>]*)?$/i.test(url)) return url;
+    if (/^(index|services|login|app|showcase)\.html([?#][^\s"'<>]*)?$/i.test(url)) return url;
+    return "#";
+  }
+
+  function sanitizeQueryParam(raw, maxLen) {
+    return String(raw || "")
+      .replace(/[\u0000-\u001F\u007F]/g, "")
+      .trim()
+      .slice(0, maxLen || 120);
+  }
+
+  function secureRandomDigits(min, max) {
+    const span = max - min + 1;
+    if (window.crypto && window.crypto.getRandomValues) {
+      const arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return min + (arr[0] % span);
+    }
+    return Math.floor(min + Math.random() * span);
+  }
+
   const state = {
-    lang: localStorage.getItem("dncc_lang") || "bn",
-    fontScale: parseFloat(localStorage.getItem("dncc_font_scale") || "1"),
+    lang: safeLang(localStorage.getItem("dncc_lang")),
+    fontScale: safeFontScale(localStorage.getItem("dncc_font_scale")),
     highContrast: localStorage.getItem("dncc_hc") === "1",
     readingGuide: false,
     noticeTab: "all",
@@ -26,20 +63,53 @@
 
   function getSavedAwReports() {
     try {
-      return JSON.parse(localStorage.getItem("dncc_aw_reports") || "[]");
+      const parsed = JSON.parse(localStorage.getItem("dncc_aw_reports") || "[]");
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter((r) => r && typeof r === "object" && typeof r.id === "string" && /^DNCC-AW-\d{4}-\d{5}$/.test(r.id))
+        .slice(0, 10)
+        .map((r) => ({
+          id: r.id,
+          zoneId: String(r.zoneId || "1").replace(/[^0-9]/g, "") || "1",
+          location: sanitizeQueryParam(r.location, 160),
+          anonymous: Boolean(r.anonymous),
+          evidenceCount: Math.max(0, Math.min(5, parseInt(r.evidenceCount, 10) || 0)),
+          evidenceNames: Array.isArray(r.evidenceNames) ? r.evidenceNames.slice(0, 5).map((n) => sanitizeQueryParam(n, 80)) : [],
+          createdAt: typeof r.createdAt === "string" ? r.createdAt : ""
+        }));
     } catch {
       return [];
     }
   }
 
   function saveAwReport(report) {
+    // Store minimal non-PII summary locally (never store reporter name/phone)
+    const minimal = {
+      id: report.id,
+      zoneId: report.zoneId,
+      location: sanitizeQueryParam(report.location, 160),
+      anonymous: Boolean(report.anonymous),
+      evidenceCount: report.evidenceCount,
+      evidenceNames: (report.evidenceNames || []).slice(0, 5).map((n) => sanitizeQueryParam(n, 80)),
+      createdAt: report.createdAt
+    };
     const existing = getSavedAwReports();
-    existing.unshift(report);
+    existing.unshift(minimal);
     try {
       localStorage.setItem("dncc_aw_reports", JSON.stringify(existing.slice(0, 10)));
     } catch {
       // Ignore storage quota errors
     }
+  }
+
+  function wipeAllLocalPrivacyData() {
+    try {
+      localStorage.removeItem("dncc_aw_reports");
+      localStorage.removeItem(RECENT_SEARCH_KEY);
+    } catch {}
+    awState.lastReceipt = null;
+    awState.files.forEach((f) => URL.revokeObjectURL(f.url));
+    awState.files = [];
   }
 
   function formatBytes(bytes) {
@@ -341,7 +411,7 @@
 
   function highlightText(text, rawQuery) {
     const safe = escapeHtml(text || "");
-    const tokens = normalizeSearchText(rawQuery).split(" ").filter((t) => t.length >= 2);
+    const tokens = normalizeSearchText(sanitizeQueryParam(rawQuery, 100)).split(" ").filter((t) => t.length >= 2).slice(0, 6);
     if (!tokens.length) return safe;
     const escaped = tokens.map((tok) => tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
     try {
@@ -354,7 +424,13 @@
 
   function getRecentSearches() {
     try {
-      return JSON.parse(localStorage.getItem(RECENT_SEARCH_KEY) || "[]");
+      const parsed = JSON.parse(localStorage.getItem(RECENT_SEARCH_KEY) || "[]");
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter((item) => typeof item === "string")
+        .map((item) => sanitizeQueryParam(item, 80))
+        .filter(Boolean)
+        .slice(0, 5);
     } catch {
       return [];
     }
@@ -700,7 +776,7 @@
           <div class="zone-result-name" style="color:var(--amber-700)">⚠️ ${state.lang === "bn" ? `${dsccHit.bn} — ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) এলাকা` : `${dsccHit.en} — Dhaka South City Corporation (DSCC) Area`}</div>
           <div class="zone-result-meta">${state.lang === "bn" ? "এই এলাকাটি ডিএনসিসি'র পরিবর্তে ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC)-এর অধীনে। সরাসরি সেবা পেতে নিচের লিংকে যান:" : "This neighborhood is served by Dhaka South City Corporation (DSCC) rather than DNCC. Access official DSCC services below:"}</div>
           <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-            <a href="https://dscc.gov.bd" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${state.lang === "bn" ? "DSCC পোর্টাল (dscc.gov.bd) ↗" : "Visit DSCC Portal (dscc.gov.bd) ↗"}</a>
+            <a href="https://dscc.gov.bd" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${state.lang === "bn" ? "DSCC পোর্টাল (dscc.gov.bd) ↗" : "Visit DSCC Portal (dscc.gov.bd) ↗"}</a>
             <a href="tel:333" class="btn btn-secondary btn-sm">☎ ${state.lang === "bn" ? "জাতীয় তথ্য ৩৩৩" : "Call 333"}</a>
           </div>
         </div>
@@ -830,7 +906,7 @@
 
   function handleUnifiedResultActivate(item, closeFn) {
     if (item.isTel) {
-      window.location.href = item.href;
+      window.location.href = sanitizeHref(item.href);
       return;
     }
     if (item.action === "open-animal") {
@@ -875,7 +951,7 @@
       return;
     }
     if (closeFn) closeFn();
-    window.location.href = item.href;
+    window.location.href = sanitizeHref(item.href);
   }
 
   function mountUnifiedSearch(cfg) {
@@ -998,7 +1074,7 @@
               <strong>${escapeHtml(dsccHit[lang])}</strong> —
               <span>${lang === "bn" ? "এই এলাকাটি DSCC-এর অধীনে। সরাসরি সেবা পেতে dscc.gov.bd পোর্টাল দেখুন।" : "This area is under Dhaka South City Corporation (DSCC), not DNCC."}</span>
             </div>
-            <a href="https://dscc.gov.bd" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">dscc.gov.bd ↗</a>
+            <a href="https://dscc.gov.bd" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">dscc.gov.bd ↗</a>
           </div>
         `;
       }
@@ -1019,7 +1095,7 @@
         bodyHtml = `
           <div class="search-results-list" role="listbox">
             ${currentItems.map((item, idx) => `
-              <a id="${panel.id}-opt-${idx}" role="option" aria-selected="false" class="search-result-item" data-sr-idx="${idx}" href="${item.href}">
+              <a id="${panel.id}-opt-${idx}" role="option" aria-selected="false" class="search-result-item" data-sr-idx="${idx}" href="${escapeHtml(sanitizeHref(item.href))}">
                 <div class="search-result-main">
                   <div class="search-result-title">${highlightText(item.title[lang], val)}</div>
                   <div class="search-result-sub">${highlightText(item.sub[lang], val)}</div>
@@ -1299,7 +1375,7 @@
         isModal: false
       });
       const params = new URLSearchParams(window.location.search);
-      const urlQ = params.get("q");
+      const urlQ = sanitizeQueryParam(params.get("q"), 120);
       if (urlQ) {
         srvInput.value = urlQ;
         srvApi.renderPanel(urlQ);
@@ -1660,28 +1736,69 @@
       });
     }
 
-    function addFiles(fileList) {
+    const MAX_AW_FILES = 5;
+    const MAX_AW_BYTES = 50 * 1024 * 1024; // 50 MB per file
+
+    async function hasValidMediaMagicBytes(file, isVideo) {
+      try {
+        const buf = await file.slice(0, 12).arrayBuffer();
+        const b = new Uint8Array(buf);
+        if (b.length < 4) return false;
+        // JPEG (FF D8 FF)
+        if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return !isVideo;
+        // PNG (89 50 4E 47)
+        if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return !isVideo;
+        // WebP (RIFF....WEBP)
+        if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b.length >= 12 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return !isVideo;
+        // WebM / Matroska (1A 45 DF A3)
+        if (b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3) return isVideo;
+        // MP4 / QuickTime MOV ('ftyp' at bytes 4..7)
+        if (b.length >= 8 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) return isVideo;
+        return false;
+      } catch {
+        return false;
+      }
+    }
+
+    async function addFiles(fileList) {
       if (!fileList || !fileList.length) return;
-      let rejected = false;
-      Array.from(fileList).forEach((file) => {
-        const isVideo = file.type.startsWith("video/") || /\.(mp4|mov|webm|m4v|avi)$/i.test(file.name);
-        const isImage = file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)$/i.test(file.name);
+      let errMsg = "";
+      for (const file of Array.from(fileList)) {
+        if (awState.files.length >= MAX_AW_FILES) {
+          errMsg = state.lang === "bn" ? "সর্বোচ্চ ৫টি ফাইল আপলোড করা যাবে।" : "Maximum 5 evidence files allowed per report.";
+          break;
+        }
+        if (/\.svg$/i.test(file.name) || file.type === "image/svg+xml") {
+          errMsg = state.lang === "bn" ? "নিরাপত্তার জন্য SVG ফাইল গ্রহণযোগ্য নয় (JPG/PNG/WebP/MP4 দিন)।" : "SVG files are blocked for security. Please upload JPG, PNG, WebP, MP4, MOV, or WebM.";
+          continue;
+        }
+        const isVideo = /^(video\/mp4|video\/quicktime|video\/webm)$/i.test(file.type) || /\.(mp4|mov|webm)$/i.test(file.name);
+        const isImage = /^(image\/jpeg|image\/png|image\/webp)$/i.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
         if (!isVideo && !isImage) {
-          rejected = true;
-          return;
+          errMsg = c.uploadInvalid;
+          continue;
+        }
+        if (file.size > MAX_AW_BYTES) {
+          errMsg = state.lang === "bn" ? "প্রতিটি ফাইল সর্বোচ্চ ৫০ মেগাবাইট হতে পারবে।" : "Each file must be 50 MB or smaller.";
+          continue;
+        }
+        const validHeader = await hasValidMediaMagicBytes(file, isVideo);
+        if (!validHeader) {
+          errMsg = state.lang === "bn" ? "ফাইলটির ভেতরের ফরম্যাট সঠিক ভিডিও বা ছবি নয় (সুরক্ষা যাচাই ব্যর্থ)।" : "File signature verification failed — upload a valid MP4/MOV/WebM video or JPG/PNG/WebP image.";
+          continue;
         }
         awState.files.push({
-          id: `f_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          id: `f_${Date.now()}_${secureRandomDigits(1000, 9999)}`,
           file,
           url: URL.createObjectURL(file),
           isVideo,
-          name: file.name,
+          name: sanitizeQueryParam(file.name, 80),
           sizeLabel: formatBytes(file.size)
         });
-      });
+      }
       if (fileErrEl) {
-        fileErrEl.textContent = rejected ? c.uploadInvalid : "";
-        fileErrEl.classList.toggle("show", rejected);
+        fileErrEl.textContent = errMsg;
+        fileErrEl.classList.toggle("show", Boolean(errMsg));
       }
       renderFilePreviews();
     }
@@ -1748,7 +1865,7 @@
         }
         if (errEl) errEl.classList.remove("show");
 
-        const randomNum = Math.floor(10000 + Math.random() * 89999);
+        const randomNum = secureRandomDigits(10000, 99999);
         const report = {
           id: `DNCC-AW-2026-${randomNum}`,
           animal: animalEl ? animalEl.value : "dog",
@@ -1893,7 +2010,7 @@
         });
       }
       const params = new URLSearchParams(window.location.search);
-      const trackParam = params.get("track");
+      const trackParam = sanitizeQueryParam(params.get("track"), 32);
       if (trackParam && !trInput.dataset.paramApplied) {
         trInput.dataset.paramApplied = "1";
         trInput.value = trackParam;
@@ -1919,11 +2036,67 @@
     activeSearchRefreshers.forEach((fn) => fn());
   }
 
+  function setupCitizenLogin() {
+    const loginForm = document.getElementById("citizen-login-form");
+    if (!loginForm) return;
+    let attempts = 0;
+
+    document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-auth-tab]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isHolding = btn.getAttribute("data-auth-tab") === "holding";
+        const lbl = document.getElementById("id-field-label");
+        const idIn = document.getElementById("citizen-id");
+        if (lbl) {
+          lbl.textContent = isHolding
+            ? "হোল্ডিং নম্বর বা ট্রেড লাইসেন্স নম্বর (Holding / License ID)"
+            : "জাতীয় পরিচয়পত্র (NID) বা মোবাইল নম্বর";
+        }
+        if (idIn) {
+          idIn.placeholder = isHolding
+            ? "e.g. DNCC-Z1-45210 / TRAD-DNCC-00912"
+            : "017XX-XXXXXX / 10 or 17 digit NID";
+        }
+      });
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idEl = document.getElementById("citizen-id");
+      const passEl = document.getElementById("citizen-pass");
+      const fb = document.getElementById("login-feedback");
+      if (!fb) return;
+
+      attempts++;
+      if (attempts > 5) {
+        fb.textContent = "⚠️ অতিরিক্ত চেষ্টার কারণে সাময়িকভাবে ব্লক করা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর চেষ্টা করুন।";
+        fb.classList.add("show");
+        return;
+      }
+
+      const idVal = sanitizeQueryParam(idEl ? idEl.value : "", 32);
+      const passVal = passEl ? passEl.value : "";
+      if (idVal.length < 5 || passVal.length < 6) {
+        fb.textContent = "অনুগ্রহ করে সঠিক NID/মোবাইল নম্বর এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড বা ওটিপি দিন।";
+        fb.classList.add("show");
+        return;
+      }
+
+      // Immediately clear sensitive field from memory/DOM before redirect
+      if (passEl) passEl.value = "";
+      fb.textContent = "✓ ডেমো ভেরিফিকেশন সফল (কোনো তথ্য সংরক্ষণ করা হয়নি)! ই-রেভিনিউ পোর্টালে নিয়ে যাওয়া হচ্ছে...";
+      fb.classList.add("show");
+      setTimeout(() => { window.location.href = "services.html"; }, 1000);
+    });
+  }
+
   /* ================= GLOBAL EVENT LISTENERS ================= */
   document.addEventListener("DOMContentLoaded", () => {
     renderAll();
     setupSmartSearch();
     setupEstimatorAndTracker();
+    setupCitizenLogin();
 
     // Language switch
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
@@ -2103,6 +2276,8 @@
     getQueryTokenGroups,
     highlightText,
     escapeHtml,
+    sanitizeHref,
+    wipeAllLocalPrivacyData,
     mountUnifiedSearch,
     renderAnimalComplaintBox,
     renderTrackerStatus,

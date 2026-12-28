@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>ঢাকা উত্তর সিটি কর্পোরেশন (DNCC) — ডিজিটাল নাগরিক পোর্টাল</title>
   <meta name="description" content="Dhaka North City Corporation (DNCC) redesigned civic portal — WCAG 2.1 AA accessible bilingual citizen services for the a2i UI Design Challenge 2026." />
   <meta name="theme-color" content="#006a4e" />
@@ -24,7 +26,7 @@
     <div class="utility-bar" role="region" aria-label="Accessibility and language toolbar">
       <div class="container utility-inner">
         <div class="utility-left">
-          <a href="https://bangladesh.gov.bd" target="_blank" rel="noopener" class="portal-badge">
+          <a href="https://bangladesh.gov.bd" target="_blank" rel="noopener noreferrer" class="portal-badge">
             <span class="portal-dot" aria-hidden="true"></span>
             <span data-i18n="portal_name">বাংলাদেশ জাতীয় তথ্য বাতায়ন</span>
           </a>
@@ -403,10 +405,10 @@
         <div>
           <h3 class="footer-heading" data-i18n="footer_col_access">জাতীয় পোর্টাল ও অ্যাক্সেসিবিলিটি</h3>
           <ul class="footer-links">
-            <li><a href="https://bangladesh.gov.bd" target="_blank" rel="noopener" data-i18n="f_acc_1">বাংলাদেশ জাতীয় তথ্য বাতায়ন</a></li>
-            <li><a href="https://mygov.bd" target="_blank" rel="noopener" data-i18n="f_acc_2">মাইগভ (myGov.bd)</a></li>
-            <li><a href="https://erevenue.dncc.gov.bd" target="_blank" rel="noopener" data-i18n="f_acc_3">ডিএনসিসি ই-রেভিনিউ পোর্টাল</a></li>
-            <li><a href="https://challenge.gov.bd" target="_blank" rel="noopener" data-i18n="f_acc_4">a2i UI Design Challenge 2026</a></li>
+            <li><a href="https://bangladesh.gov.bd" target="_blank" rel="noopener noreferrer" data-i18n="f_acc_1">বাংলাদেশ জাতীয় তথ্য বাতায়ন</a></li>
+            <li><a href="https://mygov.bd" target="_blank" rel="noopener noreferrer" data-i18n="f_acc_2">মাইগভ (myGov.bd)</a></li>
+            <li><a href="https://erevenue.dncc.gov.bd" target="_blank" rel="noopener noreferrer" data-i18n="f_acc_3">ডিএনসিসি ই-রেভিনিউ পোর্টাল</a></li>
+            <li><a href="https://challenge.gov.bd" target="_blank" rel="noopener noreferrer" data-i18n="f_acc_4">a2i UI Design Challenge 2026</a></li>
           </ul>
         </div>
       </div>

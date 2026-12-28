@@ -62,7 +62,7 @@
       fac_sub: "Filter free Dengue test hospitals, ward fogging schedules, smart graveyards, community halls, and cooling points.",
       fac_placeholder: "Filter: dengue, fogging, graveyard, hall, dog...",
       qa_title: "Automated Feature & Search QA Test Lab",
-      qa_run_btn: "▶ Run All 14 Tests",
+      qa_run_btn: "▶ Run All 18 Tests",
       qa_copy_btn: "Copy QA Report",
       qa_copied: "Copied ✓",
       qa_demo_title: "One-Click Live Demo Scenarios (Click to Test Inside App)",
@@ -303,6 +303,59 @@
             detail: `Manifest: ✓ · Voice Button: ✓ (Browser Speech API: ${speechSupported ? "available" : "graceful fallback"}) · WCAG AAA Toggle: ✓`
           };
         }
+      },
+      {
+        id: "sec-csp",
+        nameBn: "১৫. [নিরাপত্তা] কঠোর CSP (script-src 'self', object-src 'none')",
+        nameEn: "15. [Security] Strict CSP Active (script-src 'self', object-src 'none')",
+        run: () => {
+          const cspMeta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+          const val = cspMeta ? cspMeta.getAttribute("content") || "" : "";
+          const pass = val.includes("script-src 'self'") && val.includes("object-src 'none'") && !val.includes("script-src 'self' 'unsafe-inline'");
+          return { pass, detail: pass ? "Strict zero-inline-script CSP active" : "Missing strict CSP directives" };
+        }
+      },
+      {
+        id: "sec-xss",
+        nameBn: "১৬. [নিরাপত্তা] XSS ইনজেকশন প্রতিরোধ (<script> / <img onerror>)",
+        nameEn: "16. [Security] XSS Injection Neutralization (<script> / <img onerror>)",
+        run: () => {
+          const payload = '<img src=x onerror=alert(1)><script>evil()</script>';
+          const escaped = eng.highlightText(payload, "alert");
+          const safe = !escaped.includes("<img") && !escaped.includes("<script") && escaped.includes("&lt;img");
+          return { pass: safe, detail: safe ? "HTML/JS tags fully entity-escaped" : "Unescaped tag detected" };
+        }
+      },
+      {
+        id: "sec-href",
+        nameBn: "১৭. [নিরাপত্তা] javascript: ও Open-Redirect ব্লকার",
+        nameEn: "17. [Security] javascript: & Open-Redirect URL Blocker",
+        run: () => {
+          const b1 = eng.sanitizeHref("javascript:alert(1)") === "#";
+          const b2 = eng.sanitizeHref("//evil.example.com/phish") === "#";
+          const b3 = eng.sanitizeHref("data:text/html,<script>1</script>") === "#";
+          const ok1 = eng.sanitizeHref("https://dscc.gov.bd") === "https://dscc.gov.bd";
+          const ok2 = eng.sanitizeHref("tel:16106") === "tel:16106";
+          const pass = b1 && b2 && b3 && ok1 && ok2;
+          return { pass, detail: `Blocked javascript:/data:/protocol-relative · Allowed https:/tel:` };
+        }
+      },
+      {
+        id: "sec-context",
+        nameBn: "১৮. [নিরাপত্তা] CSPRNG, Referrer Policy ও Zero-PII সুরক্ষা",
+        nameEn: "18. [Security] CSPRNG, Referrer Policy & External Link Hardening",
+        run: () => {
+          const hasCrypto = Boolean(window.crypto && window.crypto.getRandomValues);
+          const refMeta = document.querySelector('meta[name="referrer"]');
+          const refOk = Boolean(refMeta && refMeta.getAttribute("content") === "strict-origin-when-cross-origin");
+          const unsafeBlank = Array.from(document.querySelectorAll('a[target="_blank"]'))
+            .some((a) => !(a.getAttribute("rel") || "").includes("noreferrer"));
+          const pass = hasCrypto && refOk && !unsafeBlank;
+          return {
+            pass,
+            detail: `SecureContext: ${window.isSecureContext} · CSPRNG: ${hasCrypto} · Referrer-Policy: ${refOk} · External links hardened: ${!unsafeBlank}`
+          };
+        }
       }
     ];
   }
@@ -345,7 +398,7 @@
     listEl.innerHTML = results.map((r) => `
       <div class="qa-test-row ${r.pass ? "pass" : "fail"}">
         <div class="qa-test-meta">
-          <div class="qa-test-name">${lang === "bn" ? r.nameBn : r.nameEn}</div>
+          <div class="qa-test-name">${window.DNCC_ENGINE.escapeHtml(lang === "bn" ? r.nameBn : r.nameEn)}</div>
           <div class="qa-test-detail">${window.DNCC_ENGINE.escapeHtml(r.detail)} · ${r.ms} ms</div>
         </div>
         <span class="status-pill ${r.pass ? "status-online" : "status-alert"}">${r.pass ? "PASS ✓" : "FAIL ✕"}</span>
@@ -371,9 +424,9 @@
 
     grid.innerHTML = scenarios.map((s, idx) => `
       <button type="button" class="qa-scenario-card" data-scenario-idx="${idx}">
-        <span class="qa-scenario-tag">${s.tag}</span>
-        <span class="qa-scenario-title">${lang === "bn" ? s.titleBn : s.titleEn}</span>
-        <span class="qa-scenario-sub">${lang === "bn" ? s.subBn : s.subEn}</span>
+        <span class="qa-scenario-tag">${window.DNCC_ENGINE.escapeHtml(s.tag)}</span>
+        <span class="qa-scenario-title">${window.DNCC_ENGINE.escapeHtml(lang === "bn" ? s.titleBn : s.titleEn)}</span>
+        <span class="qa-scenario-sub">${window.DNCC_ENGINE.escapeHtml(lang === "bn" ? s.subBn : s.subEn)}</span>
       </button>
     `).join("");
 
@@ -586,6 +639,17 @@
         }
         copyPwaBtn.textContent = "Copied ✓";
         setTimeout(() => { copyPwaBtn.textContent = "Copy Link"; }, 1600);
+      });
+    }
+
+    const wipeBtn = document.getElementById("btn-wipe-privacy");
+    if (wipeBtn) {
+      wipeBtn.addEventListener("click", () => {
+        eng.wipeAllLocalPrivacyData();
+        if (searchApi) searchApi.renderPanel("");
+        if (awHost) eng.renderAnimalComplaintBox(awHost, { inModal: false });
+        wipeBtn.textContent = getLang() === "bn" ? "✓ সকল লোকাল তথ্য মুছে ফেলা হয়েছে" : "✓ Local Privacy Data Cleared";
+        setTimeout(() => { wipeBtn.textContent = "🔒 Clear Local Privacy Data"; }, 2000);
       });
     }
 

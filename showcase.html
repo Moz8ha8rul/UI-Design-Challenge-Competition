@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>DNCC UI Redesign — a2i Challenge 4-Screen Showcase &amp; PDF Export</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -112,8 +114,8 @@
       <a class="pill-btn ghost" href="index.html">Open Homepage</a>
       <a class="pill-btn ghost" href="services.html">Open Services Hub</a>
       <a class="pill-btn ghost" href="login.html">Open Citizen Login</a>
-      <a class="pill-btn ghost" href="https://www.figma.com/design/HNS4glNyry0UClY2GrVI6y" target="_blank" rel="noopener">Open Figma File ↗</a>
-      <button type="button" class="pill-btn" onclick="window.print()">Print / Save 4-Page PDF</button>
+      <a class="pill-btn ghost" href="https://www.figma.com/design/HNS4glNyry0UClY2GrVI6y" target="_blank" rel="noopener noreferrer">Open Figma File ↗</a>
+      <button type="button" id="btn-print-showcase" class="pill-btn">Print / Save 4-Page PDF</button>
     </div>
   </header>
 
@@ -158,5 +160,6 @@
       </div>
     </section>
   </main>
+  <script src="showcase.js"></script>
 </body>
 </html>

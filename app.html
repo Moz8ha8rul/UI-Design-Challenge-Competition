@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>DNCC স্মার্ট নাগরিক অ্যাপ ও QA টেস্ট ল্যাব | ঢাকা উত্তর সিটি কর্পোরেশন</title>
   <meta name="description" content="Installable PWA app for Dhaka North City Corporation citizens — unified Banglish/fuzzy search, 54-ward & DSCC router, voice search, live tracker, animal welfare reporting, and automated QA test lab." />
   <meta name="theme-color" content="#006a4e" />
@@ -458,7 +460,7 @@
       </button>
       <button type="button" class="app-nav-btn" data-app-tab="qa">
         <span class="app-nav-left"><span aria-hidden="true">🧪</span> <span data-app-label="nav_qa">অটোমেটেড QA টেস্ট ল্যাব</span></span>
-        <span class="app-nav-badge" id="badge-qa-score">14</span>
+        <span class="app-nav-badge" id="badge-qa-score">18</span>
       </button>
 
       <div class="app-sidebar-footer">
@@ -470,6 +472,7 @@
           <a href="showcase.html" class="search-pill-btn">📄 Showcase</a>
         </div>
         <span id="sw-status-line" style="font-size:0.74rem;color:var(--brand-700)"></span>
+        <button type="button" id="btn-wipe-privacy" class="search-pill-btn" style="text-align:center;color:var(--crimson-700);border-color:var(--crimson-100)">🔒 Clear Local Privacy Data</button>
       </div>
     </aside>
 
@@ -681,7 +684,7 @@
           <div class="qa-summary-bar">
             <div>
               <h2 style="margin:0 0 4px;font-size:1.25rem" data-app-label="qa_title">অটোমেটেড ফিচার ও সার্চ QA টেস্ট ল্যাব</h2>
-              <p style="margin:0;font-size:0.86rem;color:var(--ink-700)" id="qa-summary-text">এক ক্লিকে সকল ১৪টি নতুন নাগরিক সার্চ, Banglish, টাইপো, DSCC গার্ড, ট্র্যাকিং ও অ্যাক্সেসিবিলিটি টেস্ট চালান।</p>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-700)" id="qa-summary-text">এক ক্লিকে সকল ১৮টি নাগরিক সার্চ, Banglish, টাইপো, DSCC গার্ড, ট্র্যাকিং ও নিরাপত্তা (CSP/XSS) টেস্ট চালান।</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <button type="button" id="btn-run-qa" class="btn btn-primary" data-app-label="qa_run_btn">▶ সকল টেস্ট চালান</button>

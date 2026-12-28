@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>নাগরিক লগইন (myGov ও ই-রেভিনিউ) | ঢাকা উত্তর সিটি কর্পোরেশন (DNCC)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -222,23 +224,24 @@
           <button type="button" class="auth-tab" data-auth-tab="holding">হোল্ডিং / ট্রেড নম্বর</button>
         </div>
 
-        <form id="citizen-login-form" style="display:flex;flex-direction:column;gap:14px">
+        <form id="citizen-login-form" autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
           <div>
             <label id="id-field-label" for="citizen-id" class="form-label">জাতীয় পরিচয়পত্র (NID) বা মোবাইল নম্বর</label>
-            <input id="citizen-id" class="form-input" type="text" required placeholder="017XX-XXXXXX / 10 or 17 digit NID" />
+            <input id="citizen-id" class="form-input" type="text" required maxlength="32" autocomplete="username" placeholder="017XX-XXXXXX / 10 or 17 digit NID" />
           </div>
           <div>
             <label for="citizen-pass" class="form-label">পাসওয়ার্ড অথবা ৬-সংখ্যার ওটিপি (Password / OTP)</label>
-            <input id="citizen-pass" class="form-input" type="password" required placeholder="••••••••••••" />
+            <input id="citizen-pass" class="form-input" type="password" required minlength="6" maxlength="64" autocomplete="current-password" placeholder="••••••••••••" />
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.84rem">
             <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
-              <input type="checkbox" checked />
-              <span>আমাকে মনে রাখুন</span>
+              <input type="checkbox" id="login-remember" />
+              <span>নিরাপদ সেশন চালু রাখুন</span>
             </label>
-            <a href="#forgot" style="color:var(--brand-700);font-weight:600">পাসওয়ার্ড ভুলে গেছেন?</a>
+            <a href="services.html#tax" style="color:var(--brand-700);font-weight:600">সহায়তা / ১৬১০৬</a>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="login_btn_submit">সাইন ইন করুন · Sign In with OTP →</button>
+          <p style="margin:0;font-size:0.76rem;color:var(--ink-500)">🔒 ডেমো প্রোটোটাইপ সুরক্ষা: কোনো পাসওয়ার্ড বা এনআইডি ব্রাউজারে সংরক্ষণ বা তৃতীয় পক্ষের সার্ভারে পাঠানো হয় না।</p>
         </form>
 
         <div id="login-feedback" class="login-feedback" role="status" aria-live="polite"></div>
@@ -256,28 +259,5 @@
 
   <script src="i18n.js"></script>
   <script src="app.js"></script>
-  <script>
-    document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-auth-tab]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const isHolding = btn.getAttribute("data-auth-tab") === "holding";
-        document.getElementById("id-field-label").textContent = isHolding
-          ? "হোল্ডিং নম্বর বা ট্রেড লাইসেন্স নম্বর (Holding / License ID)"
-          : "জাতীয় পরিচয়পত্র (NID) বা মোবাইল নম্বর";
-        document.getElementById("citizen-id").placeholder = isHolding
-          ? "e.g. DNCC-Z1-45210 / TRAD-DNCC-00912"
-          : "017XX-XXXXXX / 10 or 17 digit NID";
-      });
-    });
-
-    document.getElementById("citizen-login-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const fb = document.getElementById("login-feedback");
-      fb.textContent = "✓ ডেমো ভেরিফিকেশন সফল! ই-রেভিনিউ নাগরিক সেবাসমূহ পোর্টালে নিয়ে যাওয়া হচ্ছে...";
-      fb.classList.add("show");
-      setTimeout(() => { window.location.href = "services.html"; }, 1200);
-    });
-  </script>
 </body>
 </html>
