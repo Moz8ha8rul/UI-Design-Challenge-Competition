@@ -15,6 +15,172 @@
 
   if (!DATA.innerCategories[state.innerCat]) state.innerCat = "tax";
 
+  // In-memory state for Animal Welfare Complaint Box uploads & latest receipt
+  const awState = {
+    files: [], // { id, file, url, isVideo, name, sizeLabel }
+    lastReceipt: null
+  };
+
+  function getSavedAwReports() {
+    try {
+      return JSON.parse(localStorage.getItem("dncc_aw_reports") || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAwReport(report) {
+    const existing = getSavedAwReports();
+    existing.unshift(report);
+    try {
+      localStorage.setItem("dncc_aw_reports", JSON.stringify(existing.slice(0, 10)));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getAwCopy(lang) {
+    if (lang === "en") {
+      return {
+        kicker: "DNCC Veterinary & Animal Welfare Cell · Animal Welfare Act, 2019 (Sec. 6 & 7)",
+        title: "Stray / Street Animal Welfare — Designated Complaint Box",
+        subtitle: "Report physical abuse, beating, hitting, poisoning, or cruelty against stray dogs, cats, or street animals with recorded video or photo evidence.",
+        animalLabel: "Which street animal was affected?",
+        animals: [
+          { val: "dog", emoji: "🐕", label: "Stray Dog" },
+          { val: "cat", emoji: "🐈", label: "Stray Cat" },
+          { val: "bird", emoji: "🐦", label: "Bird / Wildlife" },
+          { val: "other", emoji: "🐾", label: "Other Street Animal" }
+        ],
+        incidentLabel: "Type of Abuse / Complaint *",
+        incidents: [
+          { val: "abuse_beating", label: "Physical Abuse / Beating / Hitting a Stray Animal" },
+          { val: "poisoning", label: "Poisoning or Illegal Relocation / Culling" },
+          { val: "hit_and_run", label: "Hit-and-Run / Critical Injury Requiring Rescue" },
+          { val: "trapped", label: "Trapped, Starved, or Abandoned Animal" }
+        ],
+        urgencyLabel: "Urgency Level",
+        urgencies: [
+          { val: "urgent", label: "Urgent — Ongoing Abuse or Severely Injured" },
+          { val: "high", label: "High — Recorded Video / Photo Evidence Attached" },
+          { val: "standard", label: "Standard — Rescue, Medical Aid, or Follow-Up" }
+        ],
+        uploadLabel: "Upload Recorded Video or Photo Evidence (Recommended)",
+        uploadTitle: "Drop recorded video clip or photos here, or click to browse",
+        uploadSub: "Supports MP4, MOV, WebM videos & JPG, PNG, WebP photos · Multiple files allowed · Encrypted for Animal Welfare Cell review",
+        uploadInvalid: "Only video (MP4/MOV/WebM) or image (JPG/PNG/WebP) files are accepted.",
+        zoneLabel: "DNCC Regional Zone *",
+        locationLabel: "Exact Location / Ward / Road / Landmark *",
+        locationPlaceholder: "e.g., Road 11, Block E, Banani (near Mosque Gate)",
+        datetimeLabel: "Incident Date & Time",
+        descLabel: "Describe What Happened & Perpetrator Details *",
+        descPlaceholder: "Describe the abuse (e.g., person hit/beat a stray dog or cat), current condition of the animal, or any identifying details / vehicle number...",
+        anonToggle: "Keep my identity confidential (Anonymous Whistleblower Protection)",
+        anonHint: "Your name and phone number are optional when anonymous reporting is checked.",
+        nameLabel: "Your Name (Optional)",
+        namePlaceholder: "Optional if anonymous",
+        phoneLabel: "Mobile Number for SMS Updates (Optional)",
+        phonePlaceholder: "01XXXXXXXXX (Optional)",
+        legalNote: "Under the Bangladesh Animal Welfare Act, 2019, cruelty, beating, or killing stray dogs/cats is a punishable offense (imprisonment & fine). Verified video complaints are escalated to DNCC Mobile Court & Police (999).",
+        submitBtn: "Submit Confidential Complaint & Upload Evidence →",
+        errRequired: "Please enter the incident location and a short description of what happened.",
+        receiptBadge: "Complaint Logged · Priority Queue",
+        receiptTitle: "Stray Animal Welfare Complaint Received",
+        receiptSub: "Your report and attached evidence have been securely routed to the DNCC Veterinary & Animal Welfare Cell.",
+        receiptTrackLabel: "Official Tracking ID",
+        copyBtn: "Copy ID",
+        copiedBtn: "Copied ✓",
+        assignedLabel: "Assigned Unit",
+        evidenceLabel: "Evidence Attached",
+        noEvidence: "No media attached (Field verification scheduled)",
+        privacyLabel: "Reporter Privacy",
+        anonStatus: "Anonymous (Identity Protected)",
+        namedStatus: "Contact Provided for SMS Updates",
+        trackNowBtn: "Track Live Status →",
+        newReportBtn: "Submit Another Report",
+        recentTitle: "Your Recent Animal Welfare Reports (This Device)",
+        trackShort: "Track",
+        removeFile: "Remove file"
+      };
+    }
+    return {
+      kicker: "ডিএনসিসি ভেটেরিনারি ও প্রাণী কল্যাণ সেল · প্রাণী কল্যাণ আইন, ২০১৯ (ধারা ৬ ও ৭)",
+      title: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স",
+      subtitle: "পথকুকুর, পথবিড়াল বা যেকোনো সড়কের প্রাণীকে মারধর, আঘাত, বিষপ্রয়োগ বা নির্যাতনের ধারণকৃত ভিডিও বা ছবিসহ নিরাপদে অভিযোগ দাখিল করুন।",
+      animalLabel: "কোন পথপ্রাণী নির্যাতনের শিকার হয়েছে?",
+      animals: [
+        { val: "dog", emoji: "🐕", label: "পথকুকুর" },
+        { val: "cat", emoji: "🐈", label: "পথবিড়াল" },
+        { val: "bird", emoji: "🐦", label: "পাখি / বন্যপ্রাণী" },
+        { val: "other", emoji: "🐾", label: "অন্যান্য পথপ্রাণী" }
+      ],
+      incidentLabel: "অভিযোগ বা নির্যাতনের ধরণ *",
+      incidents: [
+        { val: "abuse_beating", label: "শারীরিক নির্যাতন / পথকুকুর বা বিড়ালকে মারধর ও আঘাত" },
+        { val: "poisoning", label: "বিষপ্রয়োগ বা অবৈধভাবে অপসারণ / নিধন" },
+        { val: "hit_and_run", label: "সড়ক দুর্ঘটনায় গুরুতর আহত (জরুরি উদ্ধার প্রয়োজন)" },
+        { val: "trapped", label: "আটকে রাখা, অনাহারে রাখা বা পরিত্যক্ত প্রাণী" }
+      ],
+      urgencyLabel: "জরুরি মাত্রা",
+      urgencies: [
+        { val: "urgent", label: "অতি জরুরি — নির্যাতন চলছে বা প্রাণী গুরুতর আহত" },
+        { val: "high", label: "গুরুতর — ধারণকৃত ভিডিও / ছবি প্রমাণ সংযুক্ত" },
+        { val: "standard", label: "সাধারণ — উদ্ধার, চিকিৎসা বা ফলো-আপ প্রয়োজন" }
+      ],
+      uploadLabel: "ধারণকৃত ভিডিও বা ছবি প্রমাণ আপলোড করুন (প্রস্তাবিত)",
+      uploadTitle: "নির্যাতনের ভিডিও ক্লিপ বা ছবি এখানে ড্র্যাগ করুন অথবা ক্লিক করে বাছাই করুন",
+      uploadSub: "MP4, MOV, WebM ভিডিও এবং JPG, PNG, WebP ছবি সমর্থিত · একাধিক ফাইল দেওয়া যাবে · এনক্রিপ্টেড ও সুরক্ষিত",
+      uploadInvalid: "শুধুমাত্র ভিডিও (MP4/MOV/WebM) অথবা ছবি (JPG/PNG/WebP) ফাইল আপলোড করা যাবে।",
+      zoneLabel: "ডিএনসিসি অঞ্চল নির্বাচন করুন *",
+      locationLabel: "ঘটনাস্থলের সুনির্দিষ্ট ঠিকানা / ওয়ার্ড / সড়ক *",
+      locationPlaceholder: "যেমন: রোড ১১, ব্লক ই, বনানী (মসজিদ গেটের সামনে)",
+      datetimeLabel: "ঘটনার তারিখ ও সময়",
+      descLabel: "ঘটনার বিবরণ ও নির্যাতনকারীর তথ্য *",
+      descPlaceholder: "কী ঘটেছে তা সংক্ষেপে লিখুন (যেমন: একজন ব্যক্তি পথকুকুর/বিড়ালটিকে লাঠি দিয়ে মারধর করেছে), প্রাণীটির বর্তমান অবস্থা বা গাড়ির নম্বর...",
+      anonToggle: "আমার পরিচয় গোপন রাখুন (Anonymous Whistleblower Protection)",
+      anonHint: "গোপন অভিযোগ চালু থাকলে আপনার নাম ও মোবাইল নম্বর দেওয়া বাধ্যতামূলক নয়।",
+      nameLabel: "আপনার নাম (ঐচ্ছিক)",
+      namePlaceholder: "গোপন রাখতে চাইলে খালি রাখুন",
+      phoneLabel: "এসএমএস আপডেটের জন্য মোবাইল নম্বর (ঐচ্ছিক)",
+      phonePlaceholder: "০১XXXXXXXXX (ঐচ্ছিক)",
+      legalNote: "বাংলাদেশ প্রাণী কল্যাণ আইন, ২০১৯ অনুযায়ী পথকুকুর, বিড়াল বা যেকোনো প্রাণীকে মারধর, অঙ্গহানি বা হত্যা দণ্ডনীয় অপরাধ (কারাদণ্ড ও অর্থদণ্ড)। ভিডিও প্রমাণসহ অভিযোগ দ্রুত ডিএনসিসি মোবাইল কোর্ট ও পুলিশে (৯৯৯) প্রেরণ করা হয়।",
+      submitBtn: "নিরাপদে অভিযোগ ও ভিডিও জমা দিন →",
+      errRequired: "অনুগ্রহ করে ঘটনাস্থলের ঠিকানা এবং ঘটনার সংক্ষিপ্ত বিবরণ লিখুন।",
+      receiptBadge: "অভিযোগ নথিভুক্ত · অগ্রাধিকার তালিকা",
+      receiptTitle: "পথপ্রাণী কল্যাণ অভিযোগ সফলভাবে গৃহীত হয়েছে",
+      receiptSub: "আপনার অভিযোগ ও সংযুক্ত প্রমাণাদি ডিএনসিসি ভেটেরিনারি ও প্রাণী কল্যাণ সেলে সুরক্ষিতভাবে পাঠানো হয়েছে।",
+      receiptTrackLabel: "অফিশিয়াল ট্র্যাকিং নম্বর",
+      copyBtn: "কপি করুন",
+      copiedBtn: "কপি হয়েছে ✓",
+      assignedLabel: "দায়িত্বপ্রাপ্ত ইউনিট",
+      evidenceLabel: "সংযুক্ত প্রমাণাদি",
+      noEvidence: "কোনো মিডিয়া সংযুক্ত নয় (মাঠপর্যায়ে যাচাই করা হবে)",
+      privacyLabel: "অভিযোগকারীর গোপনীয়তা",
+      anonStatus: "গোপন (Anonymous — পরিচয় সুরক্ষিত)",
+      namedStatus: "এসএমএস আপডেটের জন্য নম্বর সংরক্ষিত",
+      trackNowBtn: "অভিযোগের অবস্থান ট্র্যাক করুন →",
+      newReportBtn: "নতুন আরেকটি অভিযোগ দিন",
+      recentTitle: "আপনার সাম্প্রতিক পথপ্রাণী অভিযোগসমূহ (এই ডিভাইসে)",
+      trackShort: "ট্র্যাক",
+      removeFile: "ফাইল মুছুন"
+    };
+  }
+
   const ICONS = {
     building: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>`,
     briefcase: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
@@ -178,7 +344,23 @@
         drop.classList.remove("open");
         return;
       }
-      const matches = DATA.services.filter((s) =>
+      const searchPool = [
+        ...DATA.services,
+        {
+          id: "animal-welfare-box",
+          href: "services.html#animal-welfare",
+          status: { bn: "নির্ধারিত অভিযোগ বক্স", en: "Complaint Box" },
+          title: {
+            bn: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স (কুকুর ও বিড়াল)",
+            en: "Stray & Street Animal Welfare Complaint Box (Dogs & Cats)"
+          },
+          desc: {
+            bn: "পথকুকুর, পথবিড়াল বা সড়কের প্রাণী মারধর, আঘাত ও নির্যাতনের ভিডিও/ছবি প্রমাণ আপলোড এবং দ্রুত উদ্ধার অভিযোগ।",
+            en: "Report beating, hitting, cruelty, or abuse against stray dogs, cats, or street animals with video and photo evidence upload."
+          }
+        }
+      ];
+      const matches = searchPool.filter((s) =>
         s.title.bn.toLowerCase().includes(q) ||
         s.title.en.toLowerCase().includes(q) ||
         s.desc.bn.toLowerCase().includes(q) ||
@@ -227,9 +409,18 @@
         <span class="status-pill status-online" style="align-self:flex-start">${c.badge[state.lang]}</span>
         <h3>${c.title[state.lang]}</h3>
         <p>${c.desc[state.lang]}</p>
-        <a href="login.html" class="btn btn-primary btn-sm" style="margin-top:6px">${c.cta[state.lang]} →</a>
+        <a href="${c.href || "login.html"}" class="btn btn-primary btn-sm" style="margin-top:6px">${c.cta[state.lang]} →</a>
       </article>
     `).join("");
+
+    const awHost = document.getElementById("animal-complaint-box");
+    if (awHost) {
+      if (state.innerCat === "animal-welfare") {
+        renderAnimalComplaintBox(awHost, { inModal: false });
+      } else {
+        awHost.innerHTML = "";
+      }
+    }
 
     const docsEl = document.getElementById("inner-docs-list");
     if (docsEl) {
@@ -270,6 +461,432 @@
     }
   }
 
+  /* ================= ANIMAL WELFARE COMPLAINT BOX ================= */
+  function renderAnimalComplaintBox(container, opts) {
+    if (!container) return;
+    const inModal = Boolean(opts && opts.inModal);
+    const c = getAwCopy(state.lang);
+    const zoneOptions = DATA.zones.map((z) =>
+      `<option value="${z.id}">${state.lang === "bn" ? z.bn : z.en} (${state.lang === "bn" ? z.wards : z.wardsEn})</option>`
+    ).join("");
+
+    const nowLocal = new Date();
+    nowLocal.setMinutes(nowLocal.getMinutes() - nowLocal.getTimezoneOffset());
+    const defaultDt = nowLocal.toISOString().slice(0, 16);
+
+    const recentReports = getSavedAwReports();
+    const recentHtml = recentReports.length ? `
+      <div class="aw-recent-list">
+        <strong style="font-size:0.85rem;color:var(--ink-700)">${c.recentTitle}</strong>
+        ${recentReports.slice(0, 3).map((r) => `
+          <div class="aw-recent-item">
+            <div>
+              <strong>${escapeHtml(r.id)}</strong> ·
+              <span>${escapeHtml(r.location)}</span>
+              <span class="status-pill status-online" style="margin-left:6px">${r.evidenceCount > 0 ? `${r.evidenceCount} ${state.lang === "bn" ? "মিডিয়া" : "Media"}` : (state.lang === "bn" ? "নথিভুক্ত" : "Logged")}</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-track-aw-id="${escapeHtml(r.id)}">${c.trackShort} →</button>
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
+
+    if (awState.lastReceipt) {
+      const r = awState.lastReceipt;
+      const zoneObj = DATA.zones.find((z) => String(z.id) === String(r.zoneId)) || DATA.zones[0];
+      const zoneLabel = state.lang === "bn" ? zoneObj.bn : zoneObj.en;
+      const trackHref = `services.html?track=${encodeURIComponent(r.id)}#animal-welfare`;
+      container.innerHTML = `
+        <div class="aw-box ${inModal ? "aw-in-modal" : ""}">
+          <div class="aw-receipt-card" role="status" aria-live="polite">
+            <span class="status-pill status-online" style="align-self:flex-start">✓ ${c.receiptBadge}</span>
+            <h3 class="aw-receipt-title">${c.receiptTitle}</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-700)">${c.receiptSub}</p>
+
+            <div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--ink-600);margin-bottom:4px">${c.receiptTrackLabel}</div>
+              <div class="aw-receipt-id">
+                <span>${escapeHtml(r.id)}</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-aw-copy="${escapeHtml(r.id)}">${c.copyBtn}</button>
+              </div>
+            </div>
+
+            <div class="aw-form-row" style="font-size:0.86rem;color:var(--ink-700)">
+              <div><strong>${c.assignedLabel}:</strong><br />${state.lang === "bn" ? `ডিএনসিসি ভেটেরিনারি ও প্রাণী কল্যাণ সেল (${zoneLabel})` : `DNCC Veterinary & Animal Welfare Cell (${zoneLabel})`}</div>
+              <div><strong>${c.privacyLabel}:</strong><br />${r.anonymous ? c.anonStatus : c.namedStatus}</div>
+              <div><strong>${c.evidenceLabel}:</strong><br />${r.evidenceCount > 0 ? `${r.evidenceCount} (${escapeHtml(r.evidenceNames.join(", "))})` : c.noEvidence}</div>
+              <div><strong>${c.locationLabel.replace(" *", "")}:</strong><br />${escapeHtml(r.location)}</div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+              ${inModal
+                ? `<a href="${trackHref}" class="btn btn-primary btn-sm">${c.trackNowBtn}</a>`
+                : `<button type="button" class="btn btn-primary btn-sm" data-track-aw-id="${escapeHtml(r.id)}">${c.trackNowBtn}</button>`}
+              <button type="button" class="btn btn-secondary btn-sm" data-aw-reset>${c.newReportBtn}</button>
+            </div>
+          </div>
+          ${recentHtml}
+        </div>
+      `;
+    } else {
+      container.innerHTML = `
+        <section class="aw-box ${inModal ? "aw-in-modal" : ""}" aria-label="${c.title}">
+          ${inModal ? `
+            <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-600)">${c.subtitle}</p>
+          ` : `
+            <div class="aw-box-header">
+              <div class="aw-box-header-left">
+                <div class="aw-feature-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="4" r="2" />
+                    <circle cx="18" cy="8" r="2" />
+                    <circle cx="20" cy="16" r="2" />
+                    <circle cx="5" cy="8" r="2" />
+                    <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="aw-feature-kicker">${c.kicker}</div>
+                  <h2 style="margin:0 0 4px;font-size:1.25rem;color:var(--ink-900)">${c.title}</h2>
+                  <p style="margin:0;font-size:0.88rem;color:var(--ink-600)">${c.subtitle}</p>
+                </div>
+              </div>
+            </div>
+          `}
+
+          <form class="aw-form" data-aw-form novalidate>
+            <!-- 1. Animal Type Selector -->
+            <div>
+              <span class="form-label">${c.animalLabel}</span>
+              <div class="aw-animal-pills">
+                ${c.animals.map((a, idx) => `
+                  <label class="aw-pill-option">
+                    <input type="radio" name="aw_animal_${inModal ? "m" : "p"}" value="${a.val}" ${idx === 0 ? "checked" : ""} />
+                    <span class="aw-pill-label">
+                      <span class="aw-pill-emoji" aria-hidden="true">${a.emoji}</span>
+                      <span>${a.label}</span>
+                    </span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- 2. Incident Type & Urgency -->
+            <div class="aw-form-row">
+              <div>
+                <label class="form-label">${c.incidentLabel}</label>
+                <select class="form-select" data-aw-incident>
+                  ${c.incidents.map((i) => `<option value="${i.val}">${i.label}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="form-label">${c.urgencyLabel}</label>
+                <select class="form-select" data-aw-urgency>
+                  ${c.urgencies.map((u) => `<option value="${u.val}">${u.label}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <!-- 3. Video / Photo Evidence Upload -->
+            <div>
+              <span class="form-label">${c.uploadLabel}</span>
+              <div class="aw-upload-dropzone" data-aw-dropzone>
+                <input type="file" class="aw-upload-input" data-aw-file-input accept="video/*,image/*" multiple aria-label="${c.uploadLabel}" />
+                <div class="aw-upload-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <div class="aw-upload-title">${c.uploadTitle}</div>
+                <div class="aw-upload-sub">${c.uploadSub}</div>
+              </div>
+              <div class="aw-error-msg" data-aw-file-err role="alert" style="margin-top:8px"></div>
+              <div class="aw-preview-grid" data-aw-previews></div>
+            </div>
+
+            <!-- 4. Zone, Location & Date/Time -->
+            <div class="aw-form-row">
+              <div>
+                <label class="form-label">${c.zoneLabel}</label>
+                <select class="form-select" data-aw-zone>${zoneOptions}</select>
+              </div>
+              <div>
+                <label class="form-label">${c.datetimeLabel}</label>
+                <input type="datetime-local" class="form-input" data-aw-datetime value="${defaultDt}" />
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">${c.locationLabel}</label>
+              <input type="text" class="form-input" data-aw-location placeholder="${c.locationPlaceholder}" required />
+            </div>
+
+            <div>
+              <label class="form-label">${c.descLabel}</label>
+              <textarea class="aw-textarea" data-aw-desc placeholder="${c.descPlaceholder}" required></textarea>
+            </div>
+
+            <!-- 5. Whistleblower Privacy & Optional Contact -->
+            <div class="aw-anon-box">
+              <label class="aw-anon-toggle">
+                <input type="checkbox" data-aw-anon checked />
+                <span>
+                  ${c.anonToggle}
+                  <span style="display:block;font-size:0.78rem;font-weight:400;color:var(--ink-600);margin-top:2px">${c.anonHint}</span>
+                </span>
+              </label>
+              <div class="aw-form-row" data-aw-contact-fields style="display:none">
+                <div>
+                  <label class="form-label">${c.nameLabel}</label>
+                  <input type="text" class="form-input" data-aw-name placeholder="${c.namePlaceholder}" />
+                </div>
+                <div>
+                  <label class="form-label">${c.phoneLabel}</label>
+                  <input type="tel" class="form-input" data-aw-phone placeholder="${c.phonePlaceholder}" />
+                </div>
+              </div>
+            </div>
+
+            <div class="aw-legal-note">⚖️ ${c.legalNote}</div>
+            <div class="aw-error-msg" data-aw-err role="alert"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <a href="tel:16106" class="hotline-pill">☎ ${state.lang === "bn" ? "জরুরি উদ্ধার: ১৬১০৬ · পুলিশ ৯৯৯" : "Urgent Rescue: 16106 · Police 999"}</a>
+              <button type="submit" class="btn btn-crimson">${c.submitBtn}</button>
+            </div>
+          </form>
+          ${recentHtml}
+        </section>
+      `;
+    }
+
+    // Wire preview rendering & file upload events
+    const previewsEl = container.querySelector("[data-aw-previews]");
+    const fileInput = container.querySelector("[data-aw-file-input]");
+    const dropzone = container.querySelector("[data-aw-dropzone]");
+    const fileErrEl = container.querySelector("[data-aw-file-err]");
+
+    function renderFilePreviews() {
+      if (!previewsEl) return;
+      previewsEl.innerHTML = awState.files.map((item) => `
+        <div class="aw-preview-card">
+          ${item.isVideo
+            ? `<video class="aw-preview-media" src="${item.url}" controls muted playsinline preload="metadata"></video>`
+            : `<img class="aw-preview-media" src="${item.url}" alt="${escapeHtml(item.name)}" />`}
+          <button type="button" class="aw-remove-file" data-aw-remove="${item.id}" aria-label="${c.removeFile}">✕</button>
+          <div class="aw-preview-meta">
+            <span class="aw-preview-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+            <span class="aw-preview-size">${item.sizeLabel}</span>
+          </div>
+        </div>
+      `).join("");
+
+      previewsEl.querySelectorAll("[data-aw-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-aw-remove");
+          const idx = awState.files.findIndex((f) => f.id === id);
+          if (idx >= 0) {
+            URL.revokeObjectURL(awState.files[idx].url);
+            awState.files.splice(idx, 1);
+            renderFilePreviews();
+          }
+        });
+      });
+    }
+
+    function addFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      let rejected = false;
+      Array.from(fileList).forEach((file) => {
+        const isVideo = file.type.startsWith("video/") || /\.(mp4|mov|webm|m4v|avi)$/i.test(file.name);
+        const isImage = file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)$/i.test(file.name);
+        if (!isVideo && !isImage) {
+          rejected = true;
+          return;
+        }
+        awState.files.push({
+          id: `f_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          file,
+          url: URL.createObjectURL(file),
+          isVideo,
+          name: file.name,
+          sizeLabel: formatBytes(file.size)
+        });
+      });
+      if (fileErrEl) {
+        fileErrEl.textContent = rejected ? c.uploadInvalid : "";
+        fileErrEl.classList.toggle("show", rejected);
+      }
+      renderFilePreviews();
+    }
+
+    renderFilePreviews();
+
+    if (fileInput) {
+      fileInput.addEventListener("change", () => {
+        addFiles(fileInput.files);
+        fileInput.value = "";
+      });
+    }
+    if (dropzone) {
+      ["dragenter", "dragover"].forEach((ev) => {
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.add("drag-over");
+        });
+      });
+      ["dragleave", "drop"].forEach((ev) => {
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("drag-over");
+        });
+      });
+      dropzone.addEventListener("drop", (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+      });
+    }
+
+    // Form submit
+    const form = container.querySelector("[data-aw-form]");
+    const anonCheckbox = container.querySelector("[data-aw-anon]");
+    const contactFields = container.querySelector("[data-aw-contact-fields]");
+    if (anonCheckbox && contactFields) {
+      const syncAnon = () => {
+        contactFields.style.display = anonCheckbox.checked ? "none" : "grid";
+      };
+      syncAnon();
+      anonCheckbox.addEventListener("change", syncAnon);
+    }
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const animalEl = form.querySelector(`input[name="aw_animal_${inModal ? "m" : "p"}"]:checked`);
+        const incidentEl = form.querySelector("[data-aw-incident]");
+        const urgencyEl = form.querySelector("[data-aw-urgency]");
+        const zoneEl = form.querySelector("[data-aw-zone]");
+        const locEl = form.querySelector("[data-aw-location]");
+        const descEl = form.querySelector("[data-aw-desc]");
+        const anonEl = form.querySelector("[data-aw-anon]");
+        const errEl = form.querySelector("[data-aw-err]");
+
+        const location = (locEl ? locEl.value : "").trim();
+        const desc = (descEl ? descEl.value : "").trim();
+        if (!location || !desc) {
+          if (errEl) {
+            errEl.textContent = c.errRequired;
+            errEl.classList.add("show");
+          }
+          if (!location && locEl) locEl.focus();
+          else if (descEl) descEl.focus();
+          return;
+        }
+        if (errEl) errEl.classList.remove("show");
+
+        const randomNum = Math.floor(10000 + Math.random() * 89999);
+        const report = {
+          id: `DNCC-AW-2026-${randomNum}`,
+          animal: animalEl ? animalEl.value : "dog",
+          incident: incidentEl ? incidentEl.value : "abuse_beating",
+          urgency: urgencyEl ? urgencyEl.value : "urgent",
+          zoneId: zoneEl ? zoneEl.value : "1",
+          location,
+          desc,
+          anonymous: anonEl ? anonEl.checked : true,
+          evidenceCount: awState.files.length,
+          evidenceNames: awState.files.map((f) => f.name),
+          createdAt: new Date().toISOString()
+        };
+
+        saveAwReport(report);
+        awState.lastReceipt = report;
+        // Clear uploaded files after submission
+        awState.files.forEach((f) => URL.revokeObjectURL(f.url));
+        awState.files = [];
+        renderAnimalComplaintBox(container, opts);
+      });
+    }
+
+    // Receipt & recent buttons
+    container.querySelectorAll("[data-aw-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-aw-copy");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(() => {});
+        }
+        btn.textContent = c.copiedBtn;
+      });
+    });
+
+    container.querySelectorAll("[data-aw-reset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        awState.lastReceipt = null;
+        renderAnimalComplaintBox(container, opts);
+      });
+    });
+
+    container.querySelectorAll("[data-track-aw-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const trackId = btn.getAttribute("data-track-aw-id");
+        const trInput = document.getElementById("tracker-input");
+        const trForm = document.getElementById("tracker-form");
+        if (trInput && trForm) {
+          trInput.value = trackId;
+          trForm.dispatchEvent(new Event("submit", { cancelable: true }));
+          trInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          window.location.href = `services.html?track=${encodeURIComponent(trackId)}#animal-welfare`;
+        }
+      });
+    });
+  }
+
+  function renderTrackerStatus(code) {
+    const trOut = document.getElementById("tracker-output");
+    if (!trOut) return;
+    const cleanCode = (code || "DNCC-2026-84921").trim().toUpperCase();
+    const isAnimal = cleanCode.startsWith("DNCC-AW-");
+
+    if (isAnimal) {
+      const saved = getSavedAwReports().find((r) => r.id.toUpperCase() === cleanCode);
+      const zoneObj = saved
+        ? (DATA.zones.find((z) => String(z.id) === String(saved.zoneId)) || DATA.zones[0])
+        : DATA.zones[2];
+      const zoneName = state.lang === "bn" ? zoneObj.bn : zoneObj.en;
+      const evLabel = saved && saved.evidenceCount > 0
+        ? (state.lang === "bn" ? `${saved.evidenceCount}টি ভিডিও/ছবি প্রমাণ সংযুক্ত` : `${saved.evidenceCount} Video/Photo Evidence Verified`)
+        : (state.lang === "bn" ? "ভেটেরিনারি ও প্রাণী কল্যাণ সেল" : "Veterinary & Animal Welfare Cell");
+
+      trOut.innerHTML = `
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <strong>🐾 ${escapeHtml(cleanCode)}</strong>
+          <span style="color:#fde68a">${zoneName} · ${evLabel}</span>
+        </div>
+        <div class="tracker-steps">
+          <div class="t-step done">${state.lang === "bn" ? "১. অভিযোগ গৃহীত ✓" : "1. Report Logged ✓"}</div>
+          <div class="t-step current">${state.lang === "bn" ? "২. প্রমাণ যাচাই" : "2. Evidence Review"}</div>
+          <div class="t-step">${state.lang === "bn" ? "৩. রেসকিউ ও ব্যবস্থা" : "3. Rescue / Legal"}</div>
+          <div class="t-step">${state.lang === "bn" ? "৪. নিষ্পত্তি" : "4. Resolved"}</div>
+        </div>
+      `;
+      return;
+    }
+
+    trOut.innerHTML = `
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <strong>${escapeHtml(cleanCode)}</strong>
+        <span style="color:#a7f3d0">${state.lang === "bn" ? "অঞ্চল-১ (উত্তরা) · ফি পরিশোধ অপেক্ষমাণ" : "Zone 1 (Uttara) · Awaiting Digital Payment"}</span>
+      </div>
+      <div class="tracker-steps">
+        <div class="t-step done">${state.lang === "bn" ? "১. গৃহীত ✓" : "1. Received ✓"}</div>
+        <div class="t-step done">${state.lang === "bn" ? "২. যাচাই ✓" : "2. Verified ✓"}</div>
+        <div class="t-step current">${state.lang === "bn" ? "৩. ফি পরিশোধ" : "3. Fee Payment"}</div>
+        <div class="t-step">${state.lang === "bn" ? "৪. কিউআর সনদ" : "4. QR Receipt"}</div>
+      </div>
+    `;
+  }
+
   function setupEstimatorAndTracker() {
     const estBtn = document.getElementById("est-calc-btn");
     const estVal = document.getElementById("est-val-input");
@@ -303,24 +920,21 @@
 
     const trForm = document.getElementById("tracker-form");
     const trInput = document.getElementById("tracker-input");
-    const trOut = document.getElementById("tracker-output");
-    if (trForm && trInput && trOut) {
-      trForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const code = (trInput.value || "DNCC-2026-84921").trim().toUpperCase();
-        trOut.innerHTML = `
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <strong>${code}</strong>
-            <span style="color:#a7f3d0">${state.lang === "bn" ? "অঞ্চল-১ (উত্তরা) · ফি পরিশোধ অপেক্ষমাণ" : "Zone 1 (Uttara) · Awaiting Digital Payment"}</span>
-          </div>
-          <div class="tracker-steps">
-            <div class="t-step done">${state.lang === "bn" ? "১. গৃহীত ✓" : "1. Received ✓"}</div>
-            <div class="t-step done">${state.lang === "bn" ? "২. যাচাই ✓" : "2. Verified ✓"}</div>
-            <div class="t-step current">${state.lang === "bn" ? "৩. ফি পরিশোধ" : "3. Fee Payment"}</div>
-            <div class="t-step">${state.lang === "bn" ? "৪. কিউআর সনদ" : "4. QR Receipt"}</div>
-          </div>
-        `;
-      });
+    if (trForm && trInput) {
+      if (!trForm.dataset.bound) {
+        trForm.dataset.bound = "1";
+        trForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          renderTrackerStatus(trInput.value);
+        });
+      }
+      const params = new URLSearchParams(window.location.search);
+      const trackParam = params.get("track");
+      if (trackParam && !trInput.dataset.paramApplied) {
+        trInput.dataset.paramApplied = "1";
+        trInput.value = trackParam;
+      }
+      renderTrackerStatus(trInput.value);
     }
   }
 
@@ -333,6 +947,11 @@
     renderLeaders();
     renderHotlines();
     renderInnerHub();
+    const awModal = document.getElementById("animal-welfare-modal");
+    const awModalBody = document.getElementById("animal-welfare-modal-body");
+    if (awModal && awModalBody && awModal.classList.contains("open")) {
+      renderAnimalComplaintBox(awModalBody, { inModal: true });
+    }
   }
 
   /* ================= GLOBAL EVENT LISTENERS ================= */
@@ -440,5 +1059,41 @@
     if (searchHl) {
       searchHl.addEventListener("input", () => renderAllHotlinesModal(searchHl.value));
     }
+
+    // Stray Animal Welfare Designated Complaint Box Modal (Homepage)
+    const awModal = document.getElementById("animal-welfare-modal");
+    const awModalBody = document.getElementById("animal-welfare-modal-body");
+    const closeAw = document.getElementById("btn-close-animal-modal");
+    if (awModal && awModalBody) {
+      document.querySelectorAll("[data-open-animal-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          awModal.classList.add("open");
+          renderAnimalComplaintBox(awModalBody, { inModal: true });
+        });
+      });
+      if (closeAw) {
+        closeAw.addEventListener("click", () => awModal.classList.remove("open"));
+      }
+      awModal.addEventListener("click", (e) => {
+        if (e.target === awModal) awModal.classList.remove("open");
+      });
+    }
+
+    // Close open modals on Escape key (WCAG keyboard support)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (modalHl) modalHl.classList.remove("open");
+        if (awModal) awModal.classList.remove("open");
+      }
+    });
+
+    // Keep services.html tabs in sync with hash navigation
+    window.addEventListener("hashchange", () => {
+      const h = (window.location.hash || "").replace("#", "");
+      if (DATA.innerCategories[h]) {
+        state.innerCat = h;
+        renderInnerHub();
+      }
+    });
   });
 })();

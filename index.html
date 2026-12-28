@@ -125,6 +125,7 @@
             <button type="button" class="chip-btn" data-chip-query data-i18n="chip_dengue">ডেঙ্গু ও মশক নিধন</button>
             <button type="button" class="chip-btn" data-chip-query data-i18n="chip_graveyard">স্মার্ট কবরস্থান</button>
             <button type="button" class="chip-btn" data-chip-query data-i18n="chip_grs">অভিযোগ (GRS)</button>
+            <button type="button" class="chip-btn" data-open-animal-modal data-i18n="chip_animal">পথপ্রাণী নির্যাতন অভিযোগ</button>
           </div>
         </div>
 
@@ -181,6 +182,35 @@
         </div>
 
         <div id="services-grid" class="services-grid"></div>
+
+        <!-- Designated Stray / Street Animal Welfare Complaint Box Feature -->
+        <aside class="aw-feature-banner" aria-labelledby="aw-banner-heading">
+          <div class="aw-feature-main">
+            <div class="aw-feature-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="4" r="2" />
+                <circle cx="18" cy="8" r="2" />
+                <circle cx="20" cy="16" r="2" />
+                <circle cx="5" cy="8" r="2" />
+                <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />
+              </svg>
+            </div>
+            <div>
+              <div class="aw-feature-kicker" data-i18n="aw_banner_kicker">নির্ধারিত অভিযোগ বক্স · প্রাণী কল্যাণ আইন, ২০১৯</div>
+              <h3 id="aw-banner-heading" class="aw-feature-title" data-i18n="aw_banner_title">পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স (কুকুর, বিড়াল ও সড়কের প্রাণী)</h3>
+              <p class="aw-feature-desc" data-i18n="aw_banner_desc">কেউ যদি পথকুকুর, পথবিড়াল বা যেকোনো সড়কের প্রাণীকে মারধর, আঘাত বা নির্যাতন করে—ধারণকৃত ভিডিও বা ছবিসহ সরাসরি ডিএনসিসি প্রাণী কল্যাণ সেলে গোপন ও নিরাপদ অভিযোগ দাখিল করুন।</p>
+              <div class="aw-feature-tags">
+                <span class="status-pill status-alert" data-i18n="aw_tag_video">ভিডিও ও ছবি আপলোড</span>
+                <span class="status-pill status-online" data-i18n="aw_tag_anon">পরিচয় গোপন রাখার সুবিধা</span>
+                <span class="status-pill status-amber" data-i18n="aw_tag_sla">২–৬ ঘণ্টায় দ্রুত ব্যবস্থা</span>
+              </div>
+            </div>
+          </div>
+          <div class="aw-feature-actions">
+            <button type="button" id="btn-open-animal-modal" data-open-animal-modal class="btn btn-crimson" data-i18n="aw_btn_open">অভিযোগ বক্স খুলুন (ভিডিও আপলোড)</button>
+            <a href="services.html#animal-welfare" class="btn btn-secondary btn-sm"><span data-i18n="aw_btn_hub">নীতিমালা ও ট্র্যাকিং দেখুন</span> →</a>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -328,6 +358,7 @@
             <li><a href="services.html#trade" data-i18n="f_srv_2">ট্রেড লাইসেন্স ইস্যু ও নবায়ন</a></li>
             <li><a href="services.html#birth" data-i18n="f_srv_3">জন্ম ও মৃত্যু নিবন্ধন</a></li>
             <li><a href="services.html#other" data-i18n="f_srv_4">স্মার্ট কবরস্থান ও কমিউনিটি হল</a></li>
+            <li><a href="services.html#animal-welfare" data-i18n="f_srv_5">পথপ্রাণী কল্যাণ অভিযোগ বক্স</a></li>
           </ul>
         </div>
         <div>
@@ -366,6 +397,17 @@
       </div>
       <input id="hotline-search-input" class="form-input" type="search" data-i18n-placeholder="modal_hotlines_search" placeholder="হটলাইন বা সেবার নাম খুঁজুন..." />
       <div id="all-hotlines-list" class="all-hotlines-grid"></div>
+    </div>
+  </div>
+
+  <!-- Stray / Street Animal Welfare Designated Complaint Box Modal (User-Triggered Only) -->
+  <div id="animal-welfare-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aw-modal-title">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <h3 id="aw-modal-title" style="margin:0" data-i18n="aw_modal_title">পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স</h3>
+        <button type="button" id="btn-close-animal-modal" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="animal-welfare-modal-body"></div>
     </div>
   </div>
 

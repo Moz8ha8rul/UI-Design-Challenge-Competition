@@ -32,6 +32,18 @@ window.DNCC_DATA = {
       chip_dengue: "ডেঙ্গু ও মশক নিধন",
       chip_graveyard: "স্মার্ট কবরস্থান",
       chip_grs: "অভিযোগ (GRS)",
+      chip_animal: "পথপ্রাণী নির্যাতন অভিযোগ",
+
+      // Featured Animal Welfare Designated Complaint Box (Homepage)
+      aw_banner_kicker: "নির্ধারিত অভিযোগ বক্স · প্রাণী কল্যাণ আইন, ২০১৯",
+      aw_banner_title: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স (কুকুর, বিড়াল ও সড়কের প্রাণী)",
+      aw_banner_desc: "কেউ যদি পথকুকুর, পথবিড়াল বা যেকোনো সড়কের প্রাণীকে মারধর, আঘাত বা নির্যাতন করে—ধারণকৃত ভিডিও বা ছবিসহ সরাসরি ডিএনসিসি প্রাণী কল্যাণ সেলে গোপন ও নিরাপদ অভিযোগ দাখিল করুন।",
+      aw_tag_video: "ভিডিও ও ছবি আপলোড",
+      aw_tag_anon: "পরিচয় গোপন রাখার সুবিধা",
+      aw_tag_sla: "২–৬ ঘণ্টায় দ্রুত ব্যবস্থা",
+      aw_btn_open: "অভিযোগ বক্স খুলুন (ভিডিও আপলোড)",
+      aw_btn_hub: "নীতিমালা ও ট্র্যাকিং দেখুন",
+      aw_modal_title: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স",
 
       live_panel_title: "দৈনিক নাগরিক আপডেট",
       live_badge: "লাইভ · ২৮ ডিসে ২০২৬",
@@ -101,6 +113,7 @@ window.DNCC_DATA = {
       cat_trade: "ট্রেড লাইসেন্স",
       cat_birth: "জন্ম ও মৃত্যু নিবন্ধন",
       cat_other: "কবরস্থান, হল ও রাস্তা খনন",
+      cat_animal: "পথপ্রাণী কল্যাণ ও অভিযোগ",
       process_title: "ধাপে ধাপে অনলাইন সেবা প্রক্রিয়া",
       docs_title: "প্রয়োজনীয় কাগজপত্র",
       sla_title: "সিটিজেন চার্টার — নির্ধারিত ফি ও সময়সীমা",
@@ -148,6 +161,7 @@ window.DNCC_DATA = {
       f_srv_2: "ট্রেড লাইসেন্স ইস্যু ও নবায়ন",
       f_srv_3: "জন্ম ও মৃত্যু নিবন্ধন",
       f_srv_4: "স্মার্ট কবরস্থান ও কমিউনিটি হল",
+      f_srv_5: "পথপ্রাণী কল্যাণ অভিযোগ বক্স",
       f_gov_1: "সিটিজেন চার্টার ও আরটিআই",
       f_gov_2: "নোটিশ বোর্ড ও ই-জিপি দরপত্র",
       f_gov_3: "অভিযোগ প্রতিকার (GRS)",
@@ -186,6 +200,18 @@ window.DNCC_DATA = {
       chip_dengue: "Dengue & Mosquito",
       chip_graveyard: "Smart Graveyard",
       chip_grs: "Grievance (GRS)",
+      chip_animal: "Animal Abuse Report",
+
+      // Featured Animal Welfare Designated Complaint Box (Homepage)
+      aw_banner_kicker: "Designated Complaint Box · Animal Welfare Act, 2019",
+      aw_banner_title: "Stray & Street Animal Welfare Complaint Box (Dogs, Cats & Street Animals)",
+      aw_banner_desc: "Witnessed someone beating, hitting, or abusing a stray dog, cat, or street animal? Upload recorded video or photo evidence confidentially to the DNCC Veterinary & Animal Welfare Cell for rapid action.",
+      aw_tag_video: "Video & Photo Evidence Upload",
+      aw_tag_anon: "Anonymous Reporting Option",
+      aw_tag_sla: "2–6 Hr Rapid Response",
+      aw_btn_open: "Open Complaint Box (Upload Video)",
+      aw_btn_hub: "Welfare Hub & SLA",
+      aw_modal_title: "Stray / Street Animal Welfare — Designated Complaint Box",
 
       live_panel_title: "Daily Civic Status",
       live_badge: "Live · 28 Dec 2026",
@@ -255,6 +281,7 @@ window.DNCC_DATA = {
       cat_trade: "Trade License",
       cat_birth: "Birth & Death Reg.",
       cat_other: "Graveyard, Halls & Permits",
+      cat_animal: "Stray Animal Welfare",
       process_title: "Step-by-Step Online Process",
       docs_title: "Required Documents",
       sla_title: "Citizen Charter — Official Fee & Delivery SLA",
@@ -302,6 +329,7 @@ window.DNCC_DATA = {
       f_srv_2: "Trade License Issue & Renewal",
       f_srv_3: "Birth & Death Registration",
       f_srv_4: "Smart Graveyard & Community Halls",
+      f_srv_5: "Stray Animal Welfare Box",
       f_gov_1: "Citizen Charter & RTI",
       f_gov_2: "Notice Board & e-GP Tenders",
       f_gov_3: "Grievance Redress (GRS)",
@@ -669,6 +697,43 @@ window.DNCC_DATA = {
         { sBn: "কমিউনিটি সেন্টার বুকিং", sEn: "Community Center Reservation", feeBn: "হালনাগাদ রেইট চার্ট", feeEn: "Official Rate Chart", timeBn: "তাৎক্ষণিক", timeEn: "Instant", offBn: "সম্পত্তি বিভাগ", offEn: "Estate Department" },
         { sBn: "রাস্তা খননের অনুমতি", sEn: "Road Digging Permit", feeBn: "রাস্তার ধরণ অনুযায়ী", feeEn: "Per Road Category", timeBn: "৭ কর্মদিবস", timeEn: "7 Working Days", offBn: "প্রকৌশল বিভাগ", offEn: "Engineering Dept." }
       ]
+    },
+    "animal-welfare": {
+      cards: [
+        {
+          badge: { bn: "জরুরি সাড়া · ২–৬ ঘণ্টা", en: "Rapid Action · 2–6 Hrs" },
+          title: { bn: "পথপ্রাণী নির্যাতন ভিডিও অভিযোগ", en: "Stray Animal Abuse Video Report" },
+          desc: { bn: "পথকুকুর, বিড়াল বা সড়কের প্রাণীকে মারধর, আঘাত বা নিষ্ঠুর আচরণের ভিডিও/ছবি প্রমাণসহ সরাসরি প্রাণী কল্যাণ আইন ২০১৯ অনুযায়ী ব্যবস্থা গ্রহণ।", en: "Submit recorded video or photo evidence of beating, hitting, or cruelty against stray dogs, cats, or street animals under the Animal Welfare Act, 2019." },
+          cta: { bn: "নিচের বক্সে অভিযোগ দিন", en: "File Report Below" },
+          href: "#animal-complaint-box"
+        },
+        {
+          badge: { bn: "ভেটেরিনারি রেসকিউ", en: "Vet Rescue Team" },
+          title: { bn: "আহত পথপ্রাণী উদ্ধার ও জরুরি চিকিৎসা", en: "Injured Stray Rescue & Treatment" },
+          desc: { bn: "সড়ক দুর্ঘটনায় আহত, আটকে পড়া বা অসুস্থ পথকুকুর ও বিড়ালের জন্য ডিএনসিসি ভেটেরিনারি টিমের বিনামূল্যে উদ্ধার ও প্রাথমিক চিকিৎসা।", en: "Request free DNCC Veterinary rescue and emergency first aid for injured, hit-and-run, or trapped street dogs and cats." },
+          cta: { bn: "রেসকিউ কল · ১৬১০৬", en: "Rescue Hotline · 16106" },
+          href: "tel:16106"
+        },
+        {
+          badge: { bn: "TNR ও জলাতঙ্ক টিকা", en: "TNR & Anti-Rabies" },
+          title: { bn: "বিনামূল্যে জলাতঙ্ক টিকা ও বন্ধ্যাকরণ", en: "Free Anti-Rabies & Sterilization" },
+          desc: { bn: "ওয়ার্ডভিত্তিক পথকুকুর ও বিড়ালের মানবিক বন্ধ্যাকরণ (CNVR/TNR) এবং বিনামূল্যে অ্যান্টি-র‍্যাবিস টিকাদান কর্মসূচির অনুরোধ করুন।", en: "Request humane ward-level sterilization (CNVR/TNR) and free anti-rabies vaccination drives for community dogs and cats." },
+          cta: { bn: "অনুরোধ দাখিল করুন", en: "Request Drive" },
+          href: "#animal-complaint-box"
+        }
+      ],
+      docs: [
+        { bn: "ঘটনার ধারণকৃত ভিডিও ক্লিপ (MP4/MOV/WebM) অথবা স্পষ্ট ছবি (সর্বোচ্চ ৫০ মেগাবাইট)", en: "Recorded video clip (MP4/MOV/WebM) or clear photos of the incident (up to 50 MB)" },
+        { bn: "ঘটনাস্থলের সুনির্দিষ্ট ঠিকানা, ওয়ার্ড/রোড নম্বর বা নিকটস্থ পরিচিত স্থাপনা", en: "Exact incident location, ward/road number, or recognizable nearby landmark" },
+        { bn: "ঘটনার তারিখ, আনুমানিক সময় ও নির্যাতনকারীর বিবরণ (জানা থাকলে)", en: "Date, approximate time, and perpetrator description or vehicle plate (if known)" },
+        { bn: "অভিযোগকারীর পরিচয় ঐচ্ছিক — নিরাপদ ও গোপন (Anonymous) অভিযোগের পূর্ণ সুযোগ", en: "Reporter identity is optional — full Anonymous Whistleblower Protection supported" }
+      ],
+      sla: [
+        { sBn: "শারীরিক নির্যাতন / মারধর (ভিডিও প্রমাণসহ)", sEn: "Physical Abuse / Beating (With Video Evidence)", feeBn: "বিনামূল্যে", feeEn: "Free", timeBn: "২–৬ ঘণ্টা (দ্রুত সাড়া)", timeEn: "2–6 Hours (Rapid Action)", offBn: "ভেটেরিনারি ও প্রাণী কল্যাণ সেল + মোবাইল কোর্ট", offEn: "Veterinary & Animal Welfare Cell + Mobile Court" },
+        { sBn: "আহত বা বিষাক্রান্ত পথপ্রাণী উদ্ধার", sEn: "Injured or Poisoned Stray Rescue", feeBn: "বিনামূল্যে", feeEn: "Free", timeBn: "১–৩ ঘণ্টা", timeEn: "1–3 Hours", offBn: "ডিএনসিসি রেসকিউ টিম (অঞ্চল ১–১০)", offEn: "DNCC Rescue Team (Zones 1–10)" },
+        { sBn: "অবৈধ স্থানান্তর বা হয়রানি প্রতিরোধ", sEn: "Illegal Relocation / Harassment Action", feeBn: "বিনামূল্যে", feeEn: "Free", timeBn: "২৪ ঘণ্টা", timeEn: "24 Hours", offBn: "আঞ্চলিক নির্বাহী কর্মকর্তা ও আইন শাখা", offEn: "Regional Executive Officer & Legal Desk" },
+        { sBn: "ওয়ার্ডভিত্তিক টিকাদান ও বন্ধ্যাকরণ (CNVR)", sEn: "Ward Anti-Rabies & Sterilization (CNVR)", feeBn: "বিনামূল্যে", feeEn: "Free", timeBn: "৫ কর্মদিবস", timeEn: "5 Working Days", offBn: "প্রধান স্বাস্থ্য কর্মকর্তা (ভেটেরিনারি)", offEn: "Chief Health Officer (Veterinary)" }
+      ]
     }
   },
 
@@ -690,6 +755,12 @@ window.DNCC_DATA = {
       qEn: "Where can I report urgent mosquito control or waste collection issues?",
       aBn: "ডিএনসিসি'র ২৪/৭ হটলাইন ১৬১০৬ নম্বরে কল করুন অথবা কেন্দ্রীয় অভিযোগ প্রতিকার ব্যবস্থা (grs.gov.bd) এর মাধ্যমে আপনার ওয়ার্ড উল্লেখ করে অভিযোগ দাখিল করুন।",
       aEn: "Call DNCC's 24/7 hotline 16106 or submit a ward-specific complaint online through the Grievance Redress System (grs.gov.bd)."
+    },
+    {
+      qBn: "পথকুকুর বা বিড়াল নির্যাতনের ভিডিও কীভাবে গোপনে জমা দেব?",
+      qEn: "How can I confidentially upload a video of stray dog or cat abuse?",
+      aBn: "‘পথপ্রাণী কল্যাণ ও অভিযোগ’ ট্যাবের নির্ধারিত অভিযোগ বক্সে ভিডিও বা ছবি আপলোড করে ‘আমার পরিচয় গোপন রাখুন’ অপশনটি চালু রাখুন। প্রাণী কল্যাণ আইন, ২০১৯ অনুযায়ী ডিএনসিসি ভেটেরিনারি সেল ও আইনশৃঙ্খলা বাহিনী দ্রুত ব্যবস্থা নেবে এবং আপনি তাৎক্ষণিক ট্র্যাকিং নম্বর পাবেন।",
+      aEn: "Open the 'Stray Animal Welfare' tab, upload your recorded video or photos in the Designated Complaint Box, and keep 'Anonymous Reporting' enabled. DNCC's Veterinary & Animal Welfare Cell acts under the Animal Welfare Act, 2019 and issues an instant tracking ID."
     },
     {
       qBn: "দৃষ্টিপ্রতিবন্ধী বা বয়স্ক নাগরিকদের জন্য এই পোর্টালে কী সুবিধা আছে?",
