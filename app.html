@@ -460,7 +460,7 @@
       </button>
       <button type="button" class="app-nav-btn" data-app-tab="qa">
         <span class="app-nav-left"><span aria-hidden="true">🧪</span> <span data-app-label="nav_qa">অটোমেটেড QA টেস্ট ল্যাব</span></span>
-        <span class="app-nav-badge" id="badge-qa-score">18</span>
+        <span class="app-nav-badge" id="badge-qa-score">20</span>
       </button>
 
       <div class="app-sidebar-footer">
@@ -544,9 +544,18 @@
       </section>
 
       <!-- ================================================================
-           TAB 2: NEIGHBORHOOD / WARD RESOLVER, DSCC GUARD & CIVIC FACILITIES
+           TAB 2: ADMIN MAP (196.22 SQ KM), WARD RESOLVER, DSCC GUARD & FACILITIES
            ================================================================ -->
-      <section class="app-view" data-app-view="wards" aria-label="Wards, DSCC Guard and Facilities">
+      <section class="app-view" data-app-view="wards" aria-label="Administrative Map, Wards, DSCC Guard and Facilities">
+        <div class="card-panel">
+          <div class="map-bar-header">
+            <span data-i18n="map_section_title">অফিসের অবস্থান ও ডিএনসিসি প্রশাসনিক মানচিত্র</span>
+            <span style="font-size:0.8rem">196.22 Sq Km · 10 Zones · 54 Wards</span>
+          </div>
+          <div id="nagar-bhaban-host"></div>
+          <div id="admin-map-host"></div>
+        </div>
+
         <div class="app-two-col">
           <div class="card-panel">
             <h2 style="margin:0 0 6px;font-size:1.2rem" data-i18n="zone_finder_title">আপনার অঞ্চল ও ওয়ার্ড খুঁজুন</h2>
@@ -580,9 +589,19 @@
       </section>
 
       <!-- ================================================================
-           TAB 3: TAX CALCULATOR, SLA EXPLORER, NOTICES & 23 HOTLINES
+           TAB 3: 8-BOX DIRECTORY, E-SERVICES, TAX CALCULATOR, SLA, NOTICES & HOTLINES
            ================================================================ -->
-      <section class="app-view" data-app-view="services" aria-label="Services, Notices, SLA and Hotlines">
+      <section class="app-view" data-app-view="services" aria-label="Directory, e-Services, Notices, SLA and Hotlines">
+        <div class="card-panel">
+          <h2 style="margin:0 0 12px;font-size:1.2rem" data-i18n="dir_section_title">সিটি কর্পোরেশন তথ্য, আইন, বাজেট ও সেবা ডিরেক্টরি</h2>
+          <div id="directory-grid" class="directory-grid"></div>
+        </div>
+
+        <div class="card-panel">
+          <h2 style="margin:0 0 12px;font-size:1.15rem">অভ্যন্তরীণ/কেন্দ্রীয় ই-সেবা, ইনোভেশন কর্নার, বিনিয়োগ শিক্ষা ও জাতীয় সংগীত</h2>
+          <div id="sidebar-widgets-host" class="app-two-col"></div>
+        </div>
+
         <div class="app-two-col">
           <!-- Holding Tax & 10% Rebate Calculator -->
           <div class="card-panel">
@@ -655,9 +674,20 @@
       </section>
 
       <!-- ================================================================
-           TAB 4: LIVE TRACKER & STRAY ANIMAL WELFARE COMPLAINT BOX
+           TAB 4: LEADERSHIP, CAMPAIGNS, LIVE TRACKER & ANIMAL WELFARE BOX
            ================================================================ -->
-      <section class="app-view" data-app-view="track" aria-label="Live Tracker and Animal Welfare Reporting">
+      <section class="app-view" data-app-view="track" aria-label="Leadership, Campaigns, Live Tracker and Animal Welfare Reporting">
+        <div class="card-panel">
+          <h2 style="margin:0 0 12px;font-size:1.2rem">নেতৃত্ব ও প্রশাসন (Honorable PM, Minister, State Minister &amp; Administrator)</h2>
+          <div id="sidebar-leaders-host" class="app-two-col"></div>
+        </div>
+
+        <div id="victory-campaign-host"></div>
+
+        <div class="card-panel">
+          <div id="gallery-carousel-host"></div>
+        </div>
+
         <div class="app-hero-card">
           <h2 style="font-size:1.35rem" data-i18n="tracker_title">আবেদনের অবস্থা যাচাই করুন</h2>
           <p data-i18n="tracker_sub">হোল্ডিং ট্যাক্স, ট্রেড লাইসেন্স, মিউটেশন বা প্রাণী কল্যাণ ট্র্যাকিং নম্বর দিন:</p>
@@ -684,7 +714,7 @@
           <div class="qa-summary-bar">
             <div>
               <h2 style="margin:0 0 4px;font-size:1.25rem" data-app-label="qa_title">অটোমেটেড ফিচার ও সার্চ QA টেস্ট ল্যাব</h2>
-              <p style="margin:0;font-size:0.86rem;color:var(--ink-700)" id="qa-summary-text">এক ক্লিকে সকল ১৮টি নাগরিক সার্চ, Banglish, টাইপো, DSCC গার্ড, ট্র্যাকিং ও নিরাপত্তা (CSP/XSS) টেস্ট চালান।</p>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-700)" id="qa-summary-text">এক ক্লিকে সকল ২০টি নাগরিক সার্চ, Banglish, টাইপো, DSCC গার্ড, অফিশিয়াল ডিরেক্টরি/মানচিত্র ও নিরাপত্তা (CSP/XSS) টেস্ট চালান।</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <button type="button" id="btn-run-qa" class="btn btn-primary" data-app-label="qa_run_btn">▶ সকল টেস্ট চালান</button>
@@ -727,6 +757,17 @@
       <span data-app-label="mob_qa">টেস্ট ল্যাব</span>
     </button>
   </nav>
+
+  <!-- Official Leadership Details Modal (User-Triggered Only) -->
+  <div id="leader-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leader-modal-title">
+    <div class="modal-dialog" style="max-width:520px">
+      <div class="modal-header">
+        <h3 id="leader-modal-title" style="margin:0">Office Details</h3>
+        <button type="button" id="btn-close-leader-modal" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="leader-modal-body"></div>
+    </div>
+  </div>
 
   <!-- Mobile / Desktop App Install Guide Modal -->
   <div id="pwa-install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">

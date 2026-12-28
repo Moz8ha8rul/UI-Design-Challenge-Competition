@@ -62,7 +62,7 @@
       fac_sub: "Filter free Dengue test hospitals, ward fogging schedules, smart graveyards, community halls, and cooling points.",
       fac_placeholder: "Filter: dengue, fogging, graveyard, hall, dog...",
       qa_title: "Automated Feature & Search QA Test Lab",
-      qa_run_btn: "▶ Run All 18 Tests",
+      qa_run_btn: "▶ Run All 20 Tests",
       qa_copy_btn: "Copy QA Report",
       qa_copied: "Copied ✓",
       qa_demo_title: "One-Click Live Demo Scenarios (Click to Test Inside App)",
@@ -355,6 +355,31 @@
             pass,
             detail: `SecureContext: ${window.isSecureContext} · CSPRNG: ${hasCrypto} · Referrer-Policy: ${refOk} · External links hardened: ${!unsafeBlank}`
           };
+        }
+      },
+      {
+        id: "official-content-dir",
+        nameBn: "১৯. [পোর্টাল তথ্য] নেতৃত্ব, ৮-বিভাগ ডিরেক্টরি, ইনোভেশন ও ওয়েবমেইল",
+        nameEn: "19. [Official Data] Leadership, 8-Box Directory, Innovation & Webmail",
+        run: () => {
+          const r1 = eng.search("Tarique Rahman");
+          const r2 = eng.search("Innovation Corner");
+          const r3 = eng.search("Webmail");
+          const r4 = eng.search("Anik");
+          const pass = r1.items.length > 0 && r2.items.length > 0 && r3.items.length > 0 && r4.items.length > 0;
+          return { pass, detail: `PM: ${r1.items.length} · Innovation: ${r2.items.length} · Webmail: ${r3.items.length} · GRS/Anik: ${r4.items.length}` };
+        }
+      },
+      {
+        id: "official-map-campaign",
+        nameBn: "২০. [পোর্টাল তথ্য] ১৯৬.২২ বর্গ কি.মি. মানচিত্র ও 'Bangladesh Beyond 55'",
+        nameEn: "20. [Official Data] 196.22 Sq Km Admin Map & 'Bangladesh Beyond 55'",
+        run: () => {
+          const r1 = eng.search("196.22");
+          const r2 = eng.search("Bangladesh Beyond 55");
+          const r3 = eng.search("Mahmuda Ali");
+          const pass = r1.items.length > 0 && r2.items.length > 0 && r3.items.length > 0;
+          return { pass, detail: `Map 196.22: ${r1.items.length} · Beyond 55: ${r2.items.length} · Official Order: ${r3.items.length}` };
         }
       }
     ];

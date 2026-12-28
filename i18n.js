@@ -108,7 +108,30 @@ window.DNCC_DATA = {
       footer_col_gov: "স্বচ্ছতা ও নীতিমালা",
       footer_col_access: "জাতীয় পোর্টাল ও অ্যাক্সেসিবিলিটি",
       footer_attribution: "পরিকল্পনা ও বাস্তবায়ন: মন্ত্রিপরিষদ বিভাগ, এটুআই (a2i), বিসিসি, ডিওআইসিটি ও বেসিস।",
-      footer_updated: "সর্বশেষ হালনাগাদ: ২৮ ডিসেম্বর ২০২৬ · WCAG 2.1 AA",
+      footer_disclaimer: "এই ওয়েবসাইটে প্রকাশিত সকল তথ্য সংশ্লিষ্ট দপ্তর কর্তৃক নিয়মিত হালনাগাদ করা হয়। তথ্যের নির্ভুলতা, স্বচ্ছতা ও নির্ভরযোগ্যতা নিশ্চিত করতে সংশ্লিষ্ট দপ্তর সর্বদা সচেষ্ট।",
+      footer_updated: "সর্বশেষ হালনাগাদ: সোমবার, ২৮ ডিসেম্বর ২০২৬, সকাল ১১:২৭:১৭ · WCAG 2.1 AA",
+      top_nav_home: "হোম",
+      top_nav_about: "আমাদের সম্পর্কে",
+      top_nav_categories: "বিষয়সমূহ",
+      top_nav_ward: "অঞ্চল ও ওয়ার্ড",
+      top_nav_services: "সেবাসমূহ",
+      top_nav_laws: "আইন ও বিধিমালা",
+      top_nav_form: "ফরম",
+      top_nav_more: "আরও",
+      campaign_ticker: "** ভিটামিন ‘এ’ প্লাস ক্যাম্পেইন — ঢাকা উত্তরের ৫৪টি ওয়ার্ডের সকল নির্ধারিত কেন্দ্রে চলমান · নাগরিক হটলাইন: ১৬১০৬",
+      news_label: "খবর",
+      news_ticker_text: "ঢাকা উত্তর সিটি কর্পোরেশনের কার্যক্রমে গতিশীলতা আনয়নের লক্ষ্যে বিভাগীয় সমন্বয় সভার কার্যবিবরণী (২৬/১০/২০২৬)।",
+      dir_section_kicker: "অফিশিয়াল পোর্টাল ডিরেক্টরি · ৮টি মূল বিভাগ",
+      dir_section_title: "সিটি কর্পোরেশন তথ্য, আইন, বাজেট ও সেবা ডিরেক্টরি",
+      dir_section_desc: "আমাদের সম্পর্কে, নোটিশ/দরপত্র, আইন ও বিধিমালা, অভিযোগ প্রতিকার (GRS), বাজেট ও প্রকল্প, শুদ্ধাচার, ফরম এবং তথ্য অধিকার।",
+      btn_view_all_services: "সকল সেবাসমূহ দেখুন",
+      map_section_title: "অফিসের অবস্থান ও ডিএনসিসি প্রশাসনিক মানচিত্র",
+      map_section_desc: "নগর ভবন (গুলশান-২) অবস্থান এবং ঢাকা উত্তর সিটি কর্পোরেশনের ১০টি অঞ্চল ও ৫৪টি ওয়ার্ডের (১৯৬.২২ বর্গ কি.মি.) ইন্টারঅ্যাক্টিভ মানচিত্র।",
+      footer_sitemap: "সাইট ম্যাপ",
+      footer_contact: "যোগাযোগ",
+      footer_download: "ডাউনলোড",
+      footer_complaints: "অভিযোগ ও পরামর্শ",
+      tech_support_label: "কারিগরি সহায়তায়:",
 
       // Inner Page (Services Hub)
       bc_home: "হোম",
@@ -284,8 +307,31 @@ window.DNCC_DATA = {
       footer_col_services: "Citizen Services",
       footer_col_gov: "Transparency & Policies",
       footer_col_access: "National Portal & Accessibility",
-      footer_attribution: "Planning & Implementation: Cabinet Division, a2i, BCC, DOICT & BASIS.",
-      footer_updated: "Last Updated: 28 December 2026 · WCAG 2.1 AA",
+      footer_attribution: "Planning and Implementation: Cabinet Division, a2i, BCC, DOICT and BASIS.",
+      footer_disclaimer: "All information published on this website is updated regularly by the concerned department. The concerned department always strives to ensure the accuracy, precision and reliability of the information.",
+      footer_updated: "Site last updated: Monday, December 28, 2026 at 11:27:17 AM · WCAG 2.1 AA",
+      top_nav_home: "Home",
+      top_nav_about: "About us",
+      top_nav_categories: "Categories",
+      top_nav_ward: "Ward",
+      top_nav_services: "Services",
+      top_nav_laws: "Laws & regulations",
+      top_nav_form: "Form",
+      top_nav_more: "More",
+      campaign_ticker: "** Vitamin 'A' Plus Campaign — Active across all 54 DNCC Wards · 24/7 Citizen Hotline: 16106",
+      news_label: "News",
+      news_ticker_text: "Minutes of the departmental coordination meeting to bring dynamism to the activities of Dhaka North City Corporation (26/10/2026).",
+      dir_section_kicker: "Official Portal Directory · 8 Core Departments",
+      dir_section_title: "City Corporation Directory, Laws, Budget & Governance",
+      dir_section_desc: "About us, Notices/Orders/Tenders, Laws & Regulations, Grievance Redressal (GRS), Budget & Projects, National Integrity (Purity), Forms, and Right to Information.",
+      btn_view_all_services: "View all services",
+      map_section_title: "Office Location & DNCC Administrative Map",
+      map_section_desc: "Nagar Bhaban (Gulshan-2) location and interactive administrative map of Dhaka North City Corporation (196.22 Sq Km · 10 Zones · 54 Wards).",
+      footer_sitemap: "Site Map",
+      footer_contact: "Contact",
+      footer_download: "Download",
+      footer_complaints: "Complaints and Suggestions",
+      tech_support_label: "Technical support:",
 
       // Inner Page
       bc_home: "Home",
@@ -460,7 +506,44 @@ window.DNCC_DATA = {
 
   notices: [
     {
+      cat: "order",
+      isNew: true,
+      day: { bn: "২৪", en: "24" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "অফিস আদেশ", en: "Office order" },
+      tagClass: "status-amber",
+      title: {
+        bn: "ডিএনসিসি'র অধীন উত্তরা কমিউনিটি সেন্টারের ভাড়া পুনঃনির্ধারণ সংক্রান্ত অফিস আদেশ (স্মারক নং-৪৬.১০.০০০০)",
+        en: "Regarding rent re-fixing of Uttara Community Center under DNCC (Memorandum No. 46.10.0000)"
+      }
+    },
+    {
       cat: "notice",
+      isNew: true,
+      day: { bn: "২৩", en: "23" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "সাধারণ", en: "General" },
+      tagClass: "status-info",
+      title: {
+        bn: "পুষ্প মেলা এবং শীতকালীন পিঠা উৎসব আয়োজনের প্রস্তুতিমূলক সভার বিজ্ঞপ্তি",
+        en: "Notice of preparatory meeting for organizing flower fair and pitha festival."
+      }
+    },
+    {
+      cat: "order",
+      isNew: true,
+      day: { bn: "২৩", en: "23" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "অফিস আদেশ", en: "Office order" },
+      tagClass: "status-amber",
+      title: {
+        bn: "ডিএনসিসি'র সহকারী স্বাস্থ্য কর্মকর্তা ডা. মাহমুদা আলী-কে সাময়িক বরখাস্ত সংক্রান্ত অফিস আদেশ",
+        en: "Regarding the temporary suspension of Dr. Mahmuda Ali, Assistant Health Officer of DNCC."
+      }
+    },
+    {
+      cat: "notice",
+      isNew: true,
       day: { bn: "২৮", en: "28" },
       month: { bn: "ডিসে ২৬", en: "Dec 26" },
       tag: { bn: "জরুরি বিজ্ঞপ্তি", en: "Urgent Notice" },
@@ -474,22 +557,11 @@ window.DNCC_DATA = {
       cat: "order",
       day: { bn: "২৭", en: "27" },
       month: { bn: "ডিসে ২৬", en: "Dec 26" },
-      tag: { bn: "অফিস আদেশ", en: "Office Order" },
+      tag: { bn: "অফিস আদেশ", en: "Office order" },
       tagClass: "status-info",
       title: {
         bn: "“মোটর সাইকেল বরাদ্দ নীতিমালা ২০২৬” অনুমোদন ও মাঠ পর্যায়ে বাস্তবায়ন সংক্রান্ত আদেশ",
         en: "Office Order on Approval and Implementation of 'Motorcycle Allocation Policy 2026'"
-      }
-    },
-    {
-      cat: "notice",
-      day: { bn: "২৪", en: "24" },
-      month: { bn: "ডিসে ২৬", en: "Dec 26" },
-      tag: { bn: "ভাড়া ও রেইট", en: "Rate Chart" },
-      tagClass: "status-amber",
-      title: {
-        bn: "উত্তরা কমিউনিটি সেন্টারের ভাড়া পুনঃনির্ধারণ ও অনলাইন বুকিং নির্দেশিকা সংক্রান্ত বিজ্ঞপ্তি",
-        en: "Revised Rental Tariff and Online Booking Guidelines for Uttara Community Center"
       }
     },
     {
@@ -500,18 +572,18 @@ window.DNCC_DATA = {
       tagClass: "status-online",
       title: {
         bn: "অঞ্চল-১ ও অঞ্চল-২ এর সড়কবাতি আধুনিকায়ন ও ড্রেনেজ সংস্কার কাজের ই-দরপত্র আহ্বান (IFT-2026/114)",
-        en: "e-GP Tender Invitation for LED Streetlight Modernization & Drainage Upgrade in Zones 1 & 2"
+        en: "e-GP Tender Invitation for LED Streetlight Modernization & Drainage Upgrade in Zones 1 & 2 (IFT-2026/114)"
       }
     },
     {
       cat: "news",
-      day: { bn: "২৩", en: "23" },
-      month: { bn: "ডিসে ২৬", en: "Dec 26" },
-      tag: { bn: "কার্যক্রম ও খবর", en: "News & Events" },
+      day: { bn: "২৬", en: "26" },
+      month: { bn: "অক্টো ২৬", en: "Oct 26" },
+      tag: { bn: "কার্যবিবরণী", en: "Minutes / News" },
       tagClass: "status-info",
       title: {
-        bn: "ডিএনসিসি পুষ্প মেলা এবং শীতকালীন পিঠা উৎসব ২০২৬ উদযাপন ও অংশগ্রহণ সংক্রান্ত সংবাদ বিজ্ঞপ্তি",
-        en: "DNCC Flower Fair & Winter Pitha Festival 2026 Schedule and Citizen Participation"
+        bn: "ঢাকা উত্তর সিটি কর্পোরেশনের কার্যক্রমে গতিশীলতা আনয়নের লক্ষ্যে বিভাগীয় সমন্বয় সভার কার্যবিবরণী (২৬/১০/২০২৬)",
+        en: "Minutes of the departmental coordination meeting to bring dynamism to the activities of Dhaka North City Corporation (26/10/2026)."
       }
     },
     {
@@ -697,30 +769,278 @@ window.DNCC_DATA = {
 
   leaders: [
     {
-      initials: "PM",
-      role: { bn: "মাননীয় প্রধানমন্ত্রীর কার্যালয়", en: "Office of the Hon'ble Prime Minister" },
-      name: { bn: "প্রধানমন্ত্রীর কার্যালয়", en: "Prime Minister's Office" },
-      org: { bn: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার", en: "Government of Bangladesh" }
+      id: "pm",
+      initials: "TR",
+      tone: "emerald",
+      role: { bn: "মাননীয় প্রধানমন্ত্রী", en: "Honorable Prime Minister" },
+      name: { bn: "জনাব তারেক রহমান", en: "Mr. Tarique Rahman" },
+      org: { bn: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার", en: "Government of the People's Republic of Bangladesh" },
+      details: {
+        bn: "মাননীয় প্রধানমন্ত্রী, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার। প্রধানমন্ত্রীর কার্যালয়, তেজগাঁও, ঢাকা-১২১৫।",
+        en: "Honorable Prime Minister of the People's Republic of Bangladesh. Prime Minister's Office, Tejgaon, Dhaka-1215."
+      }
     },
     {
-      initials: "MN",
-      role: { bn: "মাননীয় মন্ত্রীর দপ্তর", en: "Office of the Hon'ble Minister" },
-      name: { bn: "স্থানীয় সরকার মন্ত্রী মহোদয়ের দপ্তর", en: "Minister of LGRD & Cooperatives" },
-      org: { bn: "স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়", en: "Ministry of LGRD & Cooperatives" }
+      id: "minister",
+      initials: "AM",
+      tone: "blue",
+      role: { bn: "মাননীয় মন্ত্রী", en: "Honorable Minister" },
+      name: { bn: "জনাব ড. আব্দুল মঈন খান", en: "Mr. Dr. Abdul Moin Khan" },
+      org: { bn: "স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়", en: "Ministry of Local Government, Rural Development & Cooperatives" },
+      details: {
+        bn: "মাননীয় মন্ত্রী, স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়, বাংলাদেশ সচিবালয়, ঢাকা।",
+        en: "Honorable Minister, Ministry of LGRD & Cooperatives, Bangladesh Secretariat, Dhaka."
+      }
     },
     {
-      initials: "SM",
-      role: { bn: "মাননীয় প্রতিমন্ত্রীর দপ্তর", en: "Office of the Hon'ble State Minister" },
-      name: { bn: "প্রতিমন্ত্রী মহোদয়ের দপ্তর", en: "State Minister, Local Government" },
-      org: { bn: "স্থানীয় সরকার বিভাগ", en: "Local Government Division" }
+      id: "state-minister",
+      initials: "MS",
+      tone: "emerald",
+      role: { bn: "মাননীয় প্রতিমন্ত্রী", en: "Honorable State Minister" },
+      name: { bn: "জনাব মীর শাহে আলম, এমপি", en: "Mr. Mir Shahe Alam, MP" },
+      org: { bn: "স্থানীয় সরকার বিভাগ", en: "Local Government Division" },
+      details: {
+        bn: "মাননীয় প্রতিমন্ত্রী, স্থানীয় সরকার বিভাগ, স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়।",
+        en: "Honorable State Minister, Local Government Division, Ministry of LGRD & Cooperatives."
+      }
     },
     {
+      id: "administrator",
       initials: "AD",
-      role: { bn: "প্রশাসক, ডিএনসিসি", en: "Administrator, DNCC" },
-      name: { bn: "প্রশাসক মহোদয়ের দপ্তর", en: "Office of the Administrator" },
-      org: { bn: "ঢাকা উত্তর সিটি কর্পোরেশন", en: "Dhaka North City Corporation" }
+      tone: "amber",
+      role: { bn: "প্রশাসক", en: "Administrator" },
+      name: { bn: "প্রশাসক, ঢাকা উত্তর সিটি কর্পোরেশন", en: "Administrator, Dhaka North City Corporation" },
+      org: { bn: "নগর ভবন, গুলশান-২, ঢাকা-১২১২", en: "Nagar Bhaban, Gulshan-2, Dhaka-1212" },
+      details: {
+        bn: "প্রশাসক মহোদয়ের দপ্তর, ঢাকা উত্তর সিটি কর্পোরেশন (DNCC), প্লট ২৩-২৬, সড়ক ৪৬, গুলশান-২, ঢাকা-১২১২। হটলাইন: ১৬১০৬।",
+        en: "Office of the Administrator, Dhaka North City Corporation (DNCC), Plot 23–26, Road 46, Gulshan-2, Dhaka-1212. Hotline: 16106."
+      }
     }
   ],
+
+  directoryBoxes: [
+    {
+      id: "dir-about",
+      icon: "🏛️",
+      accent: "#16a34a",
+      title: { bn: "আমাদের সম্পর্কে", en: "About us" },
+      items: [
+        { bn: "আমাদের সম্পর্কে (ডিএনসিসি পরিচিতি)", en: "About us", href: "#dncc-map" },
+        { bn: "সাংগঠনিক কাঠামো (Organogram)", en: "Organizational structure", href: "#governance" },
+        { bn: "সিটি কর্পোরেশনের ইতিহাস", en: "History of the City Corporation", href: "#dncc-map" },
+        { bn: "অবস্থান ও আয়তন (১৯৬.২২ বর্গ কি.মি.)", en: "Location and size (196.22 Sq Km)", href: "#dncc-map" }
+      ]
+    },
+    {
+      id: "dir-notices",
+      icon: "📢",
+      accent: "#7c3aed",
+      title: { bn: "নোটিশ/আদেশ/দরপত্র", en: "Notice/Order/Tender" },
+      items: [
+        { bn: "দরপত্র (Tender)", en: "Tender", href: "#notices" },
+        { bn: "কোটেশন বিজ্ঞপ্তি (Quotation Notice)", en: "Quotation Notice", href: "#notices" },
+        { bn: "অফিস আদেশ (Office order)", en: "Office order", href: "#notices" },
+        { bn: "নিয়োগ বিজ্ঞপ্তি (Recruitment Notice)", en: "Recruitment Notice", href: "#notices" }
+      ]
+    },
+    {
+      id: "dir-laws",
+      icon: "📚",
+      accent: "#6d28d9",
+      title: { bn: "আইন ও বিধিমালা", en: "Laws and regulations" },
+      items: [
+        { bn: "প্রজ্ঞাপন/বিজ্ঞপ্তি (Notification/Notice)", en: "Notification/Notice", href: "#notices" },
+        { bn: "নীতিমালা (Policy)", en: "Policy", href: "services.html#tax" },
+        { bn: "রেইট চার্ট / আদর্শ কর তফসিল ২০১৬", en: "Rate Chart", href: "services.html#other" },
+        { bn: "সভার কার্যবিবরণী (Minutes of the meeting)", en: "Minutes of the meeting", href: "#notices" }
+      ]
+    },
+    {
+      id: "dir-grs",
+      icon: "🗣️",
+      accent: "#65a30d",
+      title: { bn: "অভিযোগ প্রতিকার ব্যবস্থাপনা", en: "Grievance Redressal Management" },
+      items: [
+        { bn: "অনিক (GRS Focal) ও আপিল কর্মকর্তা", en: "Anik and Appellate Officers", href: "services.html#other" },
+        { bn: "মাসিক/ত্রৈমাসিক/বার্ষিক মূল্যায়ন প্রতিবেদন", en: "Monthly/Quarterly/Annual Monitoring/Evaluation Report", href: "services.html#other" },
+        { bn: "অভিযোগ দাখিল (অনলাইন আবেদন)", en: "Filing a complaint (online application)", href: "services.html#animal-welfare" },
+        { bn: "অভিযোগ প্রতিকার আইন ও বিধিমালা", en: "Laws and regulations", href: "services.html#other" }
+      ]
+    },
+    {
+      id: "dir-budget",
+      icon: "🏅",
+      accent: "#0d9488",
+      title: { bn: "বাজেট ও প্রকল্প", en: "Budget and projects" },
+      items: [
+        { bn: "বার্ষিক বাজেট (Budget)", en: "Budget", href: "#governance" },
+        { bn: "আর্থিক ও কর্মসম্পাদন প্রতিবেদন (Report)", en: "Report", href: "#governance" },
+        { bn: "উন্নয়ন প্রকল্প ও কর্মসূচি (Project/Program)", en: "Project/Program", href: "#notices" },
+        { bn: "ই-জিপি ওয়েব লিংক (E-GP Web Link)", en: "E-GP Web Link", href: "#notices" }
+      ]
+    },
+    {
+      id: "dir-purity",
+      icon: "✅",
+      accent: "#15803d",
+      title: { bn: "শুদ্ধাচার (Integrity)", en: "Purity (National Integrity)" },
+      items: [
+        { bn: "জাতীয় শুদ্ধাচার কৌশল (National Integrity Strategy)", en: "National Cleanliness / Integrity Strategy", href: "#governance" },
+        { bn: "শুদ্ধাচার কমিটি (Committee)", en: "Committee", href: "#governance" },
+        { bn: "কর্মপরিকল্পনা (Action plan)", en: "Action plan", href: "#governance" },
+        { bn: "প্রজ্ঞাপন/পরিপত্র/নীতিমালা (Notification/Circular/Policy)", en: "Notification/Circular/Policy", href: "#notices" }
+      ]
+    },
+    {
+      id: "dir-forms",
+      icon: "📝",
+      accent: "#ea580c",
+      title: { bn: "ফরম", en: "Form" },
+      items: [
+        { bn: "প্রয়োজনীয় ফরমসমূহ (Required forms)", en: "Required forms", href: "services.html#tax" },
+        { bn: "বাংলাদেশ ফরম পোর্টাল (Forms Portal)", en: "Forms Portal", href: "https://forms.mygov.bd" },
+        { bn: "তথ্যপত্র (Data sheet)", en: "Data sheet", href: "services.html#trade" },
+        { bn: "অভিযোগ ও পরামর্শ (Complaints and Suggestions)", en: "Complaints and Suggestions", href: "services.html#animal-welfare" }
+      ]
+    },
+    {
+      id: "dir-rti",
+      icon: "ℹ️",
+      accent: "#0284c7",
+      title: { bn: "তথ্য অধিকার", en: "Right to Information" },
+      items: [
+        { bn: "তথ্য প্রদানকারী কর্মকর্তা (Information Officer)", en: "Information Officer", href: "#governance" },
+        { bn: "আবেদন ও আপিল ফরম (Application and Appeal Form)", en: "Application and Appeal Form", href: "services.html#other" },
+        { bn: "তথ্য অধিকার আইন ও বিধিমালা", en: "Laws and regulations", href: "#governance" },
+        { bn: "বিবিধ তথ্য ও প্রতিবেদন (Miscellaneous)", en: "Miscellaneous", href: "#governance" }
+      ]
+    }
+  ],
+
+  sidebarData: {
+    internalServices: [
+      { id: "webmail", bn: "ওয়েবমেইল (DNCC Webmail)", en: "Webmail (Official DNCC Mail)", href: "https://webmail.dncc.gov.bd", tone: "slate" },
+      { id: "erevenue", bn: "ই-রেভিনিউ (হোল্ডিং ট্যাক্স ও ট্রেড)", en: "e-Revenue (Holding Tax & Trade)", href: "services.html#tax", tone: "emerald" }
+    ],
+    centralServices: [
+      { id: "mygov", bn: "মাইগভ (myGov — এক ঠিকানায় সরকারি সেবা)", en: "myGov — All Govt Services in One Place", href: "https://mygov.bd" },
+      { id: "dept-digital", bn: "এই দপ্তরের ডিজিটাল সেবাসমূহ", en: "Digital Services of this Department", href: "services.html" }
+    ],
+    importantLinks: [
+      { bn: "বাংলাদেশ কর্মচারী কল্যাণ বোর্ড (BKKB) এর ওয়েবসাইট লিংক", en: "Bangladesh Employees Welfare Board (BKKB) Website", href: "https://bkkb.gov.bd" },
+      { bn: "সরকারি অফিসের নতুন ওয়েবসাইটের আবেদন", en: "Application for new website of government office", href: "https://bangladesh.gov.bd" },
+      { bn: "ই-জিপি দরপত্র পোর্টাল (e-GP Bangladesh)", en: "e-GP Tender Portal Bangladesh", href: "https://www.eprocure.gov.bd" }
+    ],
+    innovationCorner: [
+      { bn: "প্রজ্ঞাপন-পরিপত্র-নীতিমালা", en: "Notifications-Circulars-Policies", href: "#notices" },
+      { bn: "ইনোভেশন টিম (Innovation Team)", en: "Innovation Team", href: "#governance" },
+      { bn: "বার্ষিক উদ্ভাবন কর্মপরিকল্পনা", en: "Annual Innovation Action Plan", href: "#governance" },
+      { bn: "উদ্ভাবনী প্রকল্পসমূহ (Innovative projects)", en: "Innovative projects", href: "app.html" }
+    ],
+    investmentEducation: [
+      { bn: "বিনিয়োগ শিক্ষা ওয়েবসাইট লিংক (BSEC)", en: "Investment Education Website link", href: "https://financialliteracybd.com" },
+      { bn: "বিনিয়োগ শিক্ষা ইউটিউব লিংক", en: "Investment Education YouTube link", href: "https://www.youtube.com" }
+    ],
+    socialMedia: [
+      { name: "YouTube", bn: "ডিএনসিসি ইউটিউব চ্যানেল", en: "DNCC Official YouTube", href: "https://www.youtube.com" },
+      { name: "Facebook", bn: "ডিএনসিসি অফিশিয়াল ফেসবুক পেজ", en: "DNCC Official Facebook", href: "https://www.facebook.com" }
+    ],
+    nationalAnthem: {
+      titleBn: "জাতীয় সংগীত — আমার সোনার বাংলা",
+      titleEn: "National Anthem — Amar Shonar Bangla",
+      duration: "3:00",
+      lyricsBn: "আমার সোনার বাংলা, আমি তোমায় ভালোবাসি।\nচিরদিন তোমার আকাশ, তোমার বাতাস, আমার প্রাণে বাজায় বাঁশি॥\nও মা, ফাগুনে তোর আমের বনে ঘ্রাণে পাগল করে—\nও মা, অঘ্রাণে তোর ভরা ক্ষেতে আমি কী দেখেছি মধুর হাসি॥",
+      lyricsEn: "My Bengal of gold, I love you.\nForever your skies, your air set my heart in tune as if it were a flute.\nIn spring, O mother mine, the fragrance from your mango groves makes me wild with joy—\nIn autumn, O mother mine, in the full-blossomed paddy fields I have seen spread all over sweet smiles."
+    }
+  },
+
+  victoryCampaign: {
+    badgeBn: "বিজয় দিবস বিশেষ প্রচারণা · তথ্য ও সম্প্রচার মন্ত্রণালয়",
+    badgeEn: "Official Victory Day Celebrations · Ministry of Information & Broadcasting",
+    titleBn: "বাংলাদেশ মানে (মুক্তিযোদ্ধা আজাদ) — 'Bangladesh Beyond 55'",
+    titleEn: "Bangladesh Mane (Muktijoddha Azad) — 'Bangladesh Beyond 55'",
+    descBn: "সরকারি বিজয় দিবস উদযাপনের অংশ হিসেবে তথ্য ও সম্প্রচার মন্ত্রণালয় ‘Bangladesh Beyond 55’ শিরোনামে ১৫টি টিভিসি নির্মাণ করেছে। এসব টিভিসিতে মুক্তিযুদ্ধ, জুলাই অভ্যুত্থান, নারীর ক্ষমতায়ন, ধর্মীয় সম্প্রীতি, বৈচিত্র্যময় নৃগোষ্ঠী, প্রবাসীদের অবদান ও তরুণদের উদ্ভাবন তুলে ধরা হয়েছে।",
+    descEn: "As part of the official Victory Day celebrations, the Ministry of Information and Broadcasting has produced fifteen TVCs titled 'Bangladesh Beyond 55'. The TVCs highlight various topics including the Liberation War, July, women's power, religious harmony, diverse ethnic groups, expatriate contributions, and youth innovation.",
+    themes: [
+      { bn: "মুক্তিযুদ্ধ ও মুক্তিযোদ্ধা আজাদ", en: "Liberation War & Muktijoddha Azad" },
+      { bn: "জুলাই গণ-অভ্যুত্থান", en: "July Uprising" },
+      { bn: "নারীর ক্ষমতায়ন", en: "Women's Power" },
+      { bn: "ধর্মীয় সম্প্রীতি", en: "Religious Harmony" },
+      { bn: "বৈচিত্র্যময় নৃগোষ্ঠী", en: "Diverse Ethnic Groups" },
+      { bn: "প্রবাসীদের অবদান", en: "Expatriate Contributions" }
+    ],
+    youtubeUrl: "https://www.youtube.com/results?search_query=Bangladesh+Beyond+55+National+Portal"
+  },
+
+  galleryItems: [
+    {
+      id: "gal-clean-z1",
+      tag: { bn: "অঞ্চল-১ (উত্তরা)", en: "Zone-1 (Uttara)" },
+      title: { bn: "বিশেষ পরিচ্ছন্নতা অভিযান — অঞ্চল-১ (উত্তরা)", en: "Special Cleanliness Campaign Zone-1 (Uttara)" },
+      desc: { bn: "ডিএনসিসি অঞ্চল-১ উত্তরা এলাকায় ওয়ার্ডভিত্তিক বর্জ্য অপসারণ, ড্রেন পরিষ্কার ও সচেতনতামূলক র‍্যালি।", en: "Ward-level waste clearance, drainage cleaning, and citizen awareness rally in DNCC Zone-1 (Uttara)." },
+      accent: "#065f46"
+    },
+    {
+      id: "gal-qr-erev",
+      tag: { bn: "ই-রেভিনিউ", en: "e-Revenue QR" },
+      title: { bn: "কিউআর কোডভিত্তিক হোল্ডিং ট্যাক্স ও ই-ট্রেড লাইসেন্স ক্যাম্প", en: "QR-Verified Holding Tax & e-Trade License Citizen Camp" },
+      desc: { bn: "গুলশান, বনানী ও মিরপুর আঞ্চলিক কার্যালয়ে তাৎক্ষণিক অনলাইন কর পরিশোধ ও ১০% রিবেট সহায়তা বুথ।", en: "Instant digital payment and 10% early-rebate citizen assistance booths across Gulshan, Banani & Mirpur." },
+      accent: "#1d4ed8"
+    },
+    {
+      id: "gal-waste-seg",
+      tag: { bn: "বর্জ্য ব্যবস্থাপনা", en: "Clean Week" },
+      title: { bn: "উৎসস্থলে পচনশীল ও অপচনশীল বর্জ্য পৃথকীকরণ (Clean Week)", en: "Source Waste Segregation & Smart STS Clean Week Drive" },
+      desc: { bn: "দৈনিক ৩,৬২৭ মেট্রিক টন বর্জ্য আধুনিক এসটিএস (STS) এর মাধ্যমে পরিবেশবান্ধব অপসারণ।", en: "Eco-friendly daily clearance of 3,627 MT urban waste through modern Secondary Transfer Stations." },
+      accent: "#047857"
+    },
+    {
+      id: "gal-fogging",
+      tag: { bn: "মশক নিধন", en: "Mosquito Control" },
+      title: { bn: "৫৪টি ওয়ার্ডে সকাল লার্ভিসাইডিং ও বিকাল ফগিং কার্যক্রম", en: "Morning Larviciding & Afternoon Fogging Across 54 Wards" },
+      desc: { bn: "এডিস মশা নির্মূল ও ডেঙ্গু প্রতিরোধে সকল ওয়ার্ডে নিয়মিত চিরুনি অভিযান ও বিনামূল্যে ডেঙ্গু পরীক্ষা।", en: "Regular ward combing drives against Aedes mosquitoes paired with free Dengue NS1 clinics." },
+      accent: "#b91c1c"
+    },
+    {
+      id: "gal-animal",
+      tag: { bn: "প্রাণী কল্যাণ", en: "Animal Welfare" },
+      title: { bn: "পথপ্রাণী জলাতঙ্ক টিকাদান (Anti-Rabies) ও মানবিক উদ্ধার সেল", en: "Stray Animal Anti-Rabies Vaccination & Humane Rescue Drive" },
+      desc: { bn: "প্রাণী কল্যাণ আইন ২০১৯ বাস্তবায়নে পথকুকুর ও বিড়ালের বিনামূল্যে টিকাদান এবং নির্যাতন অভিযোগ সেল।", en: "Free community vaccination and confidential abuse reporting under Bangladesh Animal Welfare Act, 2019." },
+      accent: "#b45309"
+    }
+  ],
+
+  adminMap: {
+    areaSqKm: "196.22 Sq Km",
+    areaSqKmBn: "১৯৬.২২ বর্গ কি.মি.",
+    totalZones: 10,
+    totalWards: 54,
+    scale: "1:35,000 (1 cm = 350 meters)",
+    implementedBy: {
+      bn: "নগর পরিকল্পনা বিভাগ, ঢাকা উত্তর সিটি কর্পোরেশন (জরিপকাল: ২০১৮)",
+      en: "Urban Planning Department of Dhaka North City Corporation (Survey Period: 2018)"
+    },
+    officeCoords: {
+      nameBn: "নগর ভবন — ঢাকা উত্তর সিটি কর্পোরেশন",
+      nameEn: "Nagar Bhaban — Dhaka North City Corporation",
+      addressBn: "প্লট ২৩-২৬, সড়ক ৪৬, গুলশান নর্থ এভিনিউ (গুলশান-২, দ্য ওয়েস্টিন ঢাকার নিকট), ঢাকা-১২১২",
+      addressEn: "Plot 23–26, Road 46, Gulshan North Ave (Gulshan-2, near The Westin Dhaka, Block J / Block E, Notun Bazar, Madani Ave), Dhaka-1212",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Nagar+Bhaban+Dhaka+North+City+Corporation+Gulshan+2"
+    },
+    borders: {
+      north: { bn: "গাজীপুর সিটি কর্পোরেশন", en: "Gazipur City Corporation" },
+      west: { bn: "সাভার উপজেলা (মিরপুর ক্যান্টনমেন্ট ও ডিওএইচএস)", en: "Savar Upazila (Mirpur Cantonment & DOHS)" },
+      east: { bn: "নরসিংদী অভিমুখে ও রূপগঞ্জ উপজেলা, নারায়ণগঞ্জ জেলা", en: "To Narsingdi & Rupganj Upazila, Narayanganj District" },
+      south: { bn: "ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC)", en: "Dhaka South City Corporation (DSCC)" }
+    },
+    legend: [
+      { bn: "সিটি কর্পোরেশন সীমানা", en: "City Corporation Boundary", color: "#0f172a" },
+      { bn: "ওয়ার্ড সীমানা", en: "Ward Boundary", color: "#64748b" },
+      { bn: "সড়ক ধরণ-এ ও বি / ফ্লাইওভার / রেলপথ", en: "Road Type-A & B / Flyover / Railway", color: "#dc2626" },
+      { bn: "নদী / খাল / লেক / পুকুর / জলাভূমি / ঝিল / বিল / হাওর", en: "River / Khal / Lake / Pond / Marshland / Jheel / Beel / Haor", color: "#0284c7" },
+      { bn: "ডিএনসিসি অঞ্চল (১–১০) ও ওয়ার্ড (১–৫৪)", en: "DNCC Zone (1–10) & DNCC Ward (1–54)", color: "#006a4e" }
+    ]
+  },
 
   hotlines: [
     { num: "16106", bnNum: "১৬১০৬", bn: "ডিএনসিসি কল সেন্টার", en: "DNCC Hotline", primary: true },

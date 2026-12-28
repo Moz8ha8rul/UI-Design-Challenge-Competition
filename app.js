@@ -707,6 +707,121 @@
       });
     });
 
+    // 9. Official 8-Box Portal Directory (Images 5–7)
+    (DATA.directoryBoxes || []).forEach((box) => {
+      box.items.forEach((it, idx) => {
+        const isExt = /^https:\/\//i.test(it.href);
+        pushItem({
+          id: `${box.id}-${idx}`,
+          domain: "charter",
+          title: { bn: `${box.title.bn} — ${it.bn}`, en: `${box.title.en} — ${it.en}` },
+          sub: { bn: `অফিশিয়াল ডিরেক্টরি · ${box.title.bn}`, en: `Official Portal Directory · ${box.title.en}` },
+          badge: box.title,
+          badgeClass: "status-info",
+          href: isExt ? it.href : (it.href.startsWith("#") ? `index.html${it.href}` : it.href),
+          keywords: `${box.title.bn} ${box.title.en} ${it.bn} ${it.en} directory organogram anik appellate quotation recruitment purity integrity rti form`,
+          boost: 7
+        });
+      });
+    });
+
+    // 10. Official Leadership Directory (Images 5–8)
+    (DATA.leaders || []).forEach((l) => {
+      pushItem({
+        id: `leader-${l.id || l.initials}`,
+        domain: "charter",
+        title: { bn: `${l.role.bn} — ${l.name.bn}`, en: `${l.role.en} — ${l.name.en}` },
+        sub: l.details || l.org,
+        badge: l.role,
+        badgeClass: "status-online",
+        href: "index.html#governance",
+        keywords: `${l.name.bn} ${l.name.en} ${l.role.bn} ${l.role.en} ${l.org.bn} ${l.org.en} prime minister state administrator leadership`,
+        boost: 10
+      });
+    });
+
+    // 11. Sidebar Portals: Webmail, myGov, BKKB, Innovation Corner, Investment Education, National Anthem (Images 1–4)
+    const sb = DATA.sidebarData || {};
+    [
+      ...(sb.internalServices || []).map((x) => ({ ...x, tagBn: "অভ্যন্তরীণ ই-সেবা", tagEn: "Internal e-Service", kw: "webmail email erevenue internal" })),
+      ...(sb.centralServices || []).map((x) => ({ ...x, tagBn: "কেন্দ্রীয় ই-সেবা", tagEn: "Central e-Service", kw: "mygov central digital" })),
+      ...(sb.importantLinks || []).map((x) => ({ ...x, tagBn: "গুরুত্বপূর্ণ লিংক", tagEn: "Important Link", kw: "bkkb welfare board new website egp" })),
+      ...(sb.innovationCorner || []).map((x) => ({ ...x, tagBn: "ইনোভেশন কর্নার", tagEn: "Innovation Corner", kw: "innovation team action plan projects circular" })),
+      ...(sb.investmentEducation || []).map((x) => ({ ...x, tagBn: "বিনিয়োগ শিক্ষা", tagEn: "Investment Education", kw: "investment education bsec youtube financial" }))
+    ].forEach((s, idx) => {
+      pushItem({
+        id: `sb-${idx}`,
+        domain: "service",
+        title: { bn: s.bn, en: s.en },
+        sub: { bn: `${s.tagBn} · ঢাকা উত্তর সিটি কর্পোরেশন`, en: `${s.tagEn} · Dhaka North City Corporation` },
+        badge: { bn: s.tagBn, en: s.tagEn },
+        badgeClass: "status-online",
+        href: s.href && s.href.startsWith("#") ? `index.html${s.href}` : (s.href || "index.html#governance"),
+        keywords: `${s.kw} ${s.bn} ${s.en}`,
+        boost: 6
+      });
+    });
+
+    if (sb.nationalAnthem) {
+      pushItem({
+        id: "sb-anthem",
+        domain: "facility",
+        title: { bn: sb.nationalAnthem.titleBn, en: sb.nationalAnthem.titleEn },
+        sub: { bn: "বাংলাদেশের জাতীয় সংগীত (৩:০০ অডিও ও গানের কথা)", en: "National Anthem of Bangladesh (3:00 Audio Player & Lyrics)" },
+        badge: { bn: "জাতীয় সংগীত", en: "National Anthem" },
+        badgeClass: "status-online",
+        href: "index.html#governance",
+        keywords: "national anthem amar shonar bangla song audio জাতীয় সংগীত আমার সোনার বাংলা",
+        boost: 6
+      });
+    }
+
+    // 12. Victory Day 'Bangladesh Beyond 55' & Field Gallery Campaigns (Images 3 & 4)
+    if (DATA.victoryCampaign) {
+      const vc = DATA.victoryCampaign;
+      pushItem({
+        id: "camp-beyond-55",
+        domain: "notice",
+        title: { bn: vc.titleBn, en: vc.titleEn },
+        sub: { bn: vc.descBn, en: vc.descEn },
+        badge: { bn: "বিজয় দিবস", en: "Victory Day" },
+        badgeClass: "status-alert",
+        href: "index.html#victory-campaign",
+        keywords: "bangladesh beyond 55 victory day tvc muktijoddha azad liberation war july women power religious harmony মুক্তিযুদ্ধ মুক্তিযোদ্ধা আজাদ",
+        boost: 9
+      });
+    }
+
+    (DATA.galleryItems || []).forEach((g) => {
+      pushItem({
+        id: g.id,
+        domain: "facility",
+        title: g.title,
+        sub: g.desc,
+        badge: g.tag,
+        badgeClass: "status-amber",
+        href: "index.html#gallery",
+        keywords: `gallery photo cleanliness campaign uttara zone 1 clean week ${g.title.bn} ${g.title.en}`,
+        boost: 5
+      });
+    });
+
+    // 13. Official DNCC Administrative Map & Nagar Bhaban Location (Images 2 & 3)
+    if (DATA.adminMap) {
+      const am = DATA.adminMap;
+      pushItem({
+        id: "dncc-admin-map",
+        domain: "zone",
+        title: { bn: `ডিএনসিসি প্রশাসনিক মানচিত্র (${am.areaSqKmBn} · ১০ অঞ্চল · ৫৪ ওয়ার্ড)`, en: `DNCC Administrative Map (${am.areaSqKm} · 10 Zones · 54 Wards)` },
+        sub: { bn: `স্কেল ${am.scale} · সীমানা: গাজীপুর, সাভার, রূপগঞ্জ/নারায়ণগঞ্জ ও ঢাকা দক্ষিণ (DSCC)`, en: `Scale ${am.scale} · Borders: Gazipur, Savar, Rupganj/Narayanganj & Dhaka South (DSCC)` },
+        badge: { bn: "মানচিত্র", en: "Admin Map" },
+        badgeClass: "status-online",
+        href: "index.html#dncc-map",
+        keywords: "196.22 sq km administrative map gazipur savar narsingdi rupganj narayanganj nagar bhaban westin gulshan urban planning 2018 মানচিত্র আয়তন গাজীপুর সাভার নারায়ণগঞ্জ",
+        boost: 12
+      });
+    }
+
     cachedUnifiedIndex = items;
     return items;
   }
@@ -738,6 +853,7 @@
             <div>
               <h3 class="notice-title">${q ? highlightText(n.title[state.lang], q) : escapeHtml(n.title[state.lang])}</h3>
               <div class="notice-meta">
+                ${n.isNew ? `<span class="notice-new-badge">${state.lang === "bn" ? "নতুন" : "New"}</span>` : ""}
                 <span class="status-pill ${n.tagClass}">${n.tag[state.lang]}</span>
               </div>
             </div>
@@ -2019,6 +2135,445 @@
     }
   }
 
+  /* ================= OFFICIAL PORTAL SECTIONS (MATCHING 8 SCREENSHOTS) ================= */
+  let galleryIdx = 0;
+  let anthemTimer = null;
+  let anthemSec = 0;
+
+  function renderDirectoryBoxes(targetEl) {
+    const host = targetEl || document.getElementById("directory-grid");
+    if (!host || !DATA.directoryBoxes) return;
+    const lang = state.lang;
+    host.innerHTML = DATA.directoryBoxes.map((box) => `
+      <article class="directory-card">
+        <div class="directory-card-head">
+          <div class="directory-icon-circle" aria-hidden="true">${box.icon}</div>
+          <h3 class="directory-card-title">${escapeHtml(box.title[lang])}</h3>
+        </div>
+        <ul class="directory-list">
+          ${box.items.map((it) => {
+            const safeUrl = sanitizeHref(it.href);
+            const isExt = safeUrl.startsWith("https://");
+            return `<li><a href="${escapeHtml(safeUrl)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(it[lang])}</a></li>`;
+          }).join("")}
+        </ul>
+      </article>
+    `).join("");
+  }
+
+  function openLeaderModal(leader) {
+    const modal = document.getElementById("leader-detail-modal");
+    const titleEl = document.getElementById("leader-modal-title");
+    const bodyEl = document.getElementById("leader-modal-body");
+    if (!modal || !titleEl || !bodyEl || !leader) return;
+    const lang = state.lang;
+    titleEl.textContent = leader.role[lang];
+    bodyEl.innerHTML = `
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+        <div class="sidebar-leader-avatar" style="width:64px;height:64px;font-size:1.15rem">${escapeHtml(leader.initials)}</div>
+        <div>
+          <strong style="font-size:1.05rem;display:block;color:var(--ink-900)">${escapeHtml(leader.name[lang])}</strong>
+          <span style="font-size:0.84rem;color:var(--ink-600)">${escapeHtml(leader.org[lang])}</span>
+        </div>
+      </div>
+      <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-700)">${escapeHtml((leader.details && leader.details[lang]) || leader.org[lang])}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="tel:16106" class="btn btn-primary btn-sm">☎ DNCC 16106</a>
+        <a href="services.html" class="btn btn-secondary btn-sm">${lang === "bn" ? "নাগরিক সেবাসমূহ →" : "Citizen Services →"}</a>
+      </div>
+    `;
+    modal.classList.add("open");
+  }
+
+  function renderSidebarLeaders(targetEl) {
+    const host = targetEl || document.getElementById("sidebar-leaders-host");
+    if (!host || !DATA.leaders) return;
+    const lang = state.lang;
+    host.innerHTML = DATA.leaders.map((l, idx) => `
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${escapeHtml(l.role[lang])}</div>
+        <div class="sidebar-card-body sidebar-leader-card">
+          <div class="sidebar-leader-avatar" aria-hidden="true">${escapeHtml(l.initials)}</div>
+          <h3 class="sidebar-leader-name">${escapeHtml(l.name[lang])}</h3>
+          <p class="sidebar-leader-org">${escapeHtml(l.org[lang])}</p>
+          <button type="button" class="sidebar-details-btn" data-leader-idx="${idx}">${lang === "bn" ? "বিস্তারিত" : "Details"}</button>
+        </div>
+      </article>
+    `).join("");
+
+    host.querySelectorAll("[data-leader-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-leader-idx"), 10);
+        if (DATA.leaders[idx]) openLeaderModal(DATA.leaders[idx]);
+      });
+    });
+  }
+
+  function playAnthemMelody(btn, fillEl, timeEl) {
+    if (anthemTimer) {
+      clearInterval(anthemTimer);
+      anthemTimer = null;
+      btn.textContent = "▶";
+      btn.setAttribute("aria-pressed", "false");
+      return;
+    }
+    btn.textContent = "❚❚";
+    btn.setAttribute("aria-pressed", "true");
+    // Gentle Web Audio chime (first phrase of Amar Shonar Bangla, zero external requests)
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        const notes = [330, 370, 415, 440, 415, 370, 330, 294];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.32);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.32 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.32);
+          osc.stop(ctx.currentTime + i * 0.32 + 0.3);
+        });
+      }
+    } catch {}
+    anthemTimer = setInterval(() => {
+      anthemSec = (anthemSec + 1) % 181;
+      const m = Math.floor(anthemSec / 60);
+      const s = String(anthemSec % 60).padStart(2, "0");
+      if (timeEl) timeEl.textContent = `${m}:${s} / 3:00`;
+      if (fillEl) fillEl.style.width = `${(anthemSec / 180) * 100}%`;
+    }, 1000);
+  }
+
+  function renderSidebarWidgets(targetEl) {
+    const host = targetEl || document.getElementById("sidebar-widgets-host");
+    if (!host || !DATA.sidebarData) return;
+    const lang = state.lang;
+    const sb = DATA.sidebarData;
+    const m = Math.floor(anthemSec / 60);
+    const s = String(anthemSec % 60).padStart(2, "0");
+
+    host.innerHTML = `
+      <!-- Internal e-Services (Image 4) -->
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${lang === "bn" ? "অভ্যন্তরীণ ই-সেবা" : "Internal e-services"}</div>
+        <div class="sidebar-card-body">
+          <a href="${escapeHtml(sanitizeHref(sb.internalServices[0].href))}" target="_blank" rel="noopener noreferrer" class="eservice-banner webmail">
+            <span aria-hidden="true">✉️</span>
+            <span>${escapeHtml(sb.internalServices[0][lang])}</span>
+          </a>
+          <a href="${escapeHtml(sanitizeHref(sb.internalServices[1].href))}" class="eservice-banner erevenue">
+            <span aria-hidden="true">💳</span>
+            <span>${escapeHtml(sb.internalServices[1][lang])}</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Central e-Services (Image 4) -->
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${lang === "bn" ? "কেন্দ্রীয় ই-সেবা" : "Central e-services"}</div>
+        <div class="sidebar-card-body">
+          <a href="${escapeHtml(sanitizeHref(sb.centralServices[0].href))}" target="_blank" rel="noopener noreferrer" class="eservice-banner mygov">
+            <span aria-hidden="true">🇧🇩</span>
+            <span>${escapeHtml(sb.centralServices[0][lang])}</span>
+          </a>
+          <a href="${escapeHtml(sanitizeHref(sb.centralServices[1].href))}" class="eservice-banner webmail">
+            <span aria-hidden="true">⚙️</span>
+            <span>${escapeHtml(sb.centralServices[1][lang])}</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Important Links & BKKB (Images 3 & 4) -->
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${lang === "bn" ? "গুরুত্বপূর্ণ লিংক" : "Important links"}</div>
+        <div class="sidebar-card-body">
+          <ul class="sidebar-check-list">
+            ${sb.importantLinks.map((lnk) => `
+              <li><a href="${escapeHtml(sanitizeHref(lnk.href))}" target="_blank" rel="noopener noreferrer"><span class="check-dot" aria-hidden="true">✓</span><span>${escapeHtml(lnk[lang])}</span></a></li>
+            `).join("")}
+          </ul>
+        </div>
+      </article>
+
+      <!-- National Anthem Player (Image 3) -->
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${lang === "bn" ? "জাতীয় সংগীত" : "National anthem"}</div>
+        <div class="sidebar-card-body">
+          <div class="anthem-box">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--brand-900)">${escapeHtml(lang === "bn" ? sb.nationalAnthem.titleBn : sb.nationalAnthem.titleEn)}</div>
+            <div class="anthem-controls">
+              <button type="button" class="anthem-play-btn" data-anthem-play aria-pressed="false" aria-label="Play National Anthem">▶</button>
+              <span data-anthem-time style="font-size:0.78rem;font-weight:700;min-width:68px">${m}:${s} / 3:00</span>
+              <div class="anthem-progress"><div class="anthem-progress-fill" data-anthem-fill style="width:${(anthemSec / 180) * 100}%"></div></div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-anthem-lyrics-toggle style="min-height:32px;font-size:0.78rem">${lang === "bn" ? "গানের কথা দেখুন" : "Show Lyrics"}</button>
+            <div class="anthem-lyrics" data-anthem-lyrics>${escapeHtml(lang === "bn" ? sb.nationalAnthem.lyricsBn : sb.nationalAnthem.lyricsEn)}</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Social Media (Image 3) -->
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${lang === "bn" ? "সামাজিক যোগাযোগ" : "Social media"}</div>
+        <div class="sidebar-card-body">
+          <div class="social-row">
+            <a href="${escapeHtml(sanitizeHref(sb.socialMedia[0].href))}" target="_blank" rel="noopener noreferrer" class="social-badge yt">▶ YouTube</a>
+            <a href="${escapeHtml(sanitizeHref(sb.socialMedia[1].href))}" target="_blank" rel="noopener noreferrer" class="social-badge fb">f Facebook</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Innovation Corner (Images 2 & 3) -->
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${lang === "bn" ? "ইনোভেশন কর্নার" : "Innovation Corner"}</div>
+        <div class="sidebar-card-body">
+          <ul class="sidebar-check-list">
+            ${sb.innovationCorner.map((item) => `
+              <li><a href="${escapeHtml(sanitizeHref(item.href))}"><span class="check-dot" aria-hidden="true">✓</span><span>${escapeHtml(item[lang])}</span></a></li>
+            `).join("")}
+          </ul>
+          <a href="app.html" class="btn btn-secondary btn-sm" style="width:100%">${lang === "bn" ? "সকল >" : "All >"}</a>
+        </div>
+      </article>
+
+      <!-- Investment Education Program (Image 2) -->
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${lang === "bn" ? "বিনিয়োগ শিক্ষা কার্যক্রম" : "Investment education program"}</div>
+        <div class="sidebar-card-body">
+          <ul class="sidebar-check-list">
+            ${sb.investmentEducation.map((item) => `
+              <li><a href="${escapeHtml(sanitizeHref(item.href))}" target="_blank" rel="noopener noreferrer"><span class="check-dot" aria-hidden="true">✓</span><span>${escapeHtml(item[lang])}</span></a></li>
+            `).join("")}
+          </ul>
+        </div>
+      </article>
+
+      <!-- Emergency Contact Sidebar (Images 1 & 2) -->
+      <article class="sidebar-card">
+        <div class="sidebar-card-head">${lang === "bn" ? "জরুরি যোগাযোগ" : "Emergency contact"}</div>
+        <div class="sidebar-card-body">
+          <a href="tel:333" class="sidebar-hotline-row">
+            <span>${lang === "bn" ? "সরকারি তথ্য ও সেবা" : "Government information and services"}</span>
+            <span class="sidebar-hotline-num">${lang === "bn" ? "৩৩৩" : "333"}</span>
+          </a>
+          <a href="tel:999" class="sidebar-hotline-row">
+            <span>${lang === "bn" ? "জাতীয় জরুরি সেবা" : "Emergency services"}</span>
+            <span class="sidebar-hotline-num">${lang === "bn" ? "৯৯৯" : "999"}</span>
+          </a>
+          <a href="tel:102" class="sidebar-hotline-row">
+            <span>${lang === "bn" ? "ফায়ার সার্ভিস হটলাইন" : "Fire Service Hotline"}</span>
+            <span class="sidebar-hotline-num">${lang === "bn" ? "১০২" : "102"}</span>
+          </a>
+          <a href="tel:16106" class="sidebar-hotline-row">
+            <span>${lang === "bn" ? "ডিএনসিসি কল সেন্টার" : "DNCC Hotline"}</span>
+            <span class="sidebar-hotline-num">${lang === "bn" ? "১৬১০৬" : "16106"}</span>
+          </a>
+          <button type="button" class="btn btn-secondary btn-sm" data-sidebar-open-hotlines style="width:100%">${lang === "bn" ? "সকল ২৩টি সেবা দেখুন ▾" : "See all services ▾"}</button>
+        </div>
+      </article>
+    `;
+
+    const playBtn = host.querySelector("[data-anthem-play]");
+    const fillEl = host.querySelector("[data-anthem-fill]");
+    const timeEl = host.querySelector("[data-anthem-time]");
+    if (playBtn) playBtn.addEventListener("click", () => playAnthemMelody(playBtn, fillEl, timeEl));
+
+    const lyrToggle = host.querySelector("[data-anthem-lyrics-toggle]");
+    const lyrBox = host.querySelector("[data-anthem-lyrics]");
+    if (lyrToggle && lyrBox) {
+      lyrToggle.addEventListener("click", () => lyrBox.classList.toggle("open"));
+    }
+
+    const openAllBtn = host.querySelector("[data-sidebar-open-hotlines]");
+    if (openAllBtn) {
+      openAllBtn.addEventListener("click", () => {
+        const hlModal = document.getElementById("hotlines-modal");
+        if (hlModal) hlModal.classList.add("open");
+        else window.location.href = "index.html#footer";
+      });
+    }
+  }
+
+  function renderVictoryCampaign(targetEl) {
+    const host = targetEl || document.getElementById("victory-campaign-host");
+    if (!host || !DATA.victoryCampaign) return;
+    const lang = state.lang;
+    const vc = DATA.victoryCampaign;
+    host.innerHTML = `
+      <article class="victory-card">
+        <div class="victory-stage">
+          <div style="font-size:0.78rem;font-weight:700;color:#a7f3d0;text-transform:uppercase;letter-spacing:0.03em">${escapeHtml(lang === "bn" ? vc.badgeBn : vc.badgeEn)}</div>
+          <h2 style="margin:0;font-size:1.35rem;color:#ffffff">${escapeHtml(lang === "bn" ? vc.titleBn : vc.titleEn)}</h2>
+          <div class="victory-play-row">
+            <span style="font-size:0.86rem;color:#e2e8f0">${lang === "bn" ? "১৫টি বিজয় দিবস টিভিসি সিরিজ · জাতীয় তথ্য বাতায়ন" : "15-Episode Victory Day TVC Series · National Portal"}</span>
+            <a href="${escapeHtml(sanitizeHref(vc.youtubeUrl))}" target="_blank" rel="noopener noreferrer" class="victory-play-pill">▶ ${lang === "bn" ? "ইউটিউবে দেখুন ↗" : "Watch on YouTube ↗"}</a>
+          </div>
+        </div>
+        <div class="victory-body">
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-700)">${escapeHtml(lang === "bn" ? vc.descBn : vc.descEn)}</p>
+          <div class="victory-themes">
+            ${vc.themes.map((th) => `<span class="status-pill status-online">${escapeHtml(th[lang])}</span>`).join("")}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGalleryCarousel(targetEl) {
+    const host = targetEl || document.getElementById("gallery-carousel-host");
+    if (!host || !DATA.galleryItems || !DATA.galleryItems.length) return;
+    const lang = state.lang;
+    const items = DATA.galleryItems;
+    const curr = items[galleryIdx % items.length];
+
+    host.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:1.18rem">${lang === "bn" ? "মাঠপর্যায়ের কার্যক্রম ও ছবির গ্যালারি" : "DNCC Field Activities & Photo Gallery"}</h2>
+        <span class="status-pill status-online">${escapeHtml(curr.tag[lang])}</span>
+      </div>
+      <div class="gallery-stage" style="background:linear-gradient(135deg, ${curr.accent}, #0f172a)">
+        <p style="margin:0;font-size:0.92rem;color:#e2e8f0;max-width:640px">${escapeHtml(curr.desc[lang])}</p>
+        <div class="gallery-caption-bar">${escapeHtml(curr.title[lang])}</div>
+      </div>
+      <div class="gallery-controls-row">
+        <button type="button" class="btn btn-secondary btn-sm" data-gal-prev aria-label="Previous slide">←</button>
+        <div class="gallery-thumbs">
+          ${items.map((it, idx) => `
+            <button type="button" class="gallery-thumb-btn ${idx === galleryIdx ? "active" : ""}" data-gal-idx="${idx}">${escapeHtml(it.tag[lang])}</button>
+          `).join("")}
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" data-gal-next aria-label="Next slide">→</button>
+      </div>
+    `;
+
+    const prevBtn = host.querySelector("[data-gal-prev]");
+    const nextBtn = host.querySelector("[data-gal-next]");
+    if (prevBtn) prevBtn.addEventListener("click", () => { galleryIdx = (galleryIdx - 1 + items.length) % items.length; renderGalleryCarousel(host); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { galleryIdx = (galleryIdx + 1) % items.length; renderGalleryCarousel(host); });
+    host.querySelectorAll("[data-gal-idx]").forEach((b) => {
+      b.addEventListener("click", () => { galleryIdx = parseInt(b.getAttribute("data-gal-idx"), 10); renderGalleryCarousel(host); });
+    });
+  }
+
+  function renderAdminMap(mapHostEl, nagarHostEl) {
+    const nagarHost = nagarHostEl || document.getElementById("nagar-bhaban-host");
+    const mapHost = mapHostEl || document.getElementById("admin-map-host");
+    if (!DATA.adminMap) return;
+    const lang = state.lang;
+    const am = DATA.adminMap;
+    const selEl = document.getElementById("zone-select");
+    const activeZoneId = parseInt((selEl && selEl.value) || "1", 10);
+
+    if (nagarHost) {
+      nagarHost.innerHTML = `
+        <div class="nagar-bhaban-box">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--crimson-700)">📍 ${lang === "bn" ? am.officeCoords.nameBn : am.officeCoords.nameEn}</div>
+            <div style="font-size:0.88rem;color:var(--ink-700);margin-top:3px">${escapeHtml(lang === "bn" ? am.officeCoords.addressBn : am.officeCoords.addressEn)}</div>
+          </div>
+          <a href="${escapeHtml(sanitizeHref(am.officeCoords.mapsUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${lang === "bn" ? "গুগল ম্যাপে দেখুন ↗" : "Open in Maps ↗"}</a>
+        </div>
+      `;
+    }
+
+    if (!mapHost) return;
+    const zonePolys = [
+      { id: 6, fill: "#fde68a", d: "M85,35 L165,30 L175,115 L95,120 Z", lx: 112, ly: 76 },
+      { id: 1, fill: "#fca5a5", d: "M165,55 L220,55 L228,135 L175,135 Z", lx: 180, ly: 98 },
+      { id: 7, fill: "#bfdbfe", d: "M220,45 L295,45 L290,145 L228,145 Z", lx: 238, ly: 96 },
+      { id: 8, fill: "#93c5fd", d: "M295,35 L355,60 L355,155 L290,145 Z", lx: 302, ly: 102 },
+      { id: 2, fill: "#a7f3d0", d: "M60,145 L170,145 L170,225 L65,220 Z", lx: 96, ly: 188 },
+      { id: 9, fill: "#fbcfe8", d: "M235,155 L355,155 L345,235 L235,230 Z", lx: 274, ly: 196 },
+      { id: 4, fill: "#6ee7b7", d: "M55,222 L165,226 L160,295 L50,288 Z", lx: 88, ly: 262 },
+      { id: 3, fill: "#fef08a", d: "M175,215 L252,222 L245,342 L175,340 Z", lx: 194, ly: 286 },
+      { id: 10, fill: "#bae6fd", d: "M252,232 L352,238 L342,328 L248,325 Z", lx: 278, ly: 285 },
+      { id: 5, fill: "#fed7aa", d: "M65,292 L172,296 L172,360 L82,358 Z", lx: 104, ly: 330 }
+    ];
+
+    mapHost.innerHTML = `
+      <div class="admin-map-grid">
+        <div class="dncc-map-frame">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+            <strong style="font-size:0.9rem;color:var(--brand-900)">${lang === "bn" ? "ঢাকা উত্তর সিটি কর্পোরেশন (প্রশাসনিক মানচিত্র)" : "Dhaka North City Corporation (Administrative Map)"}</strong>
+            <span style="font-size:0.74rem;color:var(--ink-600)">${lang === "bn" ? "যেকোনো অঞ্চলে ক্লিক করুন" : "Click any Zone to inspect"}</span>
+          </div>
+          <svg class="dncc-svg-map" viewBox="0 0 420 400" role="img" aria-label="Interactive DNCC Administrative Map Zones 1 to 10">
+            <rect x="0" y="0" width="420" height="400" rx="10" fill="#f0f9ff" />
+            <text x="210" y="18" text-anchor="middle" class="map-border-label">▲ ${escapeHtml(am.borders.north[lang])}</text>
+            <text x="12" y="205" class="map-border-label" transform="rotate(-90 12 205)" text-anchor="middle">${escapeHtml(am.borders.west[lang])}</text>
+            <text x="408" y="205" class="map-border-label" transform="rotate(90 408 205)" text-anchor="middle">${escapeHtml(am.borders.east[lang])}</text>
+            <text x="210" y="390" text-anchor="middle" class="map-border-label" fill="#b91c1c">▼ ${escapeHtml(am.borders.south[lang])}</text>
+            ${zonePolys.map((p) => `
+              <path d="${p.d}" fill="${p.fill}" class="map-zone-poly ${p.id === activeZoneId ? "active" : ""}" data-map-zone="${p.id}" tabindex="0" role="button" aria-label="Zone ${p.id}" />
+              <text x="${p.lx}" y="${p.ly}" class="map-zone-label">Zone-${String(p.id).padStart(2, "0")}</text>
+            `).join("")}
+          </svg>
+          <div style="font-size:0.75rem;color:var(--ink-600);margin-top:8px">
+            <strong>${lang === "bn" ? "বাস্তবায়নে:" : "Implemented by:"}</strong> ${escapeHtml(am.implementedBy[lang])} · <strong>Scale:</strong> ${escapeHtml(am.scale)}
+          </div>
+        </div>
+
+        <div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center">
+            <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:8px;padding:8px 4px">
+              <strong style="display:block;color:var(--brand-900);font-size:0.88rem">${lang === "bn" ? am.areaSqKmBn : am.areaSqKm}</strong>
+              <span style="font-size:0.7rem;color:var(--ink-600)">${lang === "bn" ? "আয়তন" : "Area"}</span>
+            </div>
+            <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:8px;padding:8px 4px">
+              <strong style="display:block;color:var(--brand-900);font-size:0.88rem">10</strong>
+              <span style="font-size:0.7rem;color:var(--ink-600)">${lang === "bn" ? "অঞ্চল" : "Zones"}</span>
+            </div>
+            <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:8px;padding:8px 4px">
+              <strong style="display:block;color:var(--brand-900);font-size:0.88rem">54</strong>
+              <span style="font-size:0.7rem;color:var(--ink-600)">${lang === "bn" ? "ওয়ার্ড" : "Wards"}</span>
+            </div>
+          </div>
+
+          <strong style="font-size:0.82rem;color:var(--ink-900)">${lang === "bn" ? "অঞ্চলভিত্তিক ওয়ার্ড তালিকা (Zone-Wise Ward List)" : "Zone-Wise Ward List"}</strong>
+          <table class="map-meta-table">
+            <thead><tr><th>${lang === "bn" ? "অঞ্চল" : "Zone"}</th><th>${lang === "bn" ? "ওয়ার্ড নম্বর" : "Wards"}</th></tr></thead>
+            <tbody>
+              ${DATA.zones.map((z) => `
+                <tr class="${z.id === activeZoneId ? "active-zone-row" : ""}" data-map-zone="${z.id}" style="cursor:pointer">
+                  <td>Zone-${String(z.id).padStart(2, "0")}</td>
+                  <td>${escapeHtml(lang === "bn" ? z.wards : z.wardsEn)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+
+          <div style="margin-top:10px;font-size:0.74rem;color:var(--ink-600)">
+            <strong>${lang === "bn" ? "মানচিত্র নির্দেশিকা (Legend):" : "Map Legend:"}</strong>
+            ${am.legend.map((lg) => `<div style="display:flex;align-items:center;gap:6px;margin-top:3px"><span style="width:10px;height:10px;border-radius:2px;background:${lg.color};display:inline-block;flex-shrink:0"></span><span>${escapeHtml(lg[lang])}</span></div>`).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+
+    mapHost.querySelectorAll("[data-map-zone]").forEach((el) => {
+      const selectZone = () => {
+        const zid = el.getAttribute("data-map-zone");
+        const zSel = document.getElementById("zone-select");
+        if (zSel) {
+          state.zoneAreaQuery = "";
+          const areaIn = document.getElementById("zone-area-input");
+          if (areaIn) areaIn.value = "";
+          zSel.value = zid;
+          renderZoneFinder();
+          renderAdminMap(mapHost, nagarHost);
+        }
+      };
+      el.addEventListener("click", selectZone);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectZone(); }
+      });
+    });
+  }
+
   function renderAll() {
     applyAccessibility();
     applyTranslations();
@@ -2026,6 +2581,12 @@
     renderNotices();
     renderZoneFinder();
     renderLeaders();
+    renderDirectoryBoxes();
+    renderSidebarLeaders();
+    renderSidebarWidgets();
+    renderVictoryCampaign();
+    renderGalleryCarousel();
+    renderAdminMap();
     renderHotlines();
     renderInnerHub();
     const awModal = document.getElementById("animal-welfare-modal");
@@ -2168,7 +2729,34 @@
 
     // Zone select
     const zSel = document.getElementById("zone-select");
-    if (zSel) zSel.addEventListener("change", renderZoneFinder);
+    if (zSel) zSel.addEventListener("change", () => {
+      renderZoneFinder();
+      renderAdminMap();
+    });
+
+    // News "All" button switches notice board to news tab
+    const newsAllBtn = document.getElementById("btn-news-all");
+    if (newsAllBtn) {
+      newsAllBtn.addEventListener("click", () => {
+        state.noticeTab = "news";
+        renderNotices();
+      });
+    }
+
+    // Leader details modal close
+    const leaderModal = document.getElementById("leader-detail-modal");
+    const closeLeaderBtn = document.getElementById("btn-close-leader-modal");
+    if (closeLeaderBtn && leaderModal) {
+      closeLeaderBtn.addEventListener("click", () => leaderModal.classList.remove("open"));
+    }
+    if (leaderModal) {
+      leaderModal.addEventListener("click", (e) => {
+        if (e.target === leaderModal) leaderModal.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") leaderModal.classList.remove("open");
+      });
+    }
 
     // Inner page category tabs
     document.querySelectorAll("[data-cat-tab]").forEach((btn) => {
@@ -2285,6 +2873,12 @@
     renderNotices,
     renderSlaTable,
     renderAllHotlinesModal,
+    renderDirectoryBoxes,
+    renderSidebarLeaders,
+    renderSidebarWidgets,
+    renderVictoryCampaign,
+    renderGalleryCarousel,
+    renderAdminMap,
     getRecentSearches,
     onRender: (cb) => {
       if (typeof cb === "function") activeSearchRefreshers.push(cb);
