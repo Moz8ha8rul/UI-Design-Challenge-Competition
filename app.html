@@ -45,7 +45,7 @@
     }
     .app-sidebar {
       position: sticky;
-      top: 132px;
+      top: 86px;
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -377,53 +377,41 @@
       .app-stat-num {
         font-size: 1.2rem;
       }
+      .app-portal-pill,
+      .pwa-install-btn {
+        display: none;
+      }
+    }
+    .app-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .app-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
-<body class="app-mode">
+<body class="app-mode fluent-page">
   <a href="#app-main" class="skip-link" data-i18n="skip_to_content">মূল অংশে যান</a>
   <div id="reading-guide" aria-hidden="true"></div>
 
-  <!-- Consistent WCAG Utility & App Top Bar -->
-  <div class="app-topbar">
-    <div class="utility-bar" role="region" aria-label="Accessibility and language toolbar">
-      <div class="container utility-inner">
-        <div class="utility-left">
-          <a href="index.html" class="portal-badge">
-            <span class="portal-dot" aria-hidden="true"></span>
-            <span id="app-portal-back">← DNCC ওয়েব পোর্টাল</span>
-          </a>
-          <span style="color:#a7f3d0;font-size:0.78rem" id="app-pwa-badge">PWA অফলাইন-রেডি অ্যাপ</span>
-        </div>
-        <div class="utility-controls">
-          <div class="a11y-group" role="group" aria-label="Font size controls">
-            <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease font size">A-</button>
-            <button type="button" id="btn-font-reset" class="a11y-btn" title="Reset font size">A</button>
-            <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase font size">A+</button>
-          </div>
-          <div class="a11y-group">
-            <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
-            <button type="button" id="btn-guide" class="a11y-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
-          </div>
-          <div class="lang-switch" role="group" aria-label="Language toggle">
-            <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
-            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <header class="main-nav-bar">
-      <div class="container nav-inner" style="min-height:66px">
+  <!-- UNIFIED SINGLE-BAR STICKY APP HEADER (Matches Redesigned Portal) -->
+  <div class="site-header-wrap fluent-header app-topbar">
+    <header class="main-nav-bar" style="border-bottom:none">
+      <div class="container nav-inner">
         <a href="app.html" class="brand-lockup">
           <img src="app-icon.svg" alt="" class="brand-emblem" width="40" height="40" />
           <span class="brand-text">
             <span class="brand-title" id="app-brand-title">ডিএনসিসি স্মার্ট নাগরিক অ্যাপ</span>
-            <span class="brand-sub" id="app-brand-sub">সকল ঢাকা নাগরিক সেবা ও QA টেস্ট ল্যাব</span>
+            <span class="brand-sub" id="app-brand-sub">সকল ঢাকা নাগরিক সেবা ও সড়ক তথ্য</span>
           </span>
         </a>
 
         <div class="header-actions">
+          <a href="index.html" class="btn btn-secondary btn-sm app-portal-pill" id="app-portal-back">← ওয়েব পোর্টাল</a>
           <button type="button" id="btn-pwa-install" class="btn btn-primary btn-sm pwa-install-btn">⬇ Install App</button>
           <button type="button" class="header-search-btn" data-open-global-search aria-label="Global Command Search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -432,6 +420,35 @@
             </svg>
             <kbd class="kbd-hint">Ctrl K</kbd>
           </button>
+
+          <div class="a11y-menu-wrap">
+            <button type="button" id="btn-a11y-menu" class="a11y-trigger-btn" aria-expanded="false" aria-controls="a11y-popover" aria-label="Accessibility controls" title="Text size & high contrast">
+              <span>Aa</span>
+            </button>
+            <div id="a11y-popover" class="a11y-popover" role="region" aria-label="Accessibility controls">
+              <div class="a11y-pop-section">
+                <span class="a11y-pop-label" data-i18n="a11y_font_size">ফন্টের আকার</span>
+                <div class="a11y-pop-row" role="group" aria-label="Font size controls">
+                  <button type="button" id="btn-font-dec" class="a11y-pop-btn" title="Decrease font size">A-</button>
+                  <button type="button" id="btn-font-reset" class="a11y-pop-btn" title="Reset font size">A</button>
+                  <button type="button" id="btn-font-inc" class="a11y-pop-btn" title="Increase font size">A+</button>
+                </div>
+              </div>
+              <div class="a11y-pop-section">
+                <span class="a11y-pop-label" data-i18n="a11y_display">প্রদর্শন ও পঠন সহায়তা</span>
+                <div class="a11y-pop-row">
+                  <button type="button" id="btn-contrast" class="a11y-pop-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
+                  <button type="button" id="btn-guide" class="a11y-pop-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fluent-lang-switch" role="group" aria-label="Language toggle">
+            <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
+
           <a href="tel:16106" class="hotline-pill">☎ <span data-i18n="hotline_short">১৬১০৬</span></a>
         </div>
       </div>
@@ -460,7 +477,7 @@
       </button>
       <button type="button" class="app-nav-btn" data-app-tab="qa">
         <span class="app-nav-left"><span aria-hidden="true">🧪</span> <span data-app-label="nav_qa">অটোমেটেড QA টেস্ট ল্যাব</span></span>
-        <span class="app-nav-badge" id="badge-qa-score">20</span>
+        <span class="app-nav-badge" id="badge-qa-score">21</span>
       </button>
 
       <div class="app-sidebar-footer">
@@ -515,8 +532,69 @@
             <button type="button" class="chip-btn" data-app-chip="DNCC-2026-84921">DNCC-2026-84921</button>
             <button type="button" class="chip-btn" data-app-chip="hoding tax">hoding tax (Typo)</button>
             <button type="button" class="chip-btn" data-app-chip="৯৯৯">৯৯৯ (Hotlines)</button>
-            <button type="button" class="chip-btn" data-app-chip="kukur">kukur (Animal)</button>
+            <button type="button" class="chip-btn" data-app-jump="track" data-app-anchor="app-animal-box-host" data-i18n="chip_animal">পথপ্রাণী নির্যাতন অভিযোগ বক্স</button>
+            <button type="button" class="chip-btn" data-app-chip="rasta bondho">🚧 rasta bondho</button>
           </div>
+
+          <div class="my-area-bar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <label for="my-area-select" data-i18n="my_area_label">আমার এলাকা:</label>
+            <select id="my-area-select" class="my-area-select"></select>
+          </div>
+        </div>
+
+        <!-- 1-Tap Fluent Quick Actions (Synced with Homepage) -->
+        <div class="app-quick-grid" aria-label="Quick citizen actions">
+          <button type="button" class="quick-action-tile urgent-tile" data-app-jump="wards" data-app-anchor="road-works">
+            <span class="qa-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <span class="qa-tile-title" data-i18n="qa_roads_t">সড়ক নির্মাণ ও বিকল্প পথ</span>
+            <span class="qa-tile-sub" data-i18n="qa_roads_s">৭টি সড়কে কাজ · যানজট এড়ান</span>
+          </button>
+
+          <button type="button" class="quick-action-tile" data-app-jump="services">
+            <span class="qa-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
+            </span>
+            <span class="qa-tile-title" data-i18n="qa_tax_t">হোল্ডিং ট্যাক্স পরিশোধ</span>
+            <span class="qa-tile-sub" data-i18n="qa_tax_s">অনলাইন রসিদ · ১০% রিবেট</span>
+          </button>
+
+          <a href="services.html#trade" class="quick-action-tile">
+            <span class="qa-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </span>
+            <span class="qa-tile-title" data-i18n="qa_trade_t">ট্রেড লাইসেন্স</span>
+            <span class="qa-tile-sub" data-i18n="qa_trade_s">নতুন ও নবায়ন · ৩–৫ দিন</span>
+          </a>
+
+          <a href="services.html#birth" class="quick-action-tile">
+            <span class="qa-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg>
+            </span>
+            <span class="qa-tile-title" data-i18n="qa_birth_t">জন্ম ও মৃত্যু নিবন্ধন</span>
+            <span class="qa-tile-sub" data-i18n="qa_birth_s">০–৪৫ দিন ফ্রি · BDRIS</span>
+          </a>
+
+          <button type="button" class="quick-action-tile" data-app-jump="wards" data-app-anchor="dncc-map">
+            <span class="qa-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="qa-tile-title" data-i18n="qa_ward_t">আমার অঞ্চল ও ওয়ার্ড</span>
+            <span class="qa-tile-sub" data-i18n="qa_ward_s">১০ অঞ্চল · ৫৪ ওয়ার্ড ম্যাপ</span>
+          </button>
+
+          <button type="button" class="quick-action-tile" data-app-jump="track">
+            <span class="qa-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.9 3.4 9.4 8 10.5 4.6-1.1 8-5.6 8-10.5V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="qa-tile-title" data-i18n="qa_grs_t">অভিযোগ ও ১৬১০৬</span>
+            <span class="qa-tile-sub" data-i18n="qa_grs_s">রাস্তা, বর্জ্য ও প্রাণী কল্যাণ</span>
+          </button>
         </div>
 
         <!-- Live Indexed Stats -->
@@ -544,10 +622,40 @@
       </section>
 
       <!-- ================================================================
-           TAB 2: ADMIN MAP (196.22 SQ KM), WARD RESOLVER, DSCC GUARD & FACILITIES
+           TAB 2: ROAD CONSTRUCTION, ADMIN MAP (196.22 SQ KM), WARD RESOLVER & FACILITIES
            ================================================================ -->
-      <section class="app-view" data-app-view="wards" aria-label="Administrative Map, Wards, DSCC Guard and Facilities">
-        <div class="card-panel">
+      <section class="app-view" data-app-view="wards" aria-label="Road Construction, Administrative Map, Wards, DSCC Guard and Facilities">
+        <div id="road-works" class="card-panel rw-section-panel">
+          <div class="rw-header">
+            <div>
+              <div class="rw-kicker">
+                <span class="rw-live-pulse" aria-hidden="true"></span>
+                <span data-i18n="rw_kicker">লাইভ ট্রাফিক ও সড়ক খনন সতর্কতা · ডিএনসিসি প্রকৌশল বিভাগ</span>
+              </div>
+              <h2 class="rw-title" data-i18n="rw_title">চলমান সড়ক নির্মাণ ও বিকল্প পথ নির্দেশিকা</h2>
+              <p class="rw-subtitle" data-i18n="rw_subtitle">যে সড়কগুলোতে বর্তমানে নির্মাণ, সংস্কার বা ইউটিলিটি খনন কাজ চলছে তা আগেভাগে দেখুন এবং যানজট এড়াতে প্রস্তাবিত বিকল্প পথ ব্যবহার করুন।</p>
+            </div>
+            <div class="rw-view-switch" role="group" aria-label="Switch road list view">
+              <button type="button" class="rw-view-btn active" data-rw-view="compact" aria-pressed="true" data-i18n="rw_view_compact">সংক্ষিপ্ত তালিকা</button>
+              <button type="button" class="rw-view-btn" data-rw-view="cards" aria-pressed="false" data-i18n="rw_view_cards">বিস্তারিত কার্ড</button>
+            </div>
+          </div>
+          <div id="road-works-kpis" class="rw-kpi-strip" role="group" aria-label="Filter road construction by severity"></div>
+          <div class="rw-filter-row">
+            <div>
+              <label for="rw-search-input" class="sr-only">Search roads under construction</label>
+              <input id="rw-search-input" class="form-input" type="search" data-i18n-placeholder="rw_search_placeholder" placeholder="সড়ক, এলাকা, ওয়ার্ড বা বিকল্প পথ খুঁজুন..." />
+            </div>
+            <div>
+              <label for="rw-zone-select" class="sr-only">Filter by DNCC Zone</label>
+              <select id="rw-zone-select" class="form-select"></select>
+            </div>
+          </div>
+          <div id="road-works-list" class="rw-compact-list" aria-live="polite"></div>
+          <div id="rw-expand-host" class="rw-expand-bar"></div>
+        </div>
+
+        <div id="dncc-map" class="card-panel">
           <div class="map-bar-header">
             <span data-i18n="map_section_title">অফিসের অবস্থান ও ডিএনসিসি প্রশাসনিক মানচিত্র</span>
             <span style="font-size:0.8rem">196.22 Sq Km · 10 Zones · 54 Wards</span>
@@ -698,7 +806,7 @@
           </form>
           <div class="quick-chips" style="margin-top:10px">
             <button type="button" class="chip-btn" data-track-sample="DNCC-2026-84921">DNCC-2026-84921 (Tax)</button>
-            <button type="button" class="chip-btn" data-track-sample="DNCC-AW-2026-48120">DNCC-AW-2026-48120 (Animal Welfare)</button>
+            <button type="button" class="chip-btn" data-track-sample="DNCC-AW-2026-48120">DNCC-AW-2026-48120 (Stray Animal Abused Complaint Box)</button>
           </div>
           <div id="tracker-output" class="tracker-result" aria-live="polite"></div>
         </div>

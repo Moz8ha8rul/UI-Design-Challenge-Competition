@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>ঢাকা উত্তর সিটি কর্পোরেশন (DNCC) — ডিজিটাল নাগরিক পোর্টাল</title>
-  <meta name="description" content="Dhaka North City Corporation (DNCC) redesigned civic portal — WCAG 2.1 AA accessible bilingual citizen services, 8-department directory, official administrative map (196.22 Sq Km, 10 Zones, 54 Wards), and unified Banglish/voice search." />
+  <meta name="description" content="Dhaka North City Corporation (DNCC) redesigned civic portal — WCAG 2.1 AA accessible bilingual citizen services, live road construction & detour tracker, administrative map (196.22 Sq Km, 10 Zones, 54 Wards), and unified search." />
   <meta name="theme-color" content="#006a4e" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
@@ -16,45 +16,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="fluent-page has-mobile-bar">
   <a href="#main-content" class="skip-link" data-i18n="skip_to_content">মূল অংশে যান</a>
   <div id="reading-guide" aria-hidden="true"></div>
 
   <!-- ======================================================================
-       SECTION 01: Utility & Accessibility Bar + Header + Green Portal Nav
+       UNIFIED SINGLE-BAR STICKY HEADER (Clean 5-Link Nav + Aa Popover)
        ====================================================================== -->
-  <div class="site-header-wrap">
-    <div class="utility-bar" role="region" aria-label="Accessibility and language toolbar">
-      <div class="container utility-inner">
-        <div class="utility-left">
-          <a href="https://bangladesh.gov.bd" target="_blank" rel="noopener noreferrer" class="portal-badge">
-            <span class="portal-dot" aria-hidden="true"></span>
-            <span data-i18n="portal_name">বাংলাদেশ জাতীয় তথ্য বাতায়ন</span>
-          </a>
-          <a href="app.html" class="utility-skip-inline" style="font-weight:700;color:#fef08a">📱 Citizen App &amp; QA Lab</a>
-          <a href="#main-content" class="utility-skip-inline" data-i18n="skip_to_content">মূল অংশে যান</a>
-        </div>
-
-        <div class="utility-controls">
-          <div class="a11y-group" role="group" aria-label="Font size controls">
-            <button type="button" id="btn-font-dec" class="a11y-btn" title="Decrease font size">A-</button>
-            <button type="button" id="btn-font-reset" class="a11y-btn" title="Reset font size">A</button>
-            <button type="button" id="btn-font-inc" class="a11y-btn" title="Increase font size">A+</button>
-          </div>
-          <div class="a11y-group">
-            <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
-            <button type="button" id="btn-guide" class="a11y-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
-          </div>
-          <div class="lang-switch" role="group" aria-label="Language toggle">
-            <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
-            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <header class="main-nav-bar">
-      <div class="container nav-inner" style="min-height:68px">
+  <div class="site-header-wrap fluent-header">
+    <header class="main-nav-bar" style="border-bottom:none">
+      <div class="container nav-inner">
         <a href="index.html" class="brand-lockup">
           <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
             <circle cx="22" cy="22" r="21" fill="#006A4E" stroke="#A7F3D0" stroke-width="2" />
@@ -68,16 +39,56 @@
           </span>
         </a>
 
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#road-works" class="nav-link" data-i18n="top_nav_roads">সড়ক নির্মাণ</a>
+          <a href="services.html" class="nav-link" data-i18n="nav_services">সেবাসমূহ</a>
+          <a href="#notices" class="nav-link" data-i18n="nav_notices">নোটিশ ও দরপত্র</a>
+          <a href="#dncc-map" class="nav-link" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</a>
+          <a href="#governance" class="nav-link" data-i18n="nav_governance">প্রশাসন</a>
+        </nav>
+
         <div class="header-actions">
           <button type="button" class="header-search-btn" data-open-global-search aria-label="Search all Dhaka civic data" data-i18n-title="search_header_btn" title="সকল তথ্য খুঁজুন">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" stroke-linecap="round" />
             </svg>
             <kbd class="kbd-hint">Ctrl K</kbd>
           </button>
+
+          <!-- Compact Aa Accessibility Menu Popover -->
+          <div class="a11y-menu-wrap">
+            <button type="button" id="btn-a11y-menu" class="a11y-trigger-btn" aria-expanded="false" aria-controls="a11y-popover" aria-label="Accessibility controls" title="Text size & high contrast">
+              <span>Aa</span>
+            </button>
+            <div id="a11y-popover" class="a11y-popover" role="region" aria-label="Accessibility controls">
+              <div class="a11y-pop-section">
+                <span class="a11y-pop-label" data-i18n="a11y_font_size">ফন্টের আকার</span>
+                <div class="a11y-pop-row" role="group" aria-label="Font size controls">
+                  <button type="button" id="btn-font-dec" class="a11y-pop-btn" title="Decrease font size">A-</button>
+                  <button type="button" id="btn-font-reset" class="a11y-pop-btn" title="Reset font size">A</button>
+                  <button type="button" id="btn-font-inc" class="a11y-pop-btn" title="Increase font size">A+</button>
+                </div>
+              </div>
+              <div class="a11y-pop-section">
+                <span class="a11y-pop-label" data-i18n="a11y_display">প্রদর্শন ও পঠন সহায়তা</span>
+                <div class="a11y-pop-row">
+                  <button type="button" id="btn-contrast" class="a11y-pop-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
+                  <button type="button" id="btn-guide" class="a11y-pop-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fluent-lang-switch" role="group" aria-label="Language toggle">
+            <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
+
           <a href="tel:16106" class="hotline-pill" aria-label="DNCC Hotline 16106">
-            <span aria-hidden="true">☎</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
             <span data-i18n="hotline_short">১৬১০৬</span>
           </a>
           <a href="login.html" class="btn btn-primary btn-sm header-login-desktop" data-i18n="citizen_login">নাগরিক লগইন</a>
@@ -85,30 +96,14 @@
         </div>
       </div>
 
-      <!-- Official Emerald Green Portal Menu Strip (Matches Official DNCC Portal) -->
-      <nav class="portal-green-nav" aria-label="Official DNCC portal navigation">
-        <div class="container portal-green-nav-inner">
-          <div class="portal-green-links">
-            <a href="index.html" class="portal-green-link active">🏠 <span data-i18n="top_nav_home">হোম</span></a>
-            <a href="#directory" class="portal-green-link"><span data-i18n="top_nav_about">আমাদের সম্পর্কে</span> ▾</a>
-            <a href="#directory" class="portal-green-link"><span data-i18n="top_nav_categories">বিষয়সমূহ</span> ▾</a>
-            <a href="#dncc-map" class="portal-green-link"><span data-i18n="top_nav_ward">অঞ্চল ও ওয়ার্ড</span> ▾</a>
-            <a href="services.html" class="portal-green-link"><span data-i18n="top_nav_services">সেবাসমূহ</span> ▾</a>
-            <a href="#directory" class="portal-green-link"><span data-i18n="top_nav_laws">আইন ও বিধিমালা</span> ▾</a>
-            <a href="services.html#tax" class="portal-green-link"><span data-i18n="top_nav_form">ফরম</span> ▾</a>
-          </div>
-          <a href="app.html" class="portal-more-pill">☰ <span data-i18n="top_nav_more">আরও</span> · App</a>
-        </div>
-      </nav>
-
       <div id="mobile-drawer" class="mobile-drawer">
         <div class="mobile-drawer-links">
           <a href="index.html" class="nav-link active" data-i18n="top_nav_home">হোম</a>
-          <a href="#notices" class="nav-link" data-i18n="nav_notices">নোটিশ ও দরপত্র</a>
-          <a href="#directory" class="nav-link" data-i18n="top_nav_about">আমাদের সম্পর্কে</a>
+          <a href="#road-works" class="nav-link" data-i18n="top_nav_roads">সড়ক নির্মাণ</a>
           <a href="services.html" class="nav-link" data-i18n="nav_services">সেবাসমূহ</a>
+          <a href="#notices" class="nav-link" data-i18n="nav_notices">নোটিশ ও দরপত্র</a>
           <a href="#dncc-map" class="nav-link" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</a>
-          <a href="app.html" class="nav-link">📱 Citizen App &amp; QA Lab</a>
+          <a href="#governance" class="nav-link" data-i18n="nav_governance">প্রশাসন</a>
         </div>
         <a href="login.html" class="btn btn-primary" style="width:100%" data-i18n="citizen_login">নাগরিক লগইন</a>
       </div>
@@ -117,13 +112,13 @@
 
   <main id="main-content">
     <!-- ====================================================================
-         SECTION 02: Citizen-First Hero, Smart Unified Search & Live Telemetry
+         HERO: Instant Search, My Area Personalization & Live Status
          ==================================================================== -->
-    <section class="hero-section" aria-labelledby="hero-heading">
+    <section class="hero-section fluent-hero" aria-labelledby="hero-heading">
       <div class="hero-pattern" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div>
-          <div class="hero-eyebrow" data-i18n="hero_eyebrow">ডিজিটাল নাগরিক পোর্টাল · ১৯৬.২২ বর্গ কি.মি. · ১০টি অঞ্চল · ৫৪টি ওয়ার্ড</div>
+          <div class="hero-eyebrow" data-i18n="hero_eyebrow">ডিজিটাল নাগরিক পোর্টাল · ১০টি অঞ্চল · ৫৪টি ওয়ার্ড</div>
           <h1 id="hero-heading" class="hero-title" data-i18n="hero_title">ঢাকা উত্তরের সকল নাগরিক সেবা, এখন এক জায়গায়</h1>
           <p class="hero-subtitle" data-i18n="hero_sub">হোল্ডিং ট্যাক্স পরিশোধ, ট্রেড লাইসেন্স নবায়ন, জন্ম নিবন্ধন ও জরুরি অভিযোগ দাখিল করুন দ্রুত, নিরাপদে এবং স্বচ্ছভাবে।</p>
 
@@ -155,10 +150,18 @@
             <button type="button" class="chip-btn" data-chip-query data-i18n="chip_tax">হোল্ডিং ট্যাক্স</button>
             <button type="button" class="chip-btn" data-chip-query data-i18n="chip_trade">ট্রেড লাইসেন্স</button>
             <button type="button" class="chip-btn" data-chip-query data-i18n="chip_birth">জন্ম নিবন্ধন</button>
-            <button type="button" class="chip-btn" data-chip-query data-i18n="chip_dengue">ডেঙ্গু ও মশক নিধন</button>
-            <button type="button" class="chip-btn" data-chip-query data-i18n="chip_graveyard">স্মার্ট কবরস্থান</button>
-            <button type="button" class="chip-btn" data-chip-query data-i18n="chip_grs">অভিযোগ (GRS)</button>
-            <button type="button" class="chip-btn" data-open-animal-modal data-i18n="chip_animal">পথপ্রাণী নির্যাতন অভিযোগ</button>
+            <a href="#road-works" class="chip-btn" data-i18n="chip_roads">🚧 সড়ক নির্মাণ ও বিকল্প পথ</a>
+            <button type="button" class="chip-btn" data-open-animal-modal data-i18n="chip_animal">পথপ্রাণী নির্যাতন অভিযোগ বক্স</button>
+          </div>
+
+          <!-- Personalize My Area Selector -->
+          <div class="my-area-bar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <label for="my-area-select" data-i18n="my_area_label">আমার এলাকা:</label>
+            <select id="my-area-select" class="my-area-select"></select>
           </div>
         </div>
 
@@ -171,6 +174,14 @@
             <span data-i18n="live_badge">লাইভ · ২৮ ডিসে ২০২৬</span>
           </div>
 
+          <a href="#road-works" class="telemetry-card">
+            <div>
+              <div class="telemetry-label" data-i18n="metric_road_label">চলমান সড়ক নির্মাণ সতর্কতা</div>
+              <div class="telemetry-val" data-i18n="metric_road_val">৭টি সড়কে কাজ চলমান · বিকল্প পথ দেখুন</div>
+            </div>
+            <span class="telemetry-badge red" data-i18n="metric_road_tag">এড়িয়ে চলুন</span>
+          </a>
+
           <a href="#notices" class="telemetry-card">
             <div>
               <div class="telemetry-label" data-i18n="metric_waste_label">দৈনিক বর্জ্য অপসারণ</div>
@@ -179,181 +190,264 @@
             <span class="telemetry-badge green" data-i18n="metric_waste_tag">সক্রিয়</span>
           </a>
 
-          <a href="#campaign-bar" class="telemetry-card">
-            <div>
-              <div class="telemetry-label" data-i18n="metric_vit_label">ভিটামিন ‘এ’ প্লাস ক্যাম্পেইন</div>
-              <div class="telemetry-val" data-i18n="metric_vit_val">ওয়ার্ডভিত্তিক কেন্দ্রসমূহ</div>
-            </div>
-            <span class="telemetry-badge amber" data-i18n="metric_vit_tag">চলমান</span>
-          </a>
-
           <a href="#dncc-map" class="telemetry-card">
             <div>
               <div class="telemetry-label" data-i18n="metric_air_label">ডিএনসিসি প্রশাসনিক মানচিত্র</div>
               <div class="telemetry-val">196.22 Sq Km · 10 Zones</div>
             </div>
-            <span class="telemetry-badge red">54 Wards</span>
+            <span class="telemetry-badge amber">54 Wards</span>
           </a>
         </aside>
       </div>
     </section>
 
     <!-- ====================================================================
-         OFFICIAL 2-COLUMN DNCC PORTAL BODY (Matches All 8 Official Screenshots)
+         1-TAP QUICK CITIZEN TASKS (Monochrome SVG Icons · Zero Clutter)
+         ==================================================================== -->
+    <div class="container quick-actions-wrap" aria-label="Quick citizen actions">
+      <div class="quick-actions-grid">
+        <a href="#road-works" class="quick-action-tile urgent-tile">
+          <span class="qa-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <span class="qa-tile-title" data-i18n="qa_roads_t">সড়ক নির্মাণ ও বিকল্প পথ</span>
+          <span class="qa-tile-sub" data-i18n="qa_roads_s">৭টি সড়কে কাজ · যানজট এড়ান</span>
+        </a>
+
+        <a href="services.html#tax" class="quick-action-tile">
+          <span class="qa-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
+          </span>
+          <span class="qa-tile-title" data-i18n="qa_tax_t">হোল্ডিং ট্যাক্স পরিশোধ</span>
+          <span class="qa-tile-sub" data-i18n="qa_tax_s">অনলাইন রসিদ · ১০% রিবেট</span>
+        </a>
+
+        <a href="services.html#trade" class="quick-action-tile">
+          <span class="qa-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </span>
+          <span class="qa-tile-title" data-i18n="qa_trade_t">ট্রেড লাইসেন্স</span>
+          <span class="qa-tile-sub" data-i18n="qa_trade_s">নতুন ও নবায়ন · ৩–৫ দিন</span>
+        </a>
+
+        <a href="services.html#birth" class="quick-action-tile">
+          <span class="qa-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg>
+          </span>
+          <span class="qa-tile-title" data-i18n="qa_birth_t">জন্ম ও মৃত্যু নিবন্ধন</span>
+          <span class="qa-tile-sub" data-i18n="qa_birth_s">০–৪৫ দিন ফ্রি · BDRIS</span>
+        </a>
+
+        <a href="#dncc-map" class="quick-action-tile">
+          <span class="qa-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="qa-tile-title" data-i18n="qa_ward_t">আমার অঞ্চল ও ওয়ার্ড</span>
+          <span class="qa-tile-sub" data-i18n="qa_ward_s">১০ অঞ্চল · ৫৪ ওয়ার্ড ম্যাপ</span>
+        </a>
+
+        <button type="button" class="quick-action-tile" data-open-animal-modal>
+          <span class="qa-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.9 3.4 9.4 8 10.5 4.6-1.1 8-5.6 8-10.5V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <span class="qa-tile-title" data-i18n="qa_grs_t">অভিযোগ ও ১৬১০৬</span>
+          <span class="qa-tile-sub" data-i18n="qa_grs_s">রাস্তা, বর্জ্য ও প্রাণী কল্যাণ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         CALM FULL-WIDTH CONTENT FLOW (No Heavy 12-Card Sidebar Clutter)
          ==================================================================== -->
     <section class="portal-shell-section">
-      <div class="container portal-layout">
-        <!-- LEFT MAIN CONTENT COLUMN -->
-        <div class="portal-main-col">
-          <!-- Campaign Announcement Strip (Image 8: ** Vitamin 'A' Plus Campaign) -->
-          <div id="campaign-bar" class="campaign-bar" role="status">
-            <span class="campaign-text" data-i18n="campaign_ticker">** ভিটামিন ‘এ’ প্লাস ক্যাম্পেইন — ঢাকা উত্তরের ৫৪টি ওয়ার্ডের সকল নির্ধারিত কেন্দ্রে চলমান · নাগরিক হটলাইন: ১৬১০৬</span>
-            <a href="services.html#other" class="btn btn-secondary btn-sm">কেন্দ্র দেখুন →</a>
+      <div class="container fluent-stack">
+
+        <!-- 1. LIVE ROAD CONSTRUCTION & DETOUR ADVISORY (Compact Scannable List + Card Toggle) -->
+        <section id="road-works" class="card-panel rw-section-panel" aria-labelledby="rw-heading">
+          <div class="rw-header">
+            <div>
+              <div class="rw-kicker">
+                <span class="rw-live-pulse" aria-hidden="true"></span>
+                <span data-i18n="rw_kicker">লাইভ ট্রাফিক ও সড়ক খনন সতর্কতা · ডিএনসিসি প্রকৌশল বিভাগ</span>
+              </div>
+              <h2 id="rw-heading" class="rw-title" data-i18n="rw_title">চলমান সড়ক নির্মাণ ও বিকল্প পথ নির্দেশিকা</h2>
+              <p class="rw-subtitle" data-i18n="rw_subtitle">যে সড়কগুলোতে বর্তমানে নির্মাণ, সংস্কার বা ইউটিলিটি খনন কাজ চলছে তা আগেভাগে দেখুন এবং যানজট এড়াতে প্রস্তাবিত বিকল্প পথ ব্যবহার করুন।</p>
+            </div>
+
+            <div class="rw-header-tools">
+              <div class="rw-view-switch" role="group" aria-label="Switch road list view">
+                <button type="button" class="rw-view-btn active" data-rw-view="compact" aria-pressed="true" data-i18n="rw_view_compact">সংক্ষিপ্ত তালিকা</button>
+                <button type="button" class="rw-view-btn" data-rw-view="cards" aria-pressed="false" data-i18n="rw_view_cards">বিস্তারিত কার্ড</button>
+              </div>
+              <a href="#dncc-map" class="btn btn-secondary btn-sm"><span data-i18n="top_nav_ward">অঞ্চল ও ওয়ার্ড</span> →</a>
+            </div>
           </div>
 
-          <!-- Official Notice Board + News Ticker (Images 8 & 7) -->
-          <section id="notices" class="card-panel" aria-labelledby="notices-heading">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-              <h2 id="notices-heading" style="margin:0;font-size:1.35rem;display:flex;align-items:center;gap:8px">
-                <span aria-hidden="true">📋</span>
-                <span data-i18n="sec_info_title">নোটিশ বোর্ড, দরপত্র ও আঞ্চলিক তথ্য</span>
-              </h2>
-              <a href="services.html" class="btn btn-primary btn-sm"><span data-i18n="btn_archive">সকল নোটিশ দেখুন</span> →</a>
+          <div id="road-works-kpis" class="rw-kpi-strip" role="group" aria-label="Filter road construction by severity"></div>
+
+          <div class="rw-filter-row">
+            <div>
+              <label for="rw-search-input" class="sr-only">Search roads under construction</label>
+              <input id="rw-search-input" class="form-input" type="search" data-i18n-placeholder="rw_search_placeholder" placeholder="সড়ক, এলাকা, ওয়ার্ড বা বিকল্প পথ খুঁজুন (যেমন: মিরপুর, বনানী, উত্তরা, রোকেয়া সরণি)..." />
             </div>
-
-            <div class="notice-search-row">
-              <label for="notice-search-input" class="sr-only">Filter notices and tenders</label>
-              <input id="notice-search-input" class="form-input" type="search" data-i18n-placeholder="notice_search_placeholder" placeholder="নোটিশ, ই-জিপি দরপত্র বা আদেশ খুঁজুন..." />
+            <div>
+              <label for="rw-zone-select" class="sr-only">Filter by DNCC Zone</label>
+              <select id="rw-zone-select" class="form-select"></select>
             </div>
+          </div>
 
-            <div class="tabs-bar" role="tablist" aria-label="Notice categories">
-              <button type="button" class="tab-btn active" role="tab" data-notice-tab="all" data-i18n="tab_all">সকল নোটিশ</button>
-              <button type="button" class="tab-btn" role="tab" data-notice-tab="order" data-i18n="tab_order">অফিস আদেশ</button>
-              <button type="button" class="tab-btn" role="tab" data-notice-tab="tender" data-i18n="tab_tender">দরপত্র ও ই-জিপি</button>
-              <button type="button" class="tab-btn" role="tab" data-notice-tab="news" data-i18n="tab_news">খবর ও কার্যক্রম</button>
+          <div id="road-works-list" class="rw-compact-list" aria-live="polite"></div>
+          <div id="rw-expand-host" class="rw-expand-bar"></div>
+
+          <div class="rw-footer-strip">
+            <span style="font-weight:600;color:var(--ink-700)" data-i18n="rw_report_prompt">অনুমতিবিহীন সড়ক খনন বা অনিরাপদ ব্যারিকেড দেখেছেন?</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="tel:16106" class="btn btn-crimson btn-sm" data-i18n="rw_report_btn">১৬১০৬-এ জানান</a>
+              <a href="services.html#other" class="btn btn-secondary btn-sm" data-i18n="rw_permit_btn">খনন অনুমতি ও অভিযোগ →</a>
             </div>
+          </div>
+        </section>
 
-            <div id="notice-list" class="notice-list"></div>
+        <!-- 2. CORE DIGITAL CITIZEN SERVICES (Spacious 3-Column Grid) -->
+        <section id="services" aria-labelledby="services-heading">
+          <div class="section-header" style="margin-bottom:16px">
+            <div>
+              <div class="section-kicker" data-i18n="sec_services_kicker">নাগরিক অগ্রাধিকার সেবা</div>
+              <h2 id="services-heading" class="section-title" data-i18n="sec_services_title">প্রধান নাগরিক সেবাসমূহ</h2>
+            </div>
+            <a href="services.html" class="btn btn-primary btn-sm"><span data-i18n="btn_all_services">ই-রেভিনিউ ও সকল সেবাসমূহ</span> →</a>
+          </div>
+          <div id="services-grid" class="fluent-services-grid"></div>
 
-            <!-- News Ticker Bar (Image 7) -->
-            <div class="news-ticker-bar">
-              <div class="news-ticker-left">
-                <span class="news-pill-tag" data-i18n="news_label">খবর</span>
-                <span data-i18n="news_ticker_text">ঢাকা উত্তর সিটি কর্পোরেশনের কার্যক্রমে গতিশীলতা আনয়নের লক্ষ্যে বিভাগীয় সমন্বয় সভার কার্যবিবরণী (২৬/১০/২০২৬)।</span>
+          <aside class="aw-feature-banner" aria-labelledby="aw-banner-heading">
+            <div class="aw-feature-main">
+              <div class="aw-feature-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="4" r="2" />
+                  <circle cx="18" cy="8" r="2" />
+                  <circle cx="20" cy="16" r="2" />
+                  <circle cx="5" cy="8" r="2" />
+                  <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />
+                </svg>
               </div>
-              <button type="button" id="btn-news-all" class="btn btn-primary btn-sm">All</button>
-            </div>
-          </section>
-
-          <!-- 8-Box Official Portal Directory Grid (Images 7, 6 & 5) -->
-          <section id="directory" aria-labelledby="dir-heading">
-            <div class="section-header" style="margin-bottom:16px">
               <div>
-                <div class="section-kicker" data-i18n="dir_section_kicker">অফিশিয়াল পোর্টাল ডিরেক্টরি · ৮টি মূল বিভাগ</div>
-                <h2 id="dir-heading" class="section-title" data-i18n="dir_section_title">সিটি কর্পোরেশন তথ্য, আইন, বাজেট ও সেবা ডিরেক্টরি</h2>
+                <div class="aw-feature-kicker" data-i18n="aw_banner_kicker">নির্ধারিত অভিযোগ বক্স · প্রাণী কল্যাণ আইন, ২০১৯</div>
+                <h3 id="aw-banner-heading" class="aw-feature-title" data-i18n="aw_banner_title">পথপ্রাণী নির্যাতন অভিযোগ বক্স</h3>
+                <p class="aw-feature-desc" data-i18n="aw_banner_desc">কেউ যদি পথকুকুর, পথবিড়াল বা যেকোনো সড়কের প্রাণীকে মারধর, আঘাত বা নির্যাতন করে—ধারণকৃত ভিডিও বা ছবিসহ সরাসরি ডিএনসিসি প্রাণী কল্যাণ সেলে গোপন ও নিরাপদ অভিযোগ দাখিল করুন।</p>
+                <div class="aw-feature-tags">
+                  <span class="status-pill status-alert" data-i18n="aw_tag_video">ভিডিও ও ছবি আপলোড</span>
+                  <span class="status-pill status-online" data-i18n="aw_tag_anon">পরিচয় গোপন রাখার সুবিধা</span>
+                  <span class="status-pill status-amber" data-i18n="aw_tag_sla">২–৬ ঘণ্টায় দ্রুত ব্যবস্থা</span>
+                </div>
               </div>
             </div>
+            <div class="aw-feature-actions">
+              <button type="button" id="btn-open-animal-modal" data-open-animal-modal class="btn btn-crimson" data-i18n="aw_btn_open">অভিযোগ বক্স খুলুন (ভিডিও আপলোড)</button>
+              <a href="services.html#animal-welfare" class="btn btn-secondary btn-sm"><span data-i18n="aw_btn_hub">নীতিমালা ও ট্র্যাকিং দেখুন</span> →</a>
+            </div>
+          </aside>
+        </section>
+
+        <!-- 3. INTERACTIVE DNCC ADMINISTRATIVE & ROAD WORKS MAP + ZONE FINDER -->
+        <section id="dncc-map" class="card-panel" aria-labelledby="map-heading">
+          <div class="map-bar-header">
+            <span id="map-heading" data-i18n="map_section_title">অফিসের অবস্থান ও ডিএনসিসি প্রশাসনিক মানচিত্র</span>
+            <span style="font-size:0.8rem;opacity:0.95">196.22 Sq Km · 10 Zones · 54 Wards · Scale 1:35,000</span>
+          </div>
+
+          <div id="nagar-bhaban-host"></div>
+          <div id="admin-map-host"></div>
+
+          <div id="zones" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border-subtle)">
+            <h3 style="margin:0 0 6px;font-size:1.1rem" data-i18n="zone_finder_title">আপনার অঞ্চল ও ওয়ার্ড খুঁজুন</h3>
+            <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-600)" data-i18n="zone_finder_desc">ঢাকা উত্তর সিটি কর্পোরেশনের ১০টি আঞ্চলিক কার্যালয় ও দায়িত্বপ্রাপ্ত কর্মকর্তার তথ্য।</p>
+            <div class="aw-form-row">
+              <div>
+                <label for="zone-area-input" class="form-label" data-i18n="zone_area_label">এলাকা বা ওয়ার্ডের নাম লিখুন (যেমন: বনানী, মিরপুর-১০, ওয়ার্ড ১৮, ধানমন্ডি)</label>
+                <input id="zone-area-input" class="form-input" type="search" data-i18n-placeholder="zone_area_placeholder" placeholder="এলাকার নাম লিখুন (বাংলা / English / Banglish)..." />
+              </div>
+              <div>
+                <label for="zone-select" class="form-label" data-i18n="zone_select_label">অঞ্চল নির্বাচন করুন (অঞ্চল ১ – ১০)</label>
+                <select id="zone-select" class="form-select"></select>
+              </div>
+            </div>
+            <div id="zone-result" class="zone-result-card" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 4. OFFICIAL NOTICE BOARD & TENDERS (Interactive PDF Preview) -->
+        <section id="notices" class="card-panel" aria-labelledby="notices-heading">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+              <div class="section-kicker" data-i18n="sec_info_kicker">তথ্য ও বিজ্ঞপ্তি</div>
+              <h2 id="notices-heading" style="margin:0;font-size:1.32rem" data-i18n="sec_info_title">নোটিশ বোর্ড, দরপত্র ও আঞ্চলিক তথ্য</h2>
+            </div>
+            <a href="services.html" class="btn btn-secondary btn-sm"><span data-i18n="btn_archive">সকল নোটিশ দেখুন</span> →</a>
+          </div>
+
+          <div class="notice-search-row">
+            <label for="notice-search-input" class="sr-only">Filter notices and tenders</label>
+            <input id="notice-search-input" class="form-input" type="search" data-i18n-placeholder="notice_search_placeholder" placeholder="নোটিশ, ই-জিপি দরপত্র বা আদেশ খুঁজুন..." />
+          </div>
+
+          <div class="tabs-bar" role="tablist" aria-label="Notice categories">
+            <button type="button" class="tab-btn active" role="tab" data-notice-tab="all" data-i18n="tab_all">সকল নোটিশ</button>
+            <button type="button" class="tab-btn" role="tab" data-notice-tab="order" data-i18n="tab_order">অফিস আদেশ</button>
+            <button type="button" class="tab-btn" role="tab" data-notice-tab="tender" data-i18n="tab_tender">দরপত্র ও ই-জিপি</button>
+            <button type="button" class="tab-btn" role="tab" data-notice-tab="news" data-i18n="tab_news">খবর ও কার্যক্রম</button>
+          </div>
+
+          <div id="notice-list" class="notice-list"></div>
+
+          <div class="news-ticker-bar">
+            <div class="news-ticker-left">
+              <span class="news-pill-tag" data-i18n="news_label">খবর</span>
+              <span data-i18n="news_ticker_text">ঢাকা উত্তর সিটি কর্পোরেশনের কার্যক্রমে গতিশীলতা আনয়নের লক্ষ্যে বিভাগীয় সমন্বয় সভার কার্যবিবরণী (২৬/১০/২০২৬)।</span>
+            </div>
+            <button type="button" id="btn-news-all" class="btn btn-primary btn-sm">All</button>
+          </div>
+        </section>
+
+        <!-- 5. ORGANIZED TABBED GOVERNANCE & OFFICIAL PORTAL DIRECTORY -->
+        <section id="governance" class="card-panel" aria-labelledby="gov-heading">
+          <div style="margin-bottom:14px">
+            <div class="section-kicker" data-i18n="sec_gov_kicker">সুশাসন ও জবাবদিহিতা</div>
+            <h2 id="gov-heading" style="margin:0;font-size:1.32rem" data-i18n="sec_gov_title">প্রশাসন, ডিরেক্টরি ও নাগরিক তথ্য</h2>
+          </div>
+
+          <div class="gov-tabs-bar" role="tablist" aria-label="Governance and directory tabs">
+            <button type="button" class="gov-tab-btn active" role="tab" aria-selected="true" data-gov-tab="leaders" data-i18n="gov_tab_leaders">নেতৃত্ব ও প্রশাসন</button>
+            <button type="button" class="gov-tab-btn" role="tab" aria-selected="false" data-gov-tab="directory" data-i18n="gov_tab_directory">৮-বিভাগ ডিরেক্টরি</button>
+            <button type="button" class="gov-tab-btn" role="tab" aria-selected="false" data-gov-tab="eservices" data-i18n="gov_tab_eservices">ই-সেবা ও জাতীয় সংগীত</button>
+            <button type="button" class="gov-tab-btn" role="tab" aria-selected="false" data-gov-tab="campaigns" data-i18n="gov_tab_campaigns">কার্যক্রম ও গ্যালারি</button>
+          </div>
+
+          <div class="gov-tab-pane active" data-gov-pane="leaders">
+            <div id="sidebar-leaders-host" class="gov-leaders-grid"></div>
+          </div>
+
+          <div id="directory" class="gov-tab-pane" data-gov-pane="directory">
             <div id="directory-grid" class="directory-grid"></div>
-            <div style="text-align:center;margin-top:16px">
-              <a href="services.html" class="btn btn-primary"><span data-i18n="btn_view_all_services">সকল সেবাসমূহ দেখুন</span> ▾</a>
+          </div>
+
+          <div class="gov-tab-pane" data-gov-pane="eservices">
+            <div id="sidebar-widgets-host" class="gov-widgets-grid"></div>
+          </div>
+
+          <div class="gov-tab-pane" data-gov-pane="campaigns">
+            <div class="gov-campaigns-grid">
+              <div id="victory-campaign"><div id="victory-campaign-host"></div></div>
+              <div id="gallery" class="card-panel" style="box-shadow:none"><div id="gallery-carousel-host"></div></div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <!-- Core Digital Citizen Services (6 Priority Cards) + Stray Animal Welfare Box -->
-          <section id="services" aria-labelledby="services-heading">
-            <div class="section-header" style="margin-bottom:16px">
-              <div>
-                <div class="section-kicker" data-i18n="sec_services_kicker">নাগরিক অগ্রাধিকার সেবা</div>
-                <h2 id="services-heading" class="section-title" data-i18n="sec_services_title">প্রধান নাগরিক সেবাসমূহ</h2>
-              </div>
-              <a href="services.html" class="btn btn-secondary btn-sm"><span data-i18n="btn_all_services">ই-রেভিনিউ ও সকল সেবাসমূহ</span> →</a>
-            </div>
-            <div id="services-grid" class="services-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
-
-            <aside class="aw-feature-banner" aria-labelledby="aw-banner-heading">
-              <div class="aw-feature-main">
-                <div class="aw-feature-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="4" r="2" />
-                    <circle cx="18" cy="8" r="2" />
-                    <circle cx="20" cy="16" r="2" />
-                    <circle cx="5" cy="8" r="2" />
-                    <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="aw-feature-kicker" data-i18n="aw_banner_kicker">নির্ধারিত অভিযোগ বক্স · প্রাণী কল্যাণ আইন, ২০১৯</div>
-                  <h3 id="aw-banner-heading" class="aw-feature-title" data-i18n="aw_banner_title">পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স (কুকুর, বিড়াল ও সড়কের প্রাণী)</h3>
-                  <p class="aw-feature-desc" data-i18n="aw_banner_desc">কেউ যদি পথকুকুর, পথবিড়াল বা যেকোনো সড়কের প্রাণীকে মারধর, আঘাত বা নির্যাতন করে—ধারণকৃত ভিডিও বা ছবিসহ সরাসরি ডিএনসিসি প্রাণী কল্যাণ সেলে গোপন ও নিরাপদ অভিযোগ দাখিল করুন।</p>
-                  <div class="aw-feature-tags">
-                    <span class="status-pill status-alert" data-i18n="aw_tag_video">ভিডিও ও ছবি আপলোড</span>
-                    <span class="status-pill status-online" data-i18n="aw_tag_anon">পরিচয় গোপন রাখার সুবিধা</span>
-                    <span class="status-pill status-amber" data-i18n="aw_tag_sla">২–৬ ঘণ্টায় দ্রুত ব্যবস্থা</span>
-                  </div>
-                </div>
-              </div>
-              <div class="aw-feature-actions">
-                <button type="button" id="btn-open-animal-modal" data-open-animal-modal class="btn btn-crimson" data-i18n="aw_btn_open">অভিযোগ বক্স খুলুন (ভিডিও আপলোড)</button>
-                <a href="services.html#animal-welfare" class="btn btn-secondary btn-sm"><span data-i18n="aw_btn_hub">নীতিমালা ও ট্র্যাকিং দেখুন</span> →</a>
-              </div>
-            </aside>
-          </section>
-
-          <!-- Victory Day 'Bangladesh Beyond 55' Campaign Section (Image 4) -->
-          <section id="victory-campaign" aria-label="Bangladesh Beyond 55 Campaign">
-            <div id="victory-campaign-host"></div>
-          </section>
-
-          <!-- Field Activities Photo Gallery Carousel (Image 3: Special Cleanliness Campaign Zone-1) -->
-          <section id="gallery" class="card-panel" aria-label="DNCC Field Activities Gallery">
-            <div id="gallery-carousel-host"></div>
-          </section>
-
-          <!-- Office Location (Nagar Bhaban) & Official Interactive DNCC Administrative Map (Images 3 & 2) -->
-          <section id="dncc-map" class="card-panel" aria-labelledby="map-heading">
-            <div class="map-bar-header">
-              <span id="map-heading" data-i18n="map_section_title">অফিসের অবস্থান ও ডিএনসিসি প্রশাসনিক মানচিত্র</span>
-              <span style="font-size:0.8rem;opacity:0.95">196.22 Sq Km · 10 Zones · 54 Wards · Scale 1:35,000</span>
-            </div>
-
-            <div id="nagar-bhaban-host"></div>
-
-            <!-- Interactive DNCC SVG Administrative Map + Official Zone-Wise Ward Table & Legend -->
-            <div id="admin-map-host"></div>
-
-            <!-- Interactive Neighborhood/Area & DSCC Resolver (Integrated right with the Map!) -->
-            <div id="zones" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border-subtle)">
-              <h3 style="margin:0 0 6px;font-size:1.1rem" data-i18n="zone_finder_title">আপনার অঞ্চল ও ওয়ার্ড খুঁজুন</h3>
-              <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-600)" data-i18n="zone_finder_desc">ঢাকা উত্তর সিটি কর্পোরেশনের ১০টি আঞ্চলিক কার্যালয় ও দায়িত্বপ্রাপ্ত কর্মকর্তার তথ্য।</p>
-              <div class="aw-form-row">
-                <div>
-                  <label for="zone-area-input" class="form-label" data-i18n="zone_area_label">এলাকা বা ওয়ার্ডের নাম লিখুন (যেমন: বনানী, মিরপুর-১০, ওয়ার্ড ১৮, ধানমন্ডি)</label>
-                  <input id="zone-area-input" class="form-input" type="search" data-i18n-placeholder="zone_area_placeholder" placeholder="এলাকার নাম লিখুন (বাংলা / English / Banglish)..." />
-                </div>
-                <div>
-                  <label for="zone-select" class="form-label" data-i18n="zone_select_label">অঞ্চল নির্বাচন করুন (অঞ্চল ১ – ১০)</label>
-                  <select id="zone-select" class="form-select"></select>
-                </div>
-              </div>
-              <div id="zone-result" class="zone-result-card" aria-live="polite"></div>
-            </div>
-          </section>
-        </div>
-
-        <!-- RIGHT AUTHORITATIVE SIDEBAR (Matches All 8 Official Screenshots) -->
-        <aside id="governance" class="portal-sidebar" aria-label="Leadership, e-Services, Innovation & Emergency Sidebar">
-          <!-- 1. Official Leadership Cards (Mr. Tarique Rahman, Dr. Abdul Moin Khan, Mr. Mir Shahe Alam MP, Administrator) -->
-          <div id="sidebar-leaders-host" style="display:flex;flex-direction:column;gap:16px"></div>
-
-          <!-- 2. Internal e-Services, Central e-Services, Important Links, Anthem, Social, Innovation, Investment, Emergency -->
-          <div id="sidebar-widgets-host" style="display:flex;flex-direction:column;gap:16px"></div>
-        </aside>
       </div>
     </section>
   </main>
 
   <!-- ======================================================================
-       SECTION 06: 24/7 Emergency Hotline Strip + Skyline Silhouette + Official Footer
+       24/7 EMERGENCY HOTLINE STRIP + CLEAN OFFICIAL FOOTER
        ====================================================================== -->
   <section class="emergency-strip" aria-labelledby="emergency-heading">
     <div class="container">
@@ -365,34 +459,6 @@
     </div>
   </section>
 
-  <!-- Dhaka City Skyline & Trees Silhouette Divider (Image 1) -->
-  <div class="skyline-divider" aria-hidden="true">
-    <svg class="skyline-svg" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="none">
-      <g fill="#6b7280">
-        <circle cx="90" cy="48" r="14" />
-        <circle cx="106" cy="52" r="10" />
-        <rect x="88" y="56" width="4" height="24" />
-        <rect x="104" y="58" width="4" height="22" />
-        <circle cx="135" cy="60" r="8" />
-        <rect x="134" y="64" width="3" height="16" />
-        <path d="M235 42l8 4-5 3 10 5-7 2" stroke="#6b7280" stroke-width="2" fill="none" />
-        <rect x="1090" y="42" width="14" height="38" />
-        <rect x="1110" y="28" width="22" height="52" />
-        <rect x="1138" y="14" width="36" height="66" />
-        <rect x="1146" y="22" width="4" height="50" fill="#f8fafc" />
-        <rect x="1156" y="22" width="4" height="50" fill="#f8fafc" />
-        <rect x="1166" y="22" width="4" height="50" fill="#f8fafc" />
-        <rect x="1180" y="34" width="26" height="46" />
-        <rect x="1212" y="46" width="18" height="34" />
-        <circle cx="1272" cy="50" r="12" />
-        <rect x="1270" y="56" width="4" height="24" />
-        <circle cx="1302" cy="58" r="9" />
-        <rect x="1301" y="63" width="3" height="17" />
-      </g>
-    </svg>
-  </div>
-
-  <!-- Official National Portal Footer Band (Image 1) -->
   <footer id="footer" class="gov-footer-band">
     <div class="container">
       <p class="gov-footer-disclaimer" data-i18n="footer_disclaimer">এই ওয়েবসাইটে প্রকাশিত সকল তথ্য সংশ্লিষ্ট দপ্তর কর্তৃক নিয়মিত হালনাগাদ করা হয়। তথ্যের নির্ভুলতা, স্বচ্ছতা ও নির্ভরযোগ্যতা নিশ্চিত করতে সংশ্লিষ্ট দপ্তর সর্বদা সচেষ্ট।</p>
@@ -400,11 +466,12 @@
       <div class="gov-footer-row">
         <div>
           <nav class="gov-footer-links" aria-label="Footer links">
-            <a href="#directory" data-i18n="footer_sitemap">সাইট ম্যাপ</a>
+            <a href="#road-works" data-i18n="top_nav_roads">সড়ক নির্মাণ</a>
+            <a href="#governance" data-i18n="footer_sitemap">সাইট ম্যাপ</a>
             <a href="#dncc-map" data-i18n="footer_contact">যোগাযোগ</a>
             <a href="services.html" data-i18n="footer_download">ডাউনলোড</a>
             <a href="services.html#animal-welfare" data-i18n="footer_complaints">অভিযোগ ও পরামর্শ</a>
-            <a href="app.html" style="color:var(--brand-700)">📱 Citizen App</a>
+            <a href="app.html" style="color:var(--brand-700)">Citizen App &amp; QA Lab</a>
             <a href="showcase.html">4-Screen Showcase</a>
           </nav>
           <p style="margin:10px 0 0;font-weight:600;color:#111827" data-i18n="footer_updated">সর্বশেষ হালনাগাদ: সোমবার, ২৮ ডিসেম্বর ২০২৬, সকাল ১১:২৭:১৭ · WCAG 2.1 AA</p>
@@ -424,7 +491,27 @@
     </div>
   </footer>
 
-  <!-- All 23 National Hotlines Modal (User-Triggered Only) -->
+  <!-- Thumb-Friendly Mobile Bottom Navigation Bar -->
+  <nav class="site-mobile-bar" aria-label="Mobile quick navigation">
+    <a href="index.html" class="site-mobile-link active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="mb_home">হোম</span>
+    </a>
+    <a href="#road-works" class="site-mobile-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span data-i18n="mb_roads">সড়ক</span>
+    </a>
+    <a href="services.html" class="site-mobile-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+      <span data-i18n="mb_services">সেবা</span>
+    </a>
+    <a href="tel:16106" class="site-mobile-link call-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span data-i18n="mb_call">১৬১০৬</span>
+    </a>
+  </nav>
+
+  <!-- All 23 National Hotlines Modal -->
   <div id="hotlines-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hotlines-modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -436,18 +523,18 @@
     </div>
   </div>
 
-  <!-- Stray / Street Animal Welfare Designated Complaint Box Modal (User-Triggered Only) -->
+  <!-- Stray / Street Animal Welfare Designated Complaint Box Modal -->
   <div id="animal-welfare-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aw-modal-title">
     <div class="modal-dialog modal-wide">
       <div class="modal-header">
-        <h3 id="aw-modal-title" style="margin:0" data-i18n="aw_modal_title">পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স</h3>
+        <h3 id="aw-modal-title" style="margin:0" data-i18n="aw_modal_title">পথপ্রাণী নির্যাতন অভিযোগ বক্স</h3>
         <button type="button" id="btn-close-animal-modal" class="modal-close" aria-label="Close">✕</button>
       </div>
       <div id="animal-welfare-modal-body"></div>
     </div>
   </div>
 
-  <!-- Official Leadership Details Modal (User-Triggered Only) -->
+  <!-- Official Leadership Details Modal -->
   <div id="leader-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leader-modal-title">
     <div class="modal-dialog" style="max-width:520px">
       <div class="modal-header">

@@ -50,6 +50,13 @@
     noticeQuery: "",
     slaQuery: "",
     zoneAreaQuery: "",
+    roadWorkSeverity: "all",
+    roadWorkZone: localStorage.getItem("dncc_my_area") || "all",
+    roadWorkQuery: "",
+    roadWorkView: "compact",
+    roadWorkExpanded: false,
+    myAreaZone: localStorage.getItem("dncc_my_area") || "all",
+    govTab: "leaders",
     innerCat: (window.location.hash || "#tax").replace("#", "") || "tax"
   };
 
@@ -131,7 +138,7 @@
     if (lang === "en") {
       return {
         kicker: "DNCC Veterinary & Animal Welfare Cell · Animal Welfare Act, 2019 (Sec. 6 & 7)",
-        title: "Stray / Street Animal Welfare — Designated Complaint Box",
+        title: "Stray Animal Abused Complaint Box",
         subtitle: "Report physical abuse, beating, hitting, poisoning, or cruelty against stray dogs, cats, or street animals with recorded video or photo evidence.",
         animalLabel: "Which street animal was affected?",
         animals: [
@@ -173,7 +180,7 @@
         submitBtn: "Submit Confidential Complaint & Upload Evidence →",
         errRequired: "Please enter the incident location and a short description of what happened.",
         receiptBadge: "Complaint Logged · Priority Queue",
-        receiptTitle: "Stray Animal Welfare Complaint Received",
+        receiptTitle: "Stray Animal Abused Complaint Received",
         receiptSub: "Your report and attached evidence have been securely routed to the DNCC Veterinary & Animal Welfare Cell.",
         receiptTrackLabel: "Official Tracking ID",
         copyBtn: "Copy ID",
@@ -186,14 +193,14 @@
         namedStatus: "Contact Provided for SMS Updates",
         trackNowBtn: "Track Live Status →",
         newReportBtn: "Submit Another Report",
-        recentTitle: "Your Recent Animal Welfare Reports (This Device)",
+        recentTitle: "Your Recent Stray Animal Abused Complaints (This Device)",
         trackShort: "Track",
         removeFile: "Remove file"
       };
     }
     return {
       kicker: "ডিএনসিসি ভেটেরিনারি ও প্রাণী কল্যাণ সেল · প্রাণী কল্যাণ আইন, ২০১৯ (ধারা ৬ ও ৭)",
-      title: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স",
+      title: "পথপ্রাণী নির্যাতন অভিযোগ বক্স",
       subtitle: "পথকুকুর, পথবিড়াল বা যেকোনো সড়কের প্রাণীকে মারধর, আঘাত, বিষপ্রয়োগ বা নির্যাতনের ধারণকৃত ভিডিও বা ছবিসহ নিরাপদে অভিযোগ দাখিল করুন।",
       animalLabel: "কোন পথপ্রাণী নির্যাতনের শিকার হয়েছে?",
       animals: [
@@ -235,7 +242,7 @@
       submitBtn: "নিরাপদে অভিযোগ ও ভিডিও জমা দিন →",
       errRequired: "অনুগ্রহ করে ঘটনাস্থলের ঠিকানা এবং ঘটনার সংক্ষিপ্ত বিবরণ লিখুন।",
       receiptBadge: "অভিযোগ নথিভুক্ত · অগ্রাধিকার তালিকা",
-      receiptTitle: "পথপ্রাণী কল্যাণ অভিযোগ সফলভাবে গৃহীত হয়েছে",
+      receiptTitle: "পথপ্রাণী নির্যাতন অভিযোগ সফলভাবে গৃহীত হয়েছে",
       receiptSub: "আপনার অভিযোগ ও সংযুক্ত প্রমাণাদি ডিএনসিসি ভেটেরিনারি ও প্রাণী কল্যাণ সেলে সুরক্ষিতভাবে পাঠানো হয়েছে।",
       receiptTrackLabel: "অফিশিয়াল ট্র্যাকিং নম্বর",
       copyBtn: "কপি করুন",
@@ -509,8 +516,8 @@
       id: "srv-animal-welfare-box",
       domain: "service",
       title: {
-        bn: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স (ভিডিও আপলোড)",
-        en: "Stray & Street Animal Welfare Complaint Box (Video Upload)"
+        bn: "পথপ্রাণী নির্যাতন অভিযোগ বক্স (ভিডিও আপলোড)",
+        en: "Stray Animal Abused Complaint Box (Video Upload)"
       },
       sub: {
         bn: "পথকুকুর, বিড়াল বা সড়কের প্রাণী মারধর/নির্যাতনের গোপন অভিযোগ ও ভিডিও প্রমাণ আপলোড (২–৬ ঘণ্টা)।",
@@ -520,7 +527,7 @@
       badgeClass: "status-alert",
       href: "services.html#animal-welfare",
       action: "open-animal",
-      keywords: "kukur biral dog cat stray animal abuse cruelty beating video upload কুকুর বিড়াল পথপ্রাণী নির্যাতন",
+      keywords: "kukur biral dog cat stray animal abuse abused complaint box cruelty beating video upload কুকুর বিড়াল পথপ্রাণী নির্যাতন অভিযোগ বক্স",
       boost: 12
     });
 
@@ -822,8 +829,94 @@
       });
     }
 
+    // 14. Active Road Construction & Detour Advisories
+    (DATA.roadWorks || []).forEach((rw) => {
+      const sevBadge = rw.severity === "closed"
+        ? { bn: "বন্ধ · এড়িয়ে চলুন", en: "Closed · Avoid", cls: "status-alert" }
+        : rw.severity === "partial"
+          ? { bn: "আংশিক বন্ধ · যানজট", en: "Lane Closure", cls: "status-amber" }
+          : { bn: "রাতের কাজ", en: "Night Work", cls: "status-info" };
+      pushItem({
+        id: rw.id,
+        domain: "roadwork",
+        roadWorkId: rw.id,
+        title: rw.road,
+        sub: {
+          bn: `${rw.delay.bn} · বিকল্প পথ: ${rw.detour.bn}`,
+          en: `${rw.delay.en} · Detour: ${rw.detour.en}`
+        },
+        badge: { bn: sevBadge.bn, en: sevBadge.en },
+        badgeClass: sevBadge.cls,
+        href: "index.html#road-works",
+        keywords: `${rw.keywords || ""} ${rw.corridor.bn} ${rw.corridor.en} ${rw.workType.bn} ${rw.workType.en} ${rw.wardBn} ${rw.wardEn} ${rw.agency.bn} ${rw.agency.en} road construction detour avoid traffic rasta sorok khonon nirman সড়ক নির্মাণ রাস্তা বন্ধ বিকল্প পথ`,
+        boost: rw.severity === "closed" ? 14 : 11
+      });
+    });
+
     cachedUnifiedIndex = items;
     return items;
+  }
+
+  function ensureNoticeModal() {
+    let modal = document.getElementById("notice-preview-modal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "notice-preview-modal";
+      modal.className = "modal-backdrop";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-labelledby", "notice-modal-title");
+      modal.innerHTML = `
+        <div class="modal-dialog" style="max-width:580px">
+          <div class="modal-header">
+            <h3 id="notice-modal-title" style="margin:0">Notice Preview</h3>
+            <button type="button" id="btn-close-notice-modal" class="modal-close" aria-label="Close">✕</button>
+          </div>
+          <div id="notice-modal-body"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      const closeBtn = modal.querySelector("#btn-close-notice-modal");
+      if (closeBtn) closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modal.classList.remove("open");
+      });
+    }
+    return modal;
+  }
+
+  function openNoticeModal(notice) {
+    if (!notice) return;
+    const modal = ensureNoticeModal();
+    const titleEl = modal.querySelector("#notice-modal-title");
+    const bodyEl = modal.querySelector("#notice-modal-body");
+    if (!titleEl || !bodyEl) return;
+    const lang = state.lang;
+    titleEl.textContent = lang === "bn" ? "অফিশিয়াল নোটিশ প্রিভিউ" : "Official Notice Preview";
+    bodyEl.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="status-pill ${escapeHtml(notice.tagClass)}">${escapeHtml(notice.tag[lang])}</span>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--ink-600)">${escapeHtml(notice.day[lang])} ${escapeHtml(notice.month[lang])}</span>
+      </div>
+      <h4 style="margin:0 0 10px;font-size:1.08rem;color:var(--ink-900);line-height:1.4">${escapeHtml(notice.title[lang])}</h4>
+      <div style="background:var(--surface-subtle);border:1px solid var(--border-subtle);border-radius:10px;padding:14px;font-size:0.88rem;color:var(--ink-700);margin-bottom:16px">
+        <strong style="display:block;color:var(--brand-900);margin-bottom:4px">${lang === "bn" ? "ঢাকা উত্তর সিটি কর্পোরেশন (নগর ভবন, গুলশান-২)" : "Dhaka North City Corporation (Nagar Bhaban, Gulshan-2)"}</strong>
+        ${lang === "bn"
+          ? "সংশ্লিষ্ট সকল নাগরিক, দপ্তর ও ঠিকাদারদের অবগতির জন্য এই বিজ্ঞপ্তি প্রকাশ করা হলো। বিস্তারিত তথ্য বা সত্যায়িত কপির জন্য সংশ্লিষ্ট আঞ্চলিক কার্যালয় অথবা ২৪/৭ হটলাইন ১৬১০৬-এ যোগাযোগ করুন।"
+          : "Published for the information of citizens, regional offices, and concerned departments. For certified copies or inquiries, contact your DNCC Regional Office or call the 24/7 hotline 16106."}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" data-notice-print>${lang === "bn" ? "প্রিন্ট / পিডিএফ সংরক্ষণ" : "Print / Save PDF"}</button>
+        <a href="services.html" class="btn btn-secondary btn-sm">${lang === "bn" ? "সংশ্লিষ্ট সেবা দেখুন →" : "Related Services →"}</a>
+        <a href="tel:16106" class="btn btn-secondary btn-sm">16106</a>
+      </div>
+    `;
+    const printBtn = bodyEl.querySelector("[data-notice-print]");
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
+    modal.classList.add("open");
   }
 
   function renderNotices() {
@@ -843,7 +936,7 @@
     if (!filtered.length) {
       list.innerHTML = `<div class="search-empty-box">${state.lang === "bn" ? "আপনার অনুসন্ধানে কোনো নোটিশ বা দরপত্র পাওয়া যায়নি। ফিল্টার পরিবর্তন করে দেখুন।" : "No matching notices or tenders found. Try clearing the filter or switching tabs."}</div>`;
     } else {
-      list.innerHTML = filtered.map((n) => `
+      list.innerHTML = filtered.map((n, idx) => `
         <article class="notice-row">
           <div class="notice-main">
             <div class="notice-date-box">
@@ -858,9 +951,16 @@
               </div>
             </div>
           </div>
-          <a href="#notices" class="pdf-pill" aria-label="Download PDF">PDF ↓</a>
+          <button type="button" class="pdf-pill" data-notice-preview="${idx}" aria-label="${state.lang === "bn" ? "নোটিশ প্রিভিউ ও পিডিএফ" : "Preview Notice PDF"}">PDF ↓</button>
         </article>
       `).join("");
+
+      list.querySelectorAll("[data-notice-preview]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-notice-preview"), 10);
+          if (filtered[idx]) openNoticeModal(filtered[idx]);
+        });
+      });
     }
 
     document.querySelectorAll("[data-notice-tab]").forEach((b) => {
@@ -1037,6 +1137,16 @@
         return;
       }
     }
+    if (item.roadWorkId) {
+      const rw = (DATA.roadWorks || []).find((r) => r.id === item.roadWorkId);
+      const rwSec = document.getElementById("road-works");
+      if (rw && rwSec) {
+        if (closeFn) closeFn();
+        rwSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        openRoadWorkModal(rw);
+        return;
+      }
+    }
     if (item.zoneId && document.getElementById("zone-select")) {
       if (closeFn) closeFn();
       state.zoneAreaQuery = "";
@@ -1082,6 +1192,7 @@
 
     const DOMAIN_LABELS = {
       all: { bn: "সকল", en: "All" },
+      roadwork: { bn: "সড়ক নির্মাণ", en: "Road Works" },
       service: { bn: "সেবা", en: "Services" },
       zone: { bn: "এলাকা ও ওয়ার্ড", en: "Wards & Zones" },
       hotline: { bn: "হটলাইন", en: "Hotlines" },
@@ -1106,8 +1217,8 @@
           return;
         }
         const quickSuggestions = lang === "bn"
-          ? ["বনানী", "মিরপুর-১০", "হোল্ডিং ট্যাক্স", "নামজারী", "ডেঙ্গু", "কুকুর নির্যাতন", "৯৯৯", "ধানমন্ডি", "DNCC-2026-84921"]
-          : ["Banani", "Mirpur-10", "jonmo nibondhon", "Holding Tax", "Dengue", "kukur", "999", "Dhanmondi", "DNCC-2026-84921"];
+          ? ["বনানী", "মিরপুর-১০", "হোল্ডিং ট্যাক্স", "নামজারী", "ডেঙ্গু", "পথপ্রাণী নির্যাতন অভিযোগ বক্স", "৯৯৯", "ধানমন্ডি", "DNCC-2026-84921"]
+          : ["Banani", "Mirpur-10", "jonmo nibondhon", "Holding Tax", "Dengue", "Stray Animal Abused Complaint Box", "999", "Dhanmondi", "DNCC-2026-84921"];
 
         panel.innerHTML = `
           <div class="search-empty-state">
@@ -1145,7 +1256,7 @@
       }
       scored.sort((a, b) => b.sc - a.sc);
 
-      const counts = { all: scored.length, service: 0, zone: 0, hotline: 0, facility: 0, notice: 0, charter: 0 };
+      const counts = { all: scored.length, roadwork: 0, service: 0, zone: 0, hotline: 0, facility: 0, notice: 0, charter: 0 };
       scored.forEach((s) => { counts[s.entry.domain] = (counts[s.entry.domain] || 0) + 1; });
 
       if (activeDomain !== "all" && !counts[activeDomain]) activeDomain = "all";
@@ -2500,14 +2611,26 @@
       { id: 5, fill: "#fed7aa", d: "M65,292 L172,296 L172,360 L82,358 Z", lx: 104, ly: 330 }
     ];
 
+    const rwPins = (DATA.roadWorks || []).map((rw) => {
+      const pinColor = rw.severity === "closed" ? "#dc2626" : rw.severity === "partial" ? "#d97706" : "#1d4ed8";
+      return `
+        <g class="map-rw-pin" data-map-rw="${escapeHtml(rw.id)}" tabindex="0" role="button" aria-label="${escapeHtml(rw.road[lang])}">
+          <title>${escapeHtml(rw.road[lang])} — ${escapeHtml(rw.delay[lang])}</title>
+          <circle cx="${rw.mx}" cy="${rw.my}" r="11" class="map-rw-ring" stroke="${pinColor}" />
+          <circle cx="${rw.mx}" cy="${rw.my}" r="6.5" fill="${pinColor}" stroke="#ffffff" stroke-width="1.8" />
+          <text x="${rw.mx}" y="${rw.my + 3}" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff" pointer-events="none">!</text>
+        </g>
+      `;
+    }).join("");
+
     mapHost.innerHTML = `
       <div class="admin-map-grid">
         <div class="dncc-map-frame">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-            <strong style="font-size:0.9rem;color:var(--brand-900)">${lang === "bn" ? "ঢাকা উত্তর সিটি কর্পোরেশন (প্রশাসনিক মানচিত্র)" : "Dhaka North City Corporation (Administrative Map)"}</strong>
-            <span style="font-size:0.74rem;color:var(--ink-600)">${lang === "bn" ? "যেকোনো অঞ্চলে ক্লিক করুন" : "Click any Zone to inspect"}</span>
+            <strong style="font-size:0.9rem;color:var(--brand-900)">${lang === "bn" ? "ঢাকা উত্তর সিটি কর্পোরেশন (প্রশাসনিক ও সড়ক নির্মাণ মানচিত্র)" : "Dhaka North City Corporation (Admin & Road Works Map)"}</strong>
+            <span style="font-size:0.74rem;color:var(--ink-600)">${lang === "bn" ? "অঞ্চল বা (!) সড়ক চিহ্নে ক্লিক করুন" : "Click a Zone or (!) Road Alert pin"}</span>
           </div>
-          <svg class="dncc-svg-map" viewBox="0 0 420 400" role="img" aria-label="Interactive DNCC Administrative Map Zones 1 to 10">
+          <svg class="dncc-svg-map" viewBox="0 0 420 400" role="img" aria-label="Interactive DNCC Administrative and Road Construction Map Zones 1 to 10">
             <rect x="0" y="0" width="420" height="400" rx="10" fill="#f0f9ff" />
             <text x="210" y="18" text-anchor="middle" class="map-border-label">▲ ${escapeHtml(am.borders.north[lang])}</text>
             <text x="12" y="205" class="map-border-label" transform="rotate(-90 12 205)" text-anchor="middle">${escapeHtml(am.borders.west[lang])}</text>
@@ -2517,6 +2640,7 @@
               <path d="${p.d}" fill="${p.fill}" class="map-zone-poly ${p.id === activeZoneId ? "active" : ""}" data-map-zone="${p.id}" tabindex="0" role="button" aria-label="Zone ${p.id}" />
               <text x="${p.lx}" y="${p.ly}" class="map-zone-label">Zone-${String(p.id).padStart(2, "0")}</text>
             `).join("")}
+            ${rwPins}
           </svg>
           <div style="font-size:0.75rem;color:var(--ink-600);margin-top:8px">
             <strong>${lang === "bn" ? "বাস্তবায়নে:" : "Implemented by:"}</strong> ${escapeHtml(am.implementedBy[lang])} · <strong>Scale:</strong> ${escapeHtml(am.scale)}
@@ -2555,10 +2679,24 @@
           <div style="margin-top:10px;font-size:0.74rem;color:var(--ink-600)">
             <strong>${lang === "bn" ? "মানচিত্র নির্দেশিকা (Legend):" : "Map Legend:"}</strong>
             ${am.legend.map((lg) => `<div style="display:flex;align-items:center;gap:6px;margin-top:3px"><span style="width:10px;height:10px;border-radius:2px;background:${lg.color};display:inline-block;flex-shrink:0"></span><span>${escapeHtml(lg[lang])}</span></div>`).join("")}
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px"><span style="width:10px;height:10px;border-radius:50%;background:#dc2626;display:inline-block;flex-shrink:0"></span><span><strong>(!) ${lang === "bn" ? "চলমান সড়ক নির্মাণ (ক্লিক করে বিকল্প পথ দেখুন)" : "Active Road Construction (Click for Detour)"}</strong></span></div>
           </div>
         </div>
       </div>
     `;
+
+    mapHost.querySelectorAll("[data-map-rw]").forEach((pin) => {
+      const openPin = (e) => {
+        if (e) e.stopPropagation();
+        const rwId = pin.getAttribute("data-map-rw");
+        const rw = (DATA.roadWorks || []).find((r) => r.id === rwId);
+        if (rw) openRoadWorkModal(rw);
+      };
+      pin.addEventListener("click", openPin);
+      pin.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPin(e); }
+      });
+    });
 
     mapHost.querySelectorAll("[data-map-zone]").forEach((el) => {
       const selectZone = () => {
@@ -2580,6 +2718,419 @@
     });
   }
 
+  function ensureRoadWorkModal() {
+    let modal = document.getElementById("roadwork-detail-modal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "roadwork-detail-modal";
+      modal.className = "modal-backdrop";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-labelledby", "rw-modal-title");
+      modal.innerHTML = `
+        <div class="modal-dialog modal-wide" style="max-width:640px">
+          <div class="modal-header">
+            <h3 id="rw-modal-title" style="margin:0">${escapeHtml(t("rw_modal_title"))}</h3>
+            <button type="button" id="btn-close-rw-modal" class="modal-close" aria-label="Close">✕</button>
+          </div>
+          <div id="rw-modal-body"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      const closeBtn = modal.querySelector("#btn-close-rw-modal");
+      if (closeBtn) closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modal.classList.remove("open");
+      });
+    }
+    return modal;
+  }
+
+  function openRoadWorkModal(rw) {
+    if (!rw) return;
+    const modal = ensureRoadWorkModal();
+    const titleEl = modal.querySelector("#rw-modal-title");
+    const bodyEl = modal.querySelector("#rw-modal-body");
+    if (!titleEl || !bodyEl) return;
+    const lang = state.lang;
+    const zone = DATA.zones.find((z) => z.id === rw.zoneId) || DATA.zones[0];
+    const sevLabel = rw.severity === "closed"
+      ? (lang === "bn" ? "🔴 সম্পূর্ণ বন্ধ · এড়িয়ে চলুন" : "🔴 Full Closure · Avoid Route")
+      : rw.severity === "partial"
+        ? (lang === "bn" ? "🟠 আংশিক লেন বন্ধ · তীব্র যানজট" : "🟠 Partial Lane Closure · Heavy Delay")
+        : (lang === "bn" ? "🔵 রাতের কাজ (১১টা–৫টা · দিনে খোলা)" : "🔵 Night Work Only (11 PM–5 AM · Open Daytime)");
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rw.road.en + " Dhaka Bangladesh")}`;
+    const safeTel = `tel:${String(rw.contactPhone || "16106").replace(/[^0-9+]/g, "")}`;
+    const steps = (rw.detourSteps && rw.detourSteps[lang]) || [];
+
+    titleEl.textContent = lang === "bn" ? "সড়ক নির্মাণ ও বিকল্প পথের বিস্তারিত" : "Road Construction & Detour Advisory";
+    bodyEl.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="rw-sev-badge ${escapeHtml(rw.severity)}">${escapeHtml(sevLabel)}</span>
+        <span class="rw-delay-pill">⏱ ${escapeHtml(rw.delay[lang])}</span>
+      </div>
+      <h4 style="margin:0 0 4px;font-size:1.12rem;color:var(--ink-900)">${escapeHtml(rw.road[lang])}</h4>
+      <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-600)">${escapeHtml(rw.corridor[lang])} · ${escapeHtml(zone[lang])} (${escapeHtml(lang === "bn" ? rw.wardBn : rw.wardEn)})</p>
+
+      <div class="rw-detour-box" style="margin-bottom:12px">
+        <div class="rw-detour-label">↪ ${lang === "bn" ? "প্রস্তাবিত বিকল্প পথ (যানজট এড়াতে)" : "Recommended Detour (Avoid Congestion)"}</div>
+        <div><strong>${escapeHtml(rw.detour[lang])}</strong></div>
+        ${steps.length ? `<ol class="rw-modal-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : ""}
+      </div>
+
+      <div class="rw-modal-grid">
+        <div class="rw-modal-kv"><span>${lang === "bn" ? "কাজের ধরণ" : "Work Type"}</span><strong>${escapeHtml(rw.workType[lang])}</strong></div>
+        <div class="rw-modal-kv"><span>${lang === "bn" ? "বাস্তবায়নকারী সংস্থা" : "Agency"}</span><strong>${escapeHtml(rw.agency[lang])}</strong></div>
+        <div class="rw-modal-kv"><span>${lang === "bn" ? "কার্যকর সময়সূচি" : "Active Hours"}</span><strong>${escapeHtml(rw.hours[lang])}</strong></div>
+        <div class="rw-modal-kv"><span>${lang === "bn" ? "সময়কাল (শুরু – সম্ভাব্য সমাপ্তি)" : "Timeline (Start – Est. End)"}</span><strong>${escapeHtml(rw.startDate[lang])} → ${escapeHtml(rw.endDate[lang])}</strong></div>
+        <div class="rw-modal-kv"><span>${lang === "bn" ? "প্রভাবিত যানবাহন" : "Affected Traffic"}</span><strong>${escapeHtml(rw.affectedVehicles[lang])}</strong></div>
+        <div class="rw-modal-kv"><span>${lang === "bn" ? "অনুমতি / প্রজেক্ট রেফারেন্স" : "Permit / Work Ref"}</span><strong>${escapeHtml(rw.permitRef)}</strong></div>
+      </div>
+
+      <div class="rw-progress-wrap" style="margin-bottom:14px">
+        <div class="rw-progress-head">
+          <span>${lang === "bn" ? "নির্মাণ কাজের অগ্রগতি" : "Construction Progress"}</span>
+          <strong>${rw.progress}%</strong>
+        </div>
+        <div class="rw-progress-bar"><div class="rw-progress-fill" style="width:${Math.min(100, Math.max(0, rw.progress))}%"></div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="${escapeHtml(sanitizeHref(mapsUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">📍 ${lang === "bn" ? "গুগল ম্যাপে অবস্থান দেখুন ↗" : "View Segment on Google Maps ↗"}</a>
+        <a href="${escapeHtml(sanitizeHref(safeTel))}" class="btn btn-secondary btn-sm">☎ ${lang === "bn" ? "আঞ্চলিক প্রকৌশল অফিস" : "Zone Engineering Desk"} (${escapeHtml(rw.contactPhone)})</a>
+        <a href="tel:16106" class="btn btn-secondary btn-sm">☎ ${lang === "bn" ? "হটলাইন ১৬১০৬" : "Hotline 16106"}</a>
+      </div>
+    `;
+    modal.classList.add("open");
+  }
+
+  function renderRoadWorks(targetEl) {
+    const listEl = targetEl || document.getElementById("road-works-list");
+    const kpiEl = document.getElementById("road-works-kpis");
+    const zoneSel = document.getElementById("rw-zone-select");
+    const searchIn = document.getElementById("rw-search-input");
+    const expandHost = document.getElementById("rw-expand-host");
+    if (!listEl || !DATA.roadWorks) return;
+
+    const lang = state.lang;
+    const allItems = DATA.roadWorks;
+    const counts = {
+      all: allItems.length,
+      closed: allItems.filter((r) => r.severity === "closed").length,
+      partial: allItems.filter((r) => r.severity === "partial").length,
+      night: allItems.filter((r) => r.severity === "night").length
+    };
+
+    document.querySelectorAll("[data-rw-view]").forEach((btn) => {
+      const isAct = btn.getAttribute("data-rw-view") === state.roadWorkView;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", String(isAct));
+      if (!btn.dataset.rwViewBound) {
+        btn.dataset.rwViewBound = "1";
+        btn.addEventListener("click", () => {
+          state.roadWorkView = btn.getAttribute("data-rw-view");
+          renderRoadWorks(listEl);
+        });
+      }
+    });
+
+    if (kpiEl) {
+      const pills = [
+        { key: "all", cls: "sev-all", label: t("rw_filter_all"), count: counts.all },
+        { key: "closed", cls: "sev-closed", label: t("rw_filter_closed"), count: counts.closed },
+        { key: "partial", cls: "sev-partial", label: t("rw_filter_partial"), count: counts.partial },
+        { key: "night", cls: "sev-night", label: t("rw_filter_night"), count: counts.night }
+      ];
+      kpiEl.innerHTML = pills.map((p) => `
+        <button type="button" class="rw-kpi-btn ${p.cls} ${state.roadWorkSeverity === p.key ? "active" : ""}" data-rw-sev="${p.key}" aria-pressed="${state.roadWorkSeverity === p.key}">
+          <span class="rw-kpi-meta"><span class="rw-kpi-label">${escapeHtml(p.label)}</span></span>
+          <span class="rw-kpi-count">${p.count}</span>
+        </button>
+      `).join("");
+
+      kpiEl.querySelectorAll("[data-rw-sev]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.roadWorkSeverity = btn.getAttribute("data-rw-sev");
+          renderRoadWorks(listEl);
+        });
+      });
+    }
+
+    if (zoneSel) {
+      const prevVal = state.roadWorkZone || "all";
+      zoneSel.innerHTML = `<option value="all">${escapeHtml(t("rw_zone_all"))}</option>` +
+        DATA.zones.map((z) => {
+          const zCount = allItems.filter((r) => r.zoneId === z.id).length;
+          return `<option value="${z.id}">${escapeHtml(z[lang])}${zCount ? ` (${zCount})` : ""}</option>`;
+        }).join("");
+      zoneSel.value = prevVal;
+      if (!zoneSel.dataset.rwBound) {
+        zoneSel.dataset.rwBound = "1";
+        zoneSel.addEventListener("change", () => {
+          state.roadWorkZone = zoneSel.value;
+          renderRoadWorks(listEl);
+        });
+      }
+    }
+
+    if (searchIn && !searchIn.dataset.rwBound) {
+      searchIn.dataset.rwBound = "1";
+      searchIn.addEventListener("input", () => {
+        state.roadWorkQuery = searchIn.value;
+        renderRoadWorks(listEl);
+      });
+    }
+
+    const q = (state.roadWorkQuery || "").trim();
+    const tokenGroups = q ? getQueryTokenGroups(q) : [];
+
+    const filtered = allItems.filter((rw) => {
+      if (state.roadWorkSeverity !== "all" && rw.severity !== state.roadWorkSeverity) return false;
+      if (state.roadWorkZone !== "all" && String(rw.zoneId) !== String(state.roadWorkZone)) return false;
+      if (!q) return true;
+      const z = DATA.zones.find((item) => item.id === rw.zoneId);
+      const hay = normalizeSearchText(`${rw.road.bn} ${rw.road.en} ${rw.corridor.bn} ${rw.corridor.en} ${rw.detour.bn} ${rw.detour.en} ${rw.workType.bn} ${rw.workType.en} ${rw.agency.bn} ${rw.agency.en} ${rw.wardBn} ${rw.wardEn} ${z ? `${z.bn} ${z.en}` : ""} ${rw.keywords || ""}`);
+      return tokenGroups.every((grp) => grp.some((v) => hay.includes(v)));
+    });
+
+    const isFiltered = Boolean(q || state.roadWorkSeverity !== "all" || state.roadWorkZone !== "all");
+    const limit = (!isFiltered && !state.roadWorkExpanded && expandHost) ? 4 : filtered.length;
+    const visible = filtered.slice(0, limit);
+
+    if (expandHost) {
+      if (!isFiltered && filtered.length > 4) {
+        expandHost.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" data-rw-expand>${state.roadWorkExpanded ? escapeHtml(t("rw_show_less")) : `${escapeHtml(t("rw_show_all"))} (${filtered.length})`}</button>`;
+        const expBtn = expandHost.querySelector("[data-rw-expand]");
+        if (expBtn) {
+          expBtn.addEventListener("click", () => {
+            state.roadWorkExpanded = !state.roadWorkExpanded;
+            renderRoadWorks(listEl);
+          });
+        }
+      } else {
+        expandHost.innerHTML = "";
+      }
+    }
+
+    if (!filtered.length) {
+      listEl.className = "rw-compact-list";
+      listEl.innerHTML = `
+        <div class="search-empty-box">
+          <strong>${lang === "bn" ? "এই ফিল্টারে কোনো সড়ক নির্মাণ সতর্কতা পাওয়া যায়নি।" : "No active road construction alerts match your current filter."}</strong>
+          <p style="margin:6px 0 10px;font-size:0.84rem;color:var(--ink-600)">${lang === "bn" ? "এই অঞ্চলে বর্তমানে কোনো বড় সড়ক বন্ধ নেই—সকল সড়ক দেখতে ফিল্টার রিসেট করুন।" : "Good news — no major road closures reported for this selection. Reset filters to view all active corridors."}</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-rw-reset>${lang === "bn" ? "সকল সড়ক দেখুন" : "Show All Active Roads"}</button>
+        </div>
+      `;
+      const resetBtn = listEl.querySelector("[data-rw-reset]");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.roadWorkSeverity = "all";
+          state.roadWorkZone = "all";
+          state.roadWorkQuery = "";
+          if (searchIn) searchIn.value = "";
+          renderRoadWorks(listEl);
+        });
+      }
+      return;
+    }
+
+    const isCompact = state.roadWorkView === "compact" && Boolean(document.querySelector("[data-rw-view]"));
+    listEl.className = isCompact ? "rw-compact-list" : "rw-cards-grid";
+
+    if (isCompact) {
+      listEl.innerHTML = visible.map((rw) => {
+        const z = DATA.zones.find((item) => item.id === rw.zoneId) || DATA.zones[0];
+        const sevText = rw.severity === "closed"
+          ? (lang === "bn" ? "বন্ধ · এড়িয়ে চলুন" : "Closed · Avoid")
+          : rw.severity === "partial"
+            ? (lang === "bn" ? "আংশিক বন্ধ" : "Lane Closure")
+            : (lang === "bn" ? "রাতের কাজ" : "Night Work");
+        const roadHtml = q ? highlightText(rw.road[lang], q) : escapeHtml(rw.road[lang]);
+        const detourHtml = q ? highlightText(rw.detour[lang], q) : escapeHtml(rw.detour[lang]);
+
+        return `
+          <article class="rw-compact-row sev-${escapeHtml(rw.severity)}" data-rw-card="${escapeHtml(rw.id)}">
+            <div class="rw-compact-main">
+              <div class="rw-compact-meta">
+                <span class="rw-sev-badge ${escapeHtml(rw.severity)}">${escapeHtml(sevText)}</span>
+                <span class="rw-delay-pill">${escapeHtml(rw.delay[lang])}</span>
+                <span>${escapeHtml(z[lang])} (${escapeHtml(lang === "bn" ? rw.wardBn : rw.wardEn)})</span>
+              </div>
+              <div class="rw-compact-title">${roadHtml}</div>
+            </div>
+            <div class="rw-compact-detour">
+              <strong style="color:var(--brand-700)">↪ ${lang === "bn" ? "বিকল্প পথ:" : "Detour:"}</strong> ${detourHtml}
+            </div>
+            <div class="rw-compact-actions">
+              <button type="button" class="rw-action-btn primary" data-rw-detail="${escapeHtml(rw.id)}">${lang === "bn" ? "বিস্তারিত" : "Details"}</button>
+              <button type="button" class="rw-action-btn" data-rw-map="${rw.zoneId}">${lang === "bn" ? "ম্যাপ" : "Map"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    } else {
+      listEl.innerHTML = visible.map((rw) => {
+        const z = DATA.zones.find((item) => item.id === rw.zoneId) || DATA.zones[0];
+        const sevText = rw.severity === "closed"
+          ? (lang === "bn" ? "সম্পূর্ণ বন্ধ · এড়িয়ে চলুন" : "FULL CLOSURE · AVOID")
+          : rw.severity === "partial"
+            ? (lang === "bn" ? "আংশিক বন্ধ · তীব্র যানজট" : "LANE CLOSURE · DELAY")
+            : (lang === "bn" ? "রাতের কাজ (১১টা–৫টা)" : "NIGHT WORK ONLY");
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rw.road.en + " Dhaka Bangladesh")}`;
+        const roadHtml = q ? highlightText(rw.road[lang], q) : escapeHtml(rw.road[lang]);
+        const detourHtml = q ? highlightText(rw.detour[lang], q) : escapeHtml(rw.detour[lang]);
+
+        return `
+          <article class="rw-card sev-${escapeHtml(rw.severity)}" data-rw-card="${escapeHtml(rw.id)}">
+            <div class="rw-card-top">
+              <span class="rw-sev-badge ${escapeHtml(rw.severity)}">${escapeHtml(sevText)}</span>
+              <span class="rw-delay-pill">${escapeHtml(rw.delay[lang])}</span>
+            </div>
+
+            <h3 class="rw-road-name">${roadHtml}</h3>
+
+            <div class="rw-meta-line">
+              <span>${escapeHtml(z[lang])} (${escapeHtml(lang === "bn" ? rw.wardBn : rw.wardEn)})</span>
+              <span>· ${escapeHtml(rw.workType[lang])}</span>
+              <span>· ${escapeHtml(rw.agency[lang])}</span>
+            </div>
+
+            <div class="rw-detour-box">
+              <div class="rw-detour-label">↪ ${lang === "bn" ? "বিকল্প পথ (যানজট এড়াতে)" : "Recommended Detour (Avoid Jam)"}</div>
+              <div>${detourHtml}</div>
+            </div>
+
+            <div class="rw-progress-wrap">
+              <div class="rw-progress-head">
+                <span>${escapeHtml(rw.hours[lang])} · ${lang === "bn" ? "সম্ভাব্য সমাপ্তি:" : "Est. End:"} ${escapeHtml(rw.endDate[lang])}</span>
+                <strong>${rw.progress}%</strong>
+              </div>
+              <div class="rw-progress-bar" role="progressbar" aria-valuenow="${rw.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(rw.road[lang])}">
+                <div class="rw-progress-fill" style="width:${Math.min(100, Math.max(0, rw.progress))}%"></div>
+              </div>
+            </div>
+
+            <div class="rw-card-actions">
+              <button type="button" class="rw-action-btn primary" data-rw-detail="${escapeHtml(rw.id)}">${lang === "bn" ? "বিস্তারিত ও ধাপ" : "Full Advisory"}</button>
+              <button type="button" class="rw-action-btn" data-rw-map="${rw.zoneId}">${lang === "bn" ? "মানচিত্রে দেখুন" : "Show on Map"}</button>
+              <a href="${escapeHtml(sanitizeHref(mapsUrl))}" target="_blank" rel="noopener noreferrer" class="rw-action-btn">${lang === "bn" ? "ম্যাপস ↗" : "Maps ↗"}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    listEl.querySelectorAll("[data-rw-detail]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-rw-detail");
+        const rw = allItems.find((r) => r.id === id);
+        if (rw) openRoadWorkModal(rw);
+      });
+    });
+
+    listEl.querySelectorAll("[data-rw-map]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const zid = btn.getAttribute("data-rw-map");
+        const zSel = document.getElementById("zone-select");
+        if (zSel) {
+          state.zoneAreaQuery = "";
+          const areaIn = document.getElementById("zone-area-input");
+          if (areaIn) areaIn.value = "";
+          zSel.value = String(zid);
+          renderZoneFinder();
+          renderAdminMap();
+        }
+        const mapEl = document.getElementById("dncc-map") || document.getElementById("admin-map-host");
+        if (mapEl) mapEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function renderMyAreaSelect() {
+    const sel = document.getElementById("my-area-select");
+    if (!sel) return;
+    const lang = state.lang;
+    sel.innerHTML = `<option value="all">${escapeHtml(t("my_area_all"))}</option>` +
+      DATA.zones.map((z) => `<option value="${z.id}">${escapeHtml(z[lang])}</option>`).join("");
+    sel.value = state.myAreaZone || "all";
+    if (!sel.dataset.myAreaBound) {
+      sel.dataset.myAreaBound = "1";
+      sel.addEventListener("change", () => {
+        state.myAreaZone = sel.value;
+        try { localStorage.setItem("dncc_my_area", sel.value); } catch {}
+        state.roadWorkZone = sel.value;
+        renderRoadWorks();
+        if (sel.value !== "all") {
+          const zSel = document.getElementById("zone-select");
+          if (zSel) {
+            state.zoneAreaQuery = "";
+            zSel.value = sel.value;
+            renderZoneFinder();
+            renderAdminMap();
+          }
+        }
+      });
+    }
+  }
+
+  function applyGovTab(tabName) {
+    state.govTab = tabName || "leaders";
+    document.querySelectorAll("[data-gov-tab]").forEach((btn) => {
+      const act = btn.getAttribute("data-gov-tab") === state.govTab;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-selected", String(act));
+    });
+    document.querySelectorAll("[data-gov-pane]").forEach((pane) => {
+      pane.classList.toggle("active", pane.getAttribute("data-gov-pane") === state.govTab);
+    });
+  }
+
+  function setupFluentControls() {
+    // Compact Aa Accessibility popover
+    const a11yBtn = document.getElementById("btn-a11y-menu");
+    const a11yPop = document.getElementById("a11y-popover");
+    if (a11yBtn && a11yPop && !a11yBtn.dataset.bound) {
+      a11yBtn.dataset.bound = "1";
+      a11yBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = a11yPop.classList.toggle("open");
+        a11yBtn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".a11y-menu-wrap")) {
+          a11yPop.classList.remove("open");
+          a11yBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          a11yPop.classList.remove("open");
+          a11yBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    // Tabbed Governance section
+    document.querySelectorAll("[data-gov-tab]").forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => applyGovTab(btn.getAttribute("data-gov-tab")));
+    });
+    applyGovTab(state.govTab);
+
+    // Auto-switch governance tab if hash points to a sub-pane
+    const syncGovHash = () => {
+      const h = (window.location.hash || "").replace("#", "");
+      if (h === "directory") applyGovTab("directory");
+      else if (h === "victory-campaign" || h === "gallery") applyGovTab("campaigns");
+    };
+    syncGovHash();
+    window.addEventListener("hashchange", syncGovHash);
+  }
+
   function renderAll() {
     applyAccessibility();
     applyTranslations();
@@ -2593,6 +3144,8 @@
     renderVictoryCampaign();
     renderGalleryCarousel();
     renderAdminMap();
+    renderRoadWorks();
+    renderMyAreaSelect();
     renderHotlines();
     renderInnerHub();
     const awModal = document.getElementById("animal-welfare-modal");
@@ -2661,6 +3214,7 @@
   /* ================= GLOBAL EVENT LISTENERS ================= */
   document.addEventListener("DOMContentLoaded", () => {
     renderAll();
+    setupFluentControls();
     setupSmartSearch();
     setupEstimatorAndTracker();
     setupCitizenLogin();
@@ -2853,7 +3407,7 @@
         }
         scored.sort((a, b) => b.sc - a.sc);
       }
-      const counts = { all: scored.length, service: 0, zone: 0, hotline: 0, facility: 0, notice: 0, charter: 0 };
+      const counts = { all: scored.length, roadwork: 0, service: 0, zone: 0, hotline: 0, facility: 0, notice: 0, charter: 0 };
       scored.forEach((s) => { counts[s.entry.domain] = (counts[s.entry.domain] || 0) + 1; });
       return {
         items: scored.map((s) => s.entry),
@@ -2885,6 +3439,8 @@
     renderVictoryCampaign,
     renderGalleryCarousel,
     renderAdminMap,
+    renderRoadWorks,
+    openRoadWorkModal,
     getRecentSearches,
     onRender: (cb) => {
       if (typeof cb === "function") activeSearchRefreshers.push(cb);

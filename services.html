@@ -14,41 +14,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="fluent-page has-mobile-bar">
   <a href="#main-content" class="skip-link" data-i18n="skip_to_content">মূল অংশে যান</a>
   <div id="reading-guide" aria-hidden="true"></div>
 
-  <!-- SECTION 01: Consistent Utility & Accessibility Bar + Header -->
-  <div class="site-header-wrap">
-    <div class="utility-bar" role="region" aria-label="Accessibility and language toolbar">
-      <div class="container utility-inner">
-        <div class="utility-left">
-          <a href="https://bangladesh.gov.bd" target="_blank" rel="noopener noreferrer" class="portal-badge">
-            <span class="portal-dot" aria-hidden="true"></span>
-            <span data-i18n="portal_name">বাংলাদেশ জাতীয় তথ্য বাতায়ন</span>
-          </a>
-          <a href="app.html" class="utility-skip-inline" style="font-weight:700;color:#fef08a">📱 Citizen App &amp; Test Lab</a>
-          <a href="#main-content" class="utility-skip-inline" data-i18n="skip_to_content">মূল অংশে যান</a>
-        </div>
-        <div class="utility-controls">
-          <div class="a11y-group">
-            <button type="button" id="btn-font-dec" class="a11y-btn">A-</button>
-            <button type="button" id="btn-font-reset" class="a11y-btn">A</button>
-            <button type="button" id="btn-font-inc" class="a11y-btn">A+</button>
-          </div>
-          <div class="a11y-group">
-            <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
-            <button type="button" id="btn-guide" class="a11y-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
-          </div>
-          <div class="lang-switch">
-            <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
-            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <header class="main-nav-bar">
+  <!-- UNIFIED SINGLE-BAR STICKY HEADER (Matches Homepage) -->
+  <div class="site-header-wrap fluent-header">
+    <header class="main-nav-bar" style="border-bottom:none">
       <div class="container nav-inner">
         <a href="index.html" class="brand-lockup">
           <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
@@ -64,21 +36,50 @@
         </a>
 
         <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="index.html#road-works" class="nav-link" data-i18n="top_nav_roads">সড়ক নির্মাণ</a>
           <a href="services.html" class="nav-link active" data-i18n="nav_services">সেবাসমূহ</a>
           <a href="index.html#notices" class="nav-link" data-i18n="nav_notices">নোটিশ ও দরপত্র</a>
-          <a href="index.html#services" class="nav-link" data-i18n="nav_health">স্বাস্থ্য ও ডেঙ্গু</a>
-          <a href="index.html#zones" class="nav-link" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</a>
+          <a href="index.html#dncc-map" class="nav-link" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</a>
           <a href="index.html#governance" class="nav-link" data-i18n="nav_governance">প্রশাসন</a>
         </nav>
 
         <div class="header-actions">
           <button type="button" class="header-search-btn" data-open-global-search aria-label="Search all Dhaka civic data" data-i18n-title="search_header_btn" title="সকল তথ্য খুঁজুন">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" stroke-linecap="round" />
             </svg>
             <kbd class="kbd-hint">Ctrl K</kbd>
           </button>
+
+          <div class="a11y-menu-wrap">
+            <button type="button" id="btn-a11y-menu" class="a11y-trigger-btn" aria-expanded="false" aria-controls="a11y-popover" aria-label="Accessibility controls" title="Text size & high contrast">
+              <span>Aa</span>
+            </button>
+            <div id="a11y-popover" class="a11y-popover" role="region" aria-label="Accessibility controls">
+              <div class="a11y-pop-section">
+                <span class="a11y-pop-label" data-i18n="a11y_font_size">ফন্টের আকার</span>
+                <div class="a11y-pop-row" role="group" aria-label="Font size controls">
+                  <button type="button" id="btn-font-dec" class="a11y-pop-btn" title="Decrease font size">A-</button>
+                  <button type="button" id="btn-font-reset" class="a11y-pop-btn" title="Reset font size">A</button>
+                  <button type="button" id="btn-font-inc" class="a11y-pop-btn" title="Increase font size">A+</button>
+                </div>
+              </div>
+              <div class="a11y-pop-section">
+                <span class="a11y-pop-label" data-i18n="a11y_display">প্রদর্শন ও পঠন সহায়তা</span>
+                <div class="a11y-pop-row">
+                  <button type="button" id="btn-contrast" class="a11y-pop-btn" aria-pressed="false" data-i18n="contrast_label">হাই কন্ট্রাস্ট</button>
+                  <button type="button" id="btn-guide" class="a11y-pop-btn" aria-pressed="false" data-i18n="guide_label">রিডিং গাইড</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fluent-lang-switch" role="group" aria-label="Language toggle">
+            <button type="button" class="lang-btn active" data-lang-btn="bn">বাংলা</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
+
           <a href="tel:16106" class="hotline-pill">☎ <span data-i18n="hotline_short">১৬১০৬</span></a>
           <a href="login.html" class="btn btn-primary btn-sm header-login-desktop" data-i18n="citizen_login">নাগরিক লগইন</a>
           <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">☰</button>
@@ -88,9 +89,10 @@
       <div id="mobile-drawer" class="mobile-drawer">
         <div class="mobile-drawer-links">
           <a href="index.html" class="nav-link" data-i18n="bc_home">হোম</a>
+          <a href="index.html#road-works" class="nav-link" data-i18n="top_nav_roads">সড়ক নির্মাণ</a>
           <a href="services.html" class="nav-link active" data-i18n="nav_services">সেবাসমূহ</a>
           <a href="index.html#notices" class="nav-link" data-i18n="nav_notices">নোটিশ ও দরপত্র</a>
-          <a href="index.html#zones" class="nav-link" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</a>
+          <a href="index.html#dncc-map" class="nav-link" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</a>
         </div>
         <a href="login.html" class="btn btn-primary" style="width:100%" data-i18n="citizen_login">নাগরিক লগইন</a>
       </div>
@@ -173,7 +175,7 @@
           <button type="button" class="cat-tab-btn" role="tab" data-cat-tab="trade" data-i18n="cat_trade">ট্রেড লাইসেন্স</button>
           <button type="button" class="cat-tab-btn" role="tab" data-cat-tab="birth" data-i18n="cat_birth">জন্ম ও মৃত্যু নিবন্ধন</button>
           <button type="button" class="cat-tab-btn" role="tab" data-cat-tab="other" data-i18n="cat_other">কবরস্থান, হল ও রাস্তা খনন</button>
-          <button type="button" class="cat-tab-btn" role="tab" data-cat-tab="animal-welfare" data-i18n="cat_animal">পথপ্রাণী কল্যাণ ও অভিযোগ</button>
+          <button type="button" class="cat-tab-btn" role="tab" data-cat-tab="animal-welfare" data-i18n="cat_animal">পথপ্রাণী নির্যাতন অভিযোগ বক্স</button>
         </div>
       </div>
     </div>
@@ -303,6 +305,25 @@
       </div>
     </div>
   </footer>
+
+  <nav class="site-mobile-bar" aria-label="Mobile quick navigation">
+    <a href="index.html" class="site-mobile-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="mb_home">হোম</span>
+    </a>
+    <a href="index.html#road-works" class="site-mobile-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span data-i18n="mb_roads">সড়ক</span>
+    </a>
+    <a href="services.html" class="site-mobile-link active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+      <span data-i18n="mb_services">সেবা</span>
+    </a>
+    <a href="tel:16106" class="site-mobile-link call-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span data-i18n="mb_call">১৬১০৬</span>
+    </a>
+  </nav>
 
   <div id="hotlines-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hotlines-modal-title">
     <div class="modal-dialog">

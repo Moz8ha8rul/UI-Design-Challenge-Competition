@@ -11,9 +11,9 @@
       brand_title: "ডিএনসিসি স্মার্ট নাগরিক অ্যাপ",
       brand_sub: "সকল ঢাকা নাগরিক সেবা ও QA টেস্ট ল্যাব",
       nav_search: "সকল তথ্য অনুসন্ধান",
-      nav_wards: "এলাকা, ওয়ার্ড ও DSCC",
+      nav_wards: "সড়ক নির্মাণ ও ওয়ার্ড",
       nav_services: "ফি, কর, নোটিশ ও হটলাইন",
-      nav_track: "ট্র্যাকার ও প্রাণী কল্যাণ",
+      nav_track: "ট্র্যাকার ও পথপ্রাণী নির্যাতন অভিযোগ বক্স",
       nav_qa: "অটোমেটেড QA টেস্ট ল্যাব",
       portal_screens: "পোর্টাল স্ক্রিনসমূহ:",
       hero_kicker: "একীভূত ঢাকা নাগরিক সার্চ ইঞ্জিন · ৮টি ডেটাবেজ · অফলাইন-সক্ষম",
@@ -34,7 +34,7 @@
       qa_demo_title: "এক-ক্লিক লাইভ ডেমো সিনারিও (ক্লিক করলেই সরাসরি অ্যাপে টেস্ট হবে)",
       qa_demo_sub: "যেকোনো নাগরিক প্রশ্নে ক্লিক করুন—অ্যাপ স্বয়ংক্রিয়ভাবে সঠিক ট্যাবে গিয়ে লাইভ ফলাফল দেখাবে।",
       mob_search: "সার্চ",
-      mob_wards: "ওয়ার্ড",
+      mob_wards: "সড়ক/ওয়ার্ড",
       mob_services: "সেবা/ফি",
       mob_track: "ট্র্যাক",
       mob_qa: "টেস্ট ল্যাব"
@@ -45,9 +45,9 @@
       brand_title: "DNCC Smart Citizen App",
       brand_sub: "All Dhaka Civic Services & QA Test Lab",
       nav_search: "Unified Civic Search",
-      nav_wards: "Wards, Areas & DSCC",
+      nav_wards: "Road Works & Wards",
       nav_services: "Fees, Tax, Notices & Hotlines",
-      nav_track: "Tracker & Animal Welfare",
+      nav_track: "Tracker & Stray Animal Abused Complaint Box",
       nav_qa: "Automated QA Test Lab",
       portal_screens: "Portal Screens:",
       hero_kicker: "Unified Dhaka Civic Search · 8 Data Domains · Offline-Ready",
@@ -62,13 +62,13 @@
       fac_sub: "Filter free Dengue test hospitals, ward fogging schedules, smart graveyards, community halls, and cooling points.",
       fac_placeholder: "Filter: dengue, fogging, graveyard, hall, dog...",
       qa_title: "Automated Feature & Search QA Test Lab",
-      qa_run_btn: "▶ Run All 20 Tests",
+      qa_run_btn: "▶ Run All 21 Tests",
       qa_copy_btn: "Copy QA Report",
       qa_copied: "Copied ✓",
       qa_demo_title: "One-Click Live Demo Scenarios (Click to Test Inside App)",
       qa_demo_sub: "Click any real-world Dhaka citizen scenario below—the app jumps straight to that tab and runs it live.",
       mob_search: "Search",
-      mob_wards: "Wards",
+      mob_wards: "Roads",
       mob_services: "Services",
       mob_track: "Track",
       mob_qa: "Test Lab"
@@ -223,8 +223,8 @@
       },
       {
         id: "tracking-animal",
-        nameBn: "৭. পথপ্রাণী অভিযোগ ট্র্যাকিং (“DNCC-AW-2026-48120”)",
-        nameEn: "7. Animal Welfare Tracking ID (“DNCC-AW-2026-48120”)",
+        nameBn: "৭. পথপ্রাণী নির্যাতন অভিযোগ বক্স ট্র্যাকিং (“DNCC-AW-2026-48120”)",
+        nameEn: "7. Stray Animal Abused Complaint Box Tracking (“DNCC-AW-2026-48120”)",
         run: () => {
           const code = eng.detectTrackingQuery("DNCC-AW-2026-48120");
           return { pass: code === "DNCC-AW-2026-48120", detail: `Detected AW code: ${code || "none"}` };
@@ -252,8 +252,8 @@
       },
       {
         id: "animal-banglish",
-        nameBn: "১০. পথপ্রাণী নির্যাতন Banglish (“kukur”)",
-        nameEn: "10. Stray Animal Welfare Banglish (“kukur”)",
+        nameBn: "১০. পথপ্রাণী নির্যাতন অভিযোগ বক্স সার্চ (“kukur”)",
+        nameEn: "10. Stray Animal Abused Complaint Box Search (“kukur”)",
         run: () => {
           const r = eng.search("kukur");
           const hasAw = r.items.some((i) => i.id === "srv-animal-welfare-box");
@@ -381,6 +381,18 @@
           const pass = r1.items.length > 0 && r2.items.length > 0 && r3.items.length > 0;
           return { pass, detail: `Map 196.22: ${r1.items.length} · Beyond 55: ${r2.items.length} · Official Order: ${r3.items.length}` };
         }
+      },
+      {
+        id: "road-construction-advisory",
+        nameBn: "২১. [সড়ক নির্মাণ] চলমান সড়ক নির্মাণ ও বিকল্প পথ সার্চ (“rasta bondho”)",
+        nameEn: "21. [Road Works] Active Road Construction & Detour Search (“rasta bondho”)",
+        run: () => {
+          const r1 = eng.search("rasta bondho");
+          const r2 = eng.search("Rokeya Sarani");
+          const hasRoadwork = r1.items.some((i) => i.domain === "roadwork") && r2.items.some((i) => i.domain === "roadwork");
+          const count = (data.roadWorks || []).length;
+          return { pass: hasRoadwork && count >= 5, detail: `${count} active corridors · Banglish “rasta bondho”: ${r1.counts.roadwork || 0} road alerts` };
+        }
       }
     ];
   }
@@ -442,9 +454,10 @@
       { tag: "Live Tracker", titleBn: "তাৎক্ষণিক ট্র্যাকিং (“DNCC-2026-84921”)", titleEn: "Instant Tracking (“DNCC-2026-84921”)", subBn: "সার্চ বারেই ৪-ধাপের লাইভ স্ট্যাটাস কার্ড", subEn: "Zero-click 4-step tracker inside search", action: () => launchSearchScenario("DNCC-2026-84921") },
       { tag: "Bengali Digits", titleBn: "বাংলা সংখ্যা (“৯৯৯”)", titleEn: "Bengali Numerals (“৯৯৯”)", subBn: "বাংলা অঙ্ক থেকে তাৎক্ষণিক জরুরি কল কার্ড", subEn: "Normalizes ৯৯৯ → 999 emergency call", action: () => launchSearchScenario("৯৯৯") },
       { tag: "Ward Resolver", titleBn: "মিরপুর-১০ ওয়ার্ড ও অফিস", titleEn: "Mirpur-10 Ward & Office", subBn: "অঞ্চল-৪ (ওয়ার্ড ১৩, ১৪, ১৬) অটো-সিলেক্ট", subEn: "Auto-selects Zone 4 Regional Office", action: () => launchWardScenario("Mirpur 10") },
-      { tag: "Animal Welfare", titleBn: "পথপ্রাণী নির্যাতন ভিডিও অভিযোগ", titleEn: "Stray Animal Video Complaint Box", subBn: "ভিডিও আপলোড ও গোপন অভিযোগ বক্স টেস্ট করুন", subEn: "Open confidential video evidence upload box", action: () => switchAppTab("track") },
+      { tag: "Complaint Box", titleBn: "পথপ্রাণী নির্যাতন অভিযোগ বক্স", titleEn: "Stray Animal Abused Complaint Box", subBn: "ভিডিও আপলোড ও গোপন অভিযোগ বক্স টেস্ট করুন", subEn: "Open confidential video evidence upload box", action: () => switchAppTab("track") },
       { tag: "e-GP Tenders", titleBn: "নোটিশ ও ই-জিপি দরপত্র (“IFT”)", titleEn: "Notice & e-GP Filter (“IFT”)", subBn: "হাইলাইটসহ দরপত্র লাইভ ফিল্টার করুন", subEn: "Filters notice board to e-GP tenders", action: () => launchNoticeScenario("IFT") },
-      { tag: "SLA Table", titleBn: "সিটিজেন চার্টার ফি (“rabies”)", titleEn: "Cross-Category SLA (“rabies”)", subBn: "সব বিভাগ থেকে নির্ধারিত ফি ও সময়সীমা ফিল্টার", subEn: "Searches fees & SLAs across all 5 categories", action: () => launchSlaScenario("rabies") }
+      { tag: "SLA Table", titleBn: "সিটিজেন চার্টার ফি (“rabies”)", titleEn: "Cross-Category SLA (“rabies”)", subBn: "সব বিভাগ থেকে নির্ধারিত ফি ও সময়সীমা ফিল্টার", subEn: "Searches fees & SLAs across all 5 categories", action: () => launchSlaScenario("rabies") },
+      { tag: "Road Works", titleBn: "চলমান সড়ক নির্মাণ ও বিকল্প পথ", titleEn: "Roads Under Construction & Detours", subBn: "কোন সড়ক বন্ধ ও কোন বিকল্প পথে যাবেন তা দেখুন", subEn: "Inspect closed roads & recommended detours live", action: () => switchAppTab("wards") }
     ];
 
     grid.innerHTML = scenarios.map((s, idx) => `
@@ -550,6 +563,21 @@
     // Tab navigation (desktop sidebar + mobile bottom bar)
     document.querySelectorAll("[data-app-tab]").forEach((btn) => {
       btn.addEventListener("click", () => switchAppTab(btn.getAttribute("data-app-tab")));
+    });
+
+    // Quick Action tiles in Tab 1 jumping to specific tabs/anchors
+    document.querySelectorAll("[data-app-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetTab = btn.getAttribute("data-app-jump");
+        const anchorId = btn.getAttribute("data-app-anchor");
+        switchAppTab(targetTab);
+        if (anchorId) {
+          setTimeout(() => {
+            const el = document.getElementById(anchorId);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 60);
+        }
+      });
     });
 
     // Area sample buttons in Tab 2

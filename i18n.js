@@ -41,18 +41,65 @@ window.DNCC_DATA = {
       chip_dengue: "ডেঙ্গু ও মশক নিধন",
       chip_graveyard: "স্মার্ট কবরস্থান",
       chip_grs: "অভিযোগ (GRS)",
-      chip_animal: "পথপ্রাণী নির্যাতন অভিযোগ",
+      chip_animal: "পথপ্রাণী নির্যাতন অভিযোগ বক্স",
+      chip_roads: "🚧 সড়ক নির্মাণ ও বিকল্প পথ",
+      top_nav_roads: "সড়ক নির্মাণ",
+      metric_road_label: "চলমান সড়ক নির্মাণ সতর্কতা",
+      metric_road_val: "৭টি সড়কে কাজ চলমান · বিকল্প পথ দেখুন",
+      metric_road_tag: "এড়িয়ে চলুন",
+      rw_kicker: "লাইভ ট্রাফিক ও সড়ক খনন সতর্কতা · ডিএনসিসি প্রকৌশল বিভাগ",
+      rw_title: "চলমান সড়ক নির্মাণ ও বিকল্প পথ নির্দেশিকা",
+      rw_subtitle: "যে সড়কগুলোতে বর্তমানে নির্মাণ, সংস্কার বা ইউটিলিটি খনন কাজ চলছে তা আগেভাগে দেখুন এবং যানজট এড়াতে প্রস্তাবিত বিকল্প পথ ব্যবহার করুন।",
+      rw_search_placeholder: "সড়ক, এলাকা, ওয়ার্ড বা বিকল্প পথ খুঁজুন (যেমন: মিরপুর, বনানী, উত্তরা, রোকেয়া সরণি)...",
+      rw_zone_all: "সকল অঞ্চল (অঞ্চল ১ – ১০)",
+      rw_filter_all: "সকল সড়ক",
+      rw_filter_closed: "সম্পূর্ণ বন্ধ · এড়িয়ে চলুন",
+      rw_filter_partial: "আংশিক বন্ধ · তীব্র যানজট",
+      rw_filter_night: "রাতের কাজ (১১টা–৫টা)",
+      rw_report_prompt: "অনুমতিবিহীন সড়ক খনন বা অনিরাপদ ব্যারিকেড দেখেছেন?",
+      rw_report_btn: "১৬১০৬-এ জানান",
+      rw_permit_btn: "খনন অনুমতি ও অভিযোগ →",
+      rw_modal_title: "সড়ক নির্মাণ ও বিকল্প পথের বিস্তারিত নির্দেশিকা",
+      a11y_menu_label: "অ্যাক্সেসিবিলিটি",
+      a11y_font_size: "ফন্টের আকার",
+      a11y_display: "প্রদর্শন ও পঠন সহায়তা",
+      my_area_label: "আমার এলাকা:",
+      my_area_all: "সকল ঢাকা উত্তর",
+      qa_roads_t: "সড়ক নির্মাণ ও বিকল্প পথ",
+      qa_roads_s: "৭টি সড়কে কাজ · যানজট এড়ান",
+      qa_tax_t: "হোল্ডিং ট্যাক্স পরিশোধ",
+      qa_tax_s: "অনলাইন রসিদ · ১০% রিবেট",
+      qa_trade_t: "ট্রেড লাইসেন্স",
+      qa_trade_s: "নতুন ও নবায়ন · ৩–৫ দিন",
+      qa_birth_t: "জন্ম ও মৃত্যু নিবন্ধন",
+      qa_birth_s: "০–৪৫ দিন ফ্রি · BDRIS",
+      qa_ward_t: "আমার অঞ্চল ও ওয়ার্ড",
+      qa_ward_s: "১০ অঞ্চল · ৫৪ ওয়ার্ড ম্যাপ",
+      qa_grs_t: "অভিযোগ ও ১৬১০৬",
+      qa_grs_s: "রাস্তা, বর্জ্য ও প্রাণী কল্যাণ",
+      rw_view_compact: "সংক্ষিপ্ত তালিকা",
+      rw_view_cards: "বিস্তারিত কার্ড",
+      rw_show_all: "সকল সড়ক দেখুন",
+      rw_show_less: "সংক্ষেপে দেখুন",
+      gov_tab_leaders: "নেতৃত্ব ও প্রশাসন",
+      gov_tab_directory: "৮-বিভাগ ডিরেক্টরি",
+      gov_tab_eservices: "ই-সেবা ও জাতীয় সংগীত",
+      gov_tab_campaigns: "কার্যক্রম ও গ্যালারি",
+      mb_home: "হোম",
+      mb_roads: "সড়ক",
+      mb_services: "সেবা",
+      mb_call: "১৬১০৬",
 
       // Featured Animal Welfare Designated Complaint Box (Homepage)
       aw_banner_kicker: "নির্ধারিত অভিযোগ বক্স · প্রাণী কল্যাণ আইন, ২০১৯",
-      aw_banner_title: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স (কুকুর, বিড়াল ও সড়কের প্রাণী)",
+      aw_banner_title: "পথপ্রাণী নির্যাতন অভিযোগ বক্স",
       aw_banner_desc: "কেউ যদি পথকুকুর, পথবিড়াল বা যেকোনো সড়কের প্রাণীকে মারধর, আঘাত বা নির্যাতন করে—ধারণকৃত ভিডিও বা ছবিসহ সরাসরি ডিএনসিসি প্রাণী কল্যাণ সেলে গোপন ও নিরাপদ অভিযোগ দাখিল করুন।",
       aw_tag_video: "ভিডিও ও ছবি আপলোড",
       aw_tag_anon: "পরিচয় গোপন রাখার সুবিধা",
       aw_tag_sla: "২–৬ ঘণ্টায় দ্রুত ব্যবস্থা",
       aw_btn_open: "অভিযোগ বক্স খুলুন (ভিডিও আপলোড)",
       aw_btn_hub: "নীতিমালা ও ট্র্যাকিং দেখুন",
-      aw_modal_title: "পথপ্রাণী কল্যাণ ও নির্যাতন অভিযোগ বক্স",
+      aw_modal_title: "পথপ্রাণী নির্যাতন অভিযোগ বক্স",
 
       live_panel_title: "দৈনিক নাগরিক আপডেট",
       live_badge: "লাইভ · ২৮ ডিসে ২০২৬",
@@ -145,7 +192,7 @@ window.DNCC_DATA = {
       cat_trade: "ট্রেড লাইসেন্স",
       cat_birth: "জন্ম ও মৃত্যু নিবন্ধন",
       cat_other: "কবরস্থান, হল ও রাস্তা খনন",
-      cat_animal: "পথপ্রাণী কল্যাণ ও অভিযোগ",
+      cat_animal: "পথপ্রাণী নির্যাতন অভিযোগ বক্স",
       process_title: "ধাপে ধাপে অনলাইন সেবা প্রক্রিয়া",
       docs_title: "প্রয়োজনীয় কাগজপত্র",
       sla_title: "সিটিজেন চার্টার — নির্ধারিত ফি ও সময়সীমা",
@@ -193,7 +240,7 @@ window.DNCC_DATA = {
       f_srv_2: "ট্রেড লাইসেন্স ইস্যু ও নবায়ন",
       f_srv_3: "জন্ম ও মৃত্যু নিবন্ধন",
       f_srv_4: "স্মার্ট কবরস্থান ও কমিউনিটি হল",
-      f_srv_5: "পথপ্রাণী কল্যাণ অভিযোগ বক্স",
+      f_srv_5: "পথপ্রাণী নির্যাতন অভিযোগ বক্স",
       f_gov_1: "সিটিজেন চার্টার ও আরটিআই",
       f_gov_2: "নোটিশ বোর্ড ও ই-জিপি দরপত্র",
       f_gov_3: "অভিযোগ প্রতিকার (GRS)",
@@ -241,18 +288,65 @@ window.DNCC_DATA = {
       chip_dengue: "Dengue & Mosquito",
       chip_graveyard: "Smart Graveyard",
       chip_grs: "Grievance (GRS)",
-      chip_animal: "Animal Abuse Report",
+      chip_animal: "Stray Animal Abused Complaint Box",
+      chip_roads: "🚧 Road Construction & Detours",
+      top_nav_roads: "Road Works",
+      metric_road_label: "Active Road Construction Alerts",
+      metric_road_val: "7 Corridors Under Work · View Detours",
+      metric_road_tag: "Avoid",
+      rw_kicker: "Live Road Digging & Traffic Advisory · DNCC Engineering Dept.",
+      rw_title: "Roads Under Construction & Recommended Detours",
+      rw_subtitle: "Check which Dhaka North roads are currently closed or under construction before you leave, and use the verified alternate routes to avoid delays.",
+      rw_search_placeholder: "Search road, area, ward, or detour (e.g., Mirpur, Banani, Uttara, Rokeya Sarani)...",
+      rw_zone_all: "All Zones (Zones 1 – 10)",
+      rw_filter_all: "All Active",
+      rw_filter_closed: "Full Closure · Avoid",
+      rw_filter_partial: "Lane Closure · Heavy Delay",
+      rw_filter_night: "Night Work (11 PM–5 AM)",
+      rw_report_prompt: "Spotted unannounced road digging or an unmarked hazard?",
+      rw_report_btn: "Report via 16106",
+      rw_permit_btn: "Digging Permits & GRS →",
+      rw_modal_title: "Road Construction & Detour Full Advisory",
+      a11y_menu_label: "Accessibility",
+      a11y_font_size: "Text Size",
+      a11y_display: "Display & Reading",
+      my_area_label: "My Area:",
+      my_area_all: "All Dhaka North",
+      qa_roads_t: "Avoid Closed Roads",
+      qa_roads_s: "7 active works · detours",
+      qa_tax_t: "Pay Holding Tax",
+      qa_tax_s: "Instant QR · 10% rebate",
+      qa_trade_t: "Trade License",
+      qa_trade_s: "Issue & renew · 3–5 days",
+      qa_birth_t: "Birth & Death Reg.",
+      qa_birth_s: "Free 0–45 days · BDRIS",
+      qa_ward_t: "Find My Ward",
+      qa_ward_s: "10 zones · 54 wards map",
+      qa_grs_t: "Report Issue / 16106",
+      qa_grs_s: "Roads, waste & animal care",
+      rw_view_compact: "Compact List",
+      rw_view_cards: "Detailed Cards",
+      rw_show_all: "Show All Roads",
+      rw_show_less: "Show Fewer",
+      gov_tab_leaders: "Leadership",
+      gov_tab_directory: "Official Directory",
+      gov_tab_eservices: "e-Services & Anthem",
+      gov_tab_campaigns: "Campaigns & Gallery",
+      mb_home: "Home",
+      mb_roads: "Roads",
+      mb_services: "Services",
+      mb_call: "16106",
 
       // Featured Animal Welfare Designated Complaint Box (Homepage)
       aw_banner_kicker: "Designated Complaint Box · Animal Welfare Act, 2019",
-      aw_banner_title: "Stray & Street Animal Welfare Complaint Box (Dogs, Cats & Street Animals)",
+      aw_banner_title: "Stray Animal Abused Complaint Box",
       aw_banner_desc: "Witnessed someone beating, hitting, or abusing a stray dog, cat, or street animal? Upload recorded video or photo evidence confidentially to the DNCC Veterinary & Animal Welfare Cell for rapid action.",
       aw_tag_video: "Video & Photo Evidence Upload",
       aw_tag_anon: "Anonymous Reporting Option",
       aw_tag_sla: "2–6 Hr Rapid Response",
       aw_btn_open: "Open Complaint Box (Upload Video)",
       aw_btn_hub: "Welfare Hub & SLA",
-      aw_modal_title: "Stray / Street Animal Welfare — Designated Complaint Box",
+      aw_modal_title: "Stray Animal Abused Complaint Box",
 
       live_panel_title: "Daily Civic Status",
       live_badge: "Live · 28 Dec 2026",
@@ -345,7 +439,7 @@ window.DNCC_DATA = {
       cat_trade: "Trade License",
       cat_birth: "Birth & Death Reg.",
       cat_other: "Graveyard, Halls & Permits",
-      cat_animal: "Stray Animal Welfare",
+      cat_animal: "Stray Animal Abused Complaint Box",
       process_title: "Step-by-Step Online Process",
       docs_title: "Required Documents",
       sla_title: "Citizen Charter — Official Fee & Delivery SLA",
@@ -393,7 +487,7 @@ window.DNCC_DATA = {
       f_srv_2: "Trade License Issue & Renewal",
       f_srv_3: "Birth & Death Registration",
       f_srv_4: "Smart Graveyard & Community Halls",
-      f_srv_5: "Stray Animal Welfare Box",
+      f_srv_5: "Stray Animal Abused Complaint Box",
       f_gov_1: "Citizen Charter & RTI",
       f_gov_2: "Notice Board & e-GP Tenders",
       f_gov_3: "Grievance Redress (GRS)",
@@ -734,7 +828,16 @@ window.DNCC_DATA = {
     "kobor": ["graveyard", "burial", "কবর", "কবরস্থান"],
     "koborosthan": ["graveyard", "কবরস্থান"],
     "dafon": ["burial", "দাফন", "graveyard"],
-    "rasta": ["road", "digging", "streetlight", "রাস্তা", "সড়ক"],
+    "rasta": ["road", "digging", "streetlight", "construction", "detour", "রাস্তা", "সড়ক", "নির্মাণ", "খনন"],
+    "sorok": ["road", "construction", "detour", "traffic", "সড়ক", "রাস্তা", "নির্মাণ"],
+    "khonon": ["digging", "construction", "road", "avoid", "খনন", "রাস্তা", "সড়ক"],
+    "nirman": ["construction", "road", "work", "নির্মাণ", "সড়ক"],
+    "bondho": ["closed", "closure", "avoid", "road", "বন্ধ", "এড়িয়ে"],
+    "jam": ["congestion", "delay", "traffic", "construction", "যানজট", "সড়ক"],
+    "traffic": ["congestion", "detour", "road", "construction", "যানজট", "বিকল্প"],
+    "detour": ["alternate", "avoid", "route", "road", "বিকল্প", "এড়িয়ে"],
+    "bikalpo": ["detour", "alternate", "route", "বিকল্প", "পথ"],
+    "avoid": ["closed", "detour", "construction", "road", "এড়িয়ে", "বন্ধ"],
     "bati": ["streetlight", "led", "সড়কবাতি"],
     "ovijog": ["grs", "grievance", "complaint", "অভিযোগ"],
     "complain": ["grs", "grievance", "complaint", "অভিযোগ"],
@@ -753,6 +856,351 @@ window.DNCC_DATA = {
     "nari": ["women", "109", "নারী"],
     "tika": ["vaccination", "vitamin", "rabies", "টিকা", "ভিটামিন"]
   },
+
+  roadWorks: [
+    {
+      id: "rw-rokeya-sarani",
+      zoneId: 4,
+      wardBn: "ওয়ার্ড ১৩ ও ১৪",
+      wardEn: "Wards 13 & 14",
+      severity: "closed", // closed | partial | night
+      road: {
+        bn: "বেগম রোকেয়া সরণি (শেওড়াপাড়া – কাজীপাড়া পশ্চিম লেন)",
+        en: "Begum Rokeya Sarani (Shewrapara – Kazipara Westbound)"
+      },
+      corridor: {
+        bn: "মিরপুর-১০ গোলচত্বর ↔ আগারগাঁও প্রধান করিডোর",
+        en: "Mirpur-10 Circle ↔ Agargaon Main Corridor"
+      },
+      workType: {
+        bn: "বক্স কালভার্ট ও স্টর্ম ড্রেনেজ পুনর্নির্মাণ",
+        en: "Box Culvert & Storm Drainage Reconstruction"
+      },
+      agency: {
+        bn: "ডিএনসিসি প্রকৌশল বিভাগ + ঢাকা ওয়াসা",
+        en: "DNCC Engineering Dept. + Dhaka WASA"
+      },
+      delay: { bn: "+৩৫–৫০ মিনিট যানজট", en: "+35–50 min delay" },
+      hours: { bn: "২৪ ঘণ্টা সম্পূর্ণ বন্ধ", en: "24/7 Full Closure" },
+      startDate: { bn: "১৮ ডিসে ২০২৬", en: "18 Dec 2026" },
+      endDate: { bn: "০৫ জানু ২০২৭", en: "05 Jan 2027" },
+      progress: 68,
+      permitRef: "DNCC-ENG-RW-2026-412",
+      contactPhone: "02-9004321",
+      mx: 138,
+      my: 240,
+      detour: {
+        bn: "আগারগাঁও আইডিবি ভবন → ৬০ ফিট রোড (পীরেরবাগ / মনিপুর) → মিরপুর-২ স্টেডিয়াম হয়ে মিরপুর-১০ এ যান।",
+        en: "Take Agargaon IDB Bhaban → 60 Feet Road (Pirerbag / Monipur) → Mirpur-2 Stadium to reach Mirpur-10."
+      },
+      detourSteps: {
+        bn: [
+          "বিজয় সরণি / আগারগাঁও থেকে রোকেয়া সরণির উত্তরমুখী লেন এড়িয়ে বামে আইডিবি লিংক রোডে ঢুকুন।",
+          "৬০ ফিট সড়ক ধরে পীরেরবাগ ও আমতলা বাজার অতিক্রম করে মিরপুর-২ স্টেডিয়াম রোডে উঠুন।",
+          "পল্লবী বা মিরপুর-১২ গামী যানবাহন কালশী ফ্লাইওভার / মিরপুর-১১ বিকল্প পথ ব্যবহার করুন।"
+        ],
+        en: [
+          "At Agargaon IDB intersection, avoid northbound Rokeya Sarani and turn left onto IDB Link Road.",
+          "Continue straight along 60 Feet Road via Pirerbag & Amtola Bazar toward Mirpur-2 Stadium Road.",
+          "Commuters heading to Pallabi / Mirpur-12 should continue via Mirpur-11 or Kalshi Flyover."
+        ]
+      },
+      affectedVehicles: { bn: "বাস, প্রাইভেট কার ও ভারী যানবাহন (শুধুমাত্র অ্যাম্বুলেন্স/পথচারী লেন খোলা)", en: "Buses, private cars & heavy vehicles (emergency lane & footpath open)" },
+      keywords: "rokeya sarani shewrapara kazipara mirpur 10 agargaon road closed construction drainage detour 60 feet রোকেয়া সরণি শেওড়াপাড়া কাজীপাড়া মিরপুর রাস্তা বন্ধ নির্মাণ"
+    },
+    {
+      id: "rw-pragati-badda",
+      zoneId: 9,
+      wardBn: "ওয়ার্ড ৩৯ ও ৪০",
+      wardEn: "Wards 39 & 40",
+      severity: "closed",
+      road: {
+        bn: "প্রগতি সরণি (মধ্য বাড্ডা লিংক রোড – নতুন বাজার)",
+        en: "Pragati Sarani (Middle Badda Link Rd – Natun Bazar)"
+      },
+      corridor: {
+        bn: "রামপুরা ব্রিজ ↔ কুড়িল বিশ্বরোড করিডোর",
+        en: "Rampura Bridge ↔ Kuril Bishwa Road Corridor"
+      },
+      workType: {
+        bn: "এমআরটি-১ ইউটিলিটি স্থানান্তর ও ডিপ স্যুয়ারেজ লাইন",
+        en: "MRT Line-1 Utility Shifting & Deep Sewer Line"
+      },
+      agency: {
+        bn: "ডিএনসিসি + ডিএমটিসিএল (MRT-1)",
+        en: "DNCC + DMTCL (MRT-1)"
+      },
+      delay: { bn: "+৪০–৫৫ মিনিট যানজট", en: "+40–55 min delay" },
+      hours: { bn: "সকাল ৭টা – রাত ১১টা ভারী যান নিয়ন্ত্রিত", en: "7 AM – 11 PM Closed to Through-Traffic" },
+      startDate: { bn: "১৪ ডিসে ২০২৬", en: "14 Dec 2026" },
+      endDate: { bn: "১২ জানু ২০২৭", en: "12 Jan 2027" },
+      progress: 54,
+      permitRef: "DNCC-ENG-RW-2026-398",
+      contactPhone: "02-8416250",
+      mx: 295,
+      my: 174,
+      detour: {
+        bn: "হাতিরঝিল – গুলশান ১ – গুলশান ২ – বারিধারা জে-ব্লক হয়ে বসুন্ধরা/কুড়িল, অথবা মাদানী এভিনিউ বিকল্প সড়ক ব্যবহার করুন।",
+        en: "Bypass via Hatirjheel → Gulshan-1 → Gulshan-2 → Baridhara J-Block to Bashundhara/Kuril, or use Madani Ave."
+      },
+      detourSteps: {
+        bn: [
+          "রামপুরা থেকে উত্তর বাড্ডা/কুড়িলগামী গাড়ি বাড্ডা লিংক রোডের আগেই হাতিরঝিল – পুলিশ প্লাজা লুপ ব্যবহার করুন।",
+          "গুলশান এভিনিউ হয়ে গুলশান-২ গোলচত্বর এবং সেখান থেকে মার্কিন দূতাবাস / নতুন বাজার বিকল্প লেন ধরুন।",
+          "আফতাবনগর ও বনশ্রীগামী যাত্রীরা মেরুল বাড্ডা পূর্ব লিংক রোড ব্যবহার করুন।"
+        ],
+        en: [
+          "From Rampura heading north toward Kuril, exit via Hatirjheel – Police Plaza loop before Badda Link Road.",
+          "Proceed along Gulshan Avenue through Gulshan-2 Circle toward Baridhara / Natun Bazar bypass.",
+          "Aftabnagar & Banasree commuters should enter via Merul Badda East Link Road."
+        ]
+      },
+      affectedVehicles: { bn: "সকল চার চাকার যানবাহন ও গণপরিবহন", en: "All 4-wheelers, inter-city buses & commercial vans" },
+      keywords: "pragati sarani badda natun bazar vatara bashundhara rampura kuril mrt road closed construction detour প্রগতি সরণি বাড্ডা নতুন বাজার ভাটারা রাস্তা বন্ধ"
+    },
+    {
+      id: "rw-banani-kemal",
+      zoneId: 3,
+      wardBn: "ওয়ার্ড ১৯",
+      wardEn: "Ward 19",
+      severity: "partial",
+      road: {
+        bn: "কামাল আতাতুর্ক এভিনিউ (বনানী রোড ১১ – কাকলী মোড়)",
+        en: "Kemal Ataturk Ave (Banani Road 11 – Kakoli Mor)"
+      },
+      corridor: {
+        bn: "গুলশান-২ ↔ বনানী – এয়ারপোর্ট রোড সংযোগ",
+        en: "Gulshan-2 ↔ Banani – Airport Road Link"
+      },
+      workType: {
+        bn: "ডেসকো ভূগর্ভস্থ বিদ্যুৎ ক্যাবল ও ফুটপাত প্রশস্তকরণ",
+        en: "DESCO Underground Power Cabling & Footpath Upgrade"
+      },
+      agency: {
+        bn: "ডেসকো (DESCO) + ডিএনসিসি অঞ্চল-৩",
+        en: "DESCO + DNCC Zone-3 Engineering"
+      },
+      delay: { bn: "+২০–৩০ মিনিট বিলম্ব", en: "+20–30 min delay" },
+      hours: { bn: "দক্ষিণপাশের ১টি লেন বন্ধ (২৪/৭)", en: "1 Southbound Lane Closed (24/7)" },
+      startDate: { bn: "২২ ডিসে ২০২৬", en: "22 Dec 2026" },
+      endDate: { bn: "০৩ জানু ২০২৭", en: "03 Jan 2027" },
+      progress: 76,
+      permitRef: "DNCC-ENG-RW-2026-429",
+      contactPhone: "02-9896145",
+      mx: 215,
+      my: 244,
+      detour: {
+        bn: "গুলশান-২ থেকে বনানী ব্রিজ না ধরে গুলশান-১ → মহাখালী আমতলী অথবা বনানী রোড ১৭ হয়ে চেয়ারম্যান বাড়ি ব্যবহার করুন।",
+        en: "From Gulshan-2, avoid Banani Bridge; use Gulshan-1 → Mohakhali Amtoli or Banani Road 17 via Chairman Bari."
+      },
+      detourSteps: {
+        bn: [
+          "গুলশান-২ থেকে বিমানবন্দর রোডে উঠতে বনানী রোড ১১ এড়িয়ে বনানী রোড ১৭ / ২৭ হয়ে আর্মি স্টেডিয়াম লিংক ধরুন।",
+          "মহাখালীগামী যানবাহন গুলশান-১ দক্ষিণ এভিনিউ হয়ে আমতলী মোড় ব্যবহার করলে ১৫–২০ মিনিট সাশ্রয় হবে।"
+        ],
+        en: [
+          "Heading from Gulshan-2 to Airport Road, bypass Road 11 via Banani Road 17 / 27 toward Army Stadium.",
+          "For Mohakhali, take Gulshan-1 South Ave via Amtoli Mor to save 15–20 minutes."
+        ]
+      },
+      affectedVehicles: { bn: "অফিস পিক আওয়ারে (সকাল ৮–১১টা ও বিকাল ৫–৮টা) তীব্র যানজট", en: "Heavy peak-hour bottlenecks (8–11 AM & 5–8 PM)" },
+      keywords: "banani kemal ataturk road 11 kakoli gulshan mohakhali desco cable construction traffic jam detour বনানী কামাল আতাতুর্ক কাকলী গুলশান রাস্তা খনন যানজট"
+    },
+    {
+      id: "rw-airport-khilkhet",
+      zoneId: 1,
+      wardBn: "ওয়ার্ড ১৭",
+      wardEn: "Ward 17",
+      severity: "partial",
+      road: {
+        bn: "ঢাকা–ময়মনসিংহ মহাসড়ক (কুড়িল র‍্যাম্প – খিলক্ষেত ওভারপাস)",
+        en: "Airport Road (Kuril Flyover Ramp – Khilkhet Overpass)"
+      },
+      corridor: {
+        bn: "উত্তরা / বিমানবন্দর ↔ বনানী – মহাখালী করিডোর",
+        en: "Uttara / Airport ↔ Banani – Mohakhali Corridor"
+      },
+      workType: {
+        bn: "সার্ভিস লেন কার্পেটিং ও বাস-বে সম্প্রসারণ",
+        en: "Service Lane Asphalt Resurfacing & Bus-Bay Expansion"
+      },
+      agency: {
+        bn: "ডিএনসিসি + সড়ক ও জনপথ (RHD)",
+        en: "DNCC + Roads & Highways Dept. (RHD)"
+      },
+      delay: { bn: "+২৫–৩৫ মিনিট বিলম্ব", en: "+25–35 min delay" },
+      hours: { bn: "বামপাশের সার্ভিস লেন আংশিক বন্ধ", en: "Left Service Lane Partially Closed" },
+      startDate: { bn: "২০ ডিসে ২০২৬", en: "20 Dec 2026" },
+      endDate: { bn: "০৪ জানু ২০২৭", en: "04 Jan 2027" },
+      progress: 62,
+      permitRef: "DNCC-ENG-RW-2026-419",
+      contactPhone: "02-48952210",
+      mx: 198,
+      my: 120,
+      detour: {
+        bn: "দ্রুত যাতায়াতের জন্য ঢাকা এলিভেটেড এক্সপ্রেসওয়ে (কাওলা – বনানী/ফার্মগেট) অথবা ৩০০ ফিট পূর্বাচল লিংক ব্যবহার করুন।",
+        en: "Use Dhaka Elevated Expressway (Kawla – Banani/Farmgate) or 300 Feet Purbachal Link for faster transit."
+      },
+      detourSteps: {
+        bn: [
+          "বিমানবন্দর যাত্রীরা ফ্লাইটের অন্তত ৪৫ মিনিট আগে রওনা হন অথবা কাওলা টোল প্লাজা দিয়ে এলিভেটেড এক্সপ্রেসওয়ে নিন।",
+          "নিকুঞ্জ-২ ও খিলক্ষেত স্থানীয় যাত্রীরা জোয়ারসাহারা – কুড়াতলী অভ্যন্তরীণ সড়ক ব্যবহার করতে পারেন।"
+        ],
+        en: [
+          "Airport-bound travelers should enter Dhaka Elevated Expressway at Banani/Mohakhali or depart 45 mins early.",
+          "Nikunja-2 & Khilkhet local commuters may use Joar Sahara – Kuratoli internal connector."
+        ]
+      },
+      affectedVehicles: { bn: "বিমানবন্দরগামী যাত্রী ও উত্তরা-মহাখালী বাস রুট", en: "Airport-bound traffic & Uttara–Mohakhali bus routes" },
+      keywords: "airport road kuril khilkhet nikunja uttara resurfacing asphalt traffic delay elevated expressway বিমানবন্দর সড়ক কুড়িল খিলক্ষেত উত্তরা রাস্তা কাজ"
+    },
+    {
+      id: "rw-asadgate-shyamoli",
+      zoneId: 5,
+      wardBn: "ওয়ার্ড ২৯ ও ৩২",
+      wardEn: "Wards 29 & 32",
+      severity: "partial",
+      road: {
+        bn: "মিরপুর রোড (আসাদ গেট – কলেজ গেট – শ্যামলী স্কয়ার)",
+        en: "Mirpur Road (Asad Gate – College Gate – Shyamoli Sq)"
+      },
+      corridor: {
+        bn: "ধানমন্ডি / মোহাম্মদপুর ↔ গাবতলী – টেকনিক্যাল করিডোর",
+        en: "Dhanmondi / Mohammadpur ↔ Gabtoli – Technical Corridor"
+      },
+      workType: {
+        bn: "ওয়াসা পানির পাইপলাইন মেরামত ও ফুটওভার ব্রিজ সংস্কার",
+        en: "WASA Main Waterline Repair & Footover Bridge Upgrade"
+      },
+      agency: {
+        bn: "ঢাকা ওয়াসা + ডিএনসিসি অঞ্চল-৫",
+        en: "Dhaka WASA + DNCC Zone-5"
+      },
+      delay: { bn: "+২০–৩০ মিনিট বিলম্ব", en: "+20–30 min delay" },
+      hours: { bn: "উত্তরমুখী ১টি লেন সংকীর্ণ", en: "1 Northbound Lane Narrowed" },
+      startDate: { bn: "২৫ ডিসে ২০২৬", en: "25 Dec 2026" },
+      endDate: { bn: "০২ জানু ২০২৭", en: "02 Jan 2027" },
+      progress: 81,
+      permitRef: "DNCC-ENG-RW-2026-437",
+      contactPhone: "02-9134522",
+      mx: 148,
+      my: 312,
+      detour: {
+        bn: "আসাদ এভিনিউ → মোহাম্মদপুর টাউন হল → রিং রোড (শিয়া মসজিদ) হয়ে শ্যামলী বা আদাবরে প্রবেশ করুন।",
+        en: "Turn left at Asad Avenue → Mohammadpur Town Hall → Ring Road (Shia Mosque) to bypass directly to Shyamoli."
+      },
+      detourSteps: {
+        bn: [
+          "আসাদ গেট সিগন্যাল থেকে মিরপুর রোড এড়িয়ে বামে আসাদ এভিনিউ ধরুন।",
+          "টাউন হল ও রিং রোড হয়ে শ্যামলী সিনেমা হলের পেছন দিয়ে মিরপুর রোডে পুনরায় উঠুন।",
+          "ফার্মগেট থেকে শ্যামলীগামী গাড়ি বিজয় সরণি – আগারগাঁও – শিশু মেলা রুট ব্যবহার করুন।"
+        ],
+        en: [
+          "At Asad Gate signal, turn left onto Asad Avenue instead of staying on Mirpur Road.",
+          "Follow Town Hall → Ring Road to rejoin Mirpur Road past Shyamoli Square.",
+          "From Farmgate, take Bijoy Sarani → Agargaon → Shishu Mela to avoid College Gate."
+        ]
+      },
+      affectedVehicles: { bn: "হাসপাতালগামী যানবাহন ও মোহাম্মদপুর–গাবতলী যাত্রী", en: "Hospital traffic & Mohammadpur–Gabtoli commuters" },
+      keywords: "mirpur road asad gate college gate shyamoli mohammadpur lalmatia wasa digging detour ring road মিরপুর রোড আসাদ গেট শ্যামলী মোহাম্মদপুর ওয়াসা খনন"
+    },
+    {
+      id: "rw-uttara-sonargaon",
+      zoneId: 6,
+      wardBn: "ওয়ার্ড ৫১ ও ৫২",
+      wardEn: "Wards 51 & 52",
+      severity: "night",
+      road: {
+        bn: "সোনারগাঁও জনপথ (উত্তরা সেক্টর ৭ – সেক্টর ১১/১২ চৌরাস্তা)",
+        en: "Sonargaon Janapath (Uttara Sector 7 – Sector 11/12)"
+      },
+      corridor: {
+        bn: "উত্তরা হাউজ বিল্ডিং ↔ দিয়াবাড়ি মেট্রো স্টেশন",
+        en: "Uttara House Building ↔ Diabari Metro Station"
+      },
+      workType: {
+        bn: "বিটুমিনাস কার্পেটিং ও স্মার্ট এলইডি রোড মার্কিং",
+        en: "Bituminous Resurfacing & Smart LED Road Marking"
+      },
+      agency: {
+        bn: "ডিএনসিসি অঞ্চল-৬ প্রকৌশল বিভাগ",
+        en: "DNCC Zone-6 Engineering Dept."
+      },
+      delay: { bn: "রাত ১১টা–ভোর ৫টা (+১০–১৫ মি.)", en: "11 PM – 5 AM (+10–15 min)" },
+      hours: { bn: "শুধুমাত্র রাতের কাজ · দিনে স্বাভাবিক", en: "Night Work Only · Open Daytime" },
+      startDate: { bn: "২৬ ডিসে ২০২৬", en: "26 Dec 2026" },
+      endDate: { bn: "০১ জানু ২০২৭", en: "01 Jan 2027" },
+      progress: 85,
+      permitRef: "DNCC-ENG-RW-2026-441",
+      contactPhone: "02-48963112",
+      mx: 130,
+      my: 52,
+      detour: {
+        bn: "রাত ১১টার পর দিয়াবাড়ি বা সেক্টর ১৩-এ যেতে গরীবে নেওয়াজ এভিনিউ (সেক্টর ১১/১৩) ব্যবহার করুন।",
+        en: "After 11 PM, use Gareeb-e-Newaz Avenue (Sectors 11/13) to reach Diabari or Uttara North Metro."
+      },
+      detourSteps: {
+        bn: [
+          "সকাল ৫টা থেকে রাত ১১টা পর্যন্ত সকল লেন যান চলাচলের জন্য উন্মুক্ত থাকবে।",
+          "রাতের রোলার ও কার্পেটিং চলাকালীন গরীবে নেওয়াজ এভিনিউ বা রবীন্দ্র সরণি ব্যবহার করুন।"
+        ],
+        en: [
+          "All lanes remain fully open during daytime (5:00 AM – 11:00 PM).",
+          "During night paving, divert via Gareeb-e-Newaz Avenue or Rabindra Sarani."
+        ]
+      },
+      affectedVehicles: { bn: "রাতের গাড়ি ও দিয়াবাড়ি-উত্তরা সংযোগ", en: "Late-night vehicles & Diabari–Uttara connectors" },
+      keywords: "uttara sonargaon janapath sector 7 11 12 diabari night work resurfacing asphalt detour উত্তরা সোনারগাঁও জনপথ দিয়াবাড়ি রাতের কাজ"
+    },
+    {
+      id: "rw-tejgaon-satrasta",
+      zoneId: 3,
+      wardBn: "ওয়ার্ড ২৪",
+      wardEn: "Ward 24",
+      severity: "night",
+      road: {
+        bn: "তেজগাঁও শিল্পাঞ্চল (সাতরাস্তা – নাবিস্কো – তিব্বত মোড়)",
+        en: "Tejgaon Industrial Road (Satrasta – Nabisco – Tibbet)"
+      },
+      corridor: {
+        bn: "মগবাজার ফ্লাইওভার ↔ মহাখালী বাস টার্মিনাল",
+        en: "Moghbazar Flyover ↔ Mohakhali Bus Terminal"
+      },
+      workType: {
+        bn: "পয়ঃনিষ্কাশন ম্যানহোল প্রতিস্থাপন ও রোড লেভেলিং",
+        en: "Sewer Manhole Replacement & Road Leveling"
+      },
+      agency: {
+        bn: "ডিএনসিসি প্রকৌশল বিভাগ (অঞ্চল-৩)",
+        en: "DNCC Engineering Dept. (Zone-3)"
+      },
+      delay: { bn: "রাত ১১টা–ভোর ৫টা (+১৫ মি.)", en: "11 PM – 5 AM (+15 min)" },
+      hours: { bn: "রাত ১১:০০ – ভোর ৫:০০ (দিনে খোলা)", en: "11:00 PM – 5:00 AM (Open Daytime)" },
+      startDate: { bn: "২৭ ডিসে ২০২৬", en: "27 Dec 2026" },
+      endDate: { bn: "০২ জানু ২০২৭", en: "02 Jan 2027" },
+      progress: 45,
+      permitRef: "DNCC-ENG-RW-2026-445",
+      contactPhone: "02-9896145",
+      mx: 212,
+      my: 318,
+      detour: {
+        bn: "রাতে মগবাজার ↔ মহাখালী যাতায়াতে হাতিরঝিল – পুলিশ প্লাজা – গুলশান-১ লিংক অথবা বিজয় সরণি ফ্লাইওভার নিন।",
+        en: "At night, travel between Moghbazar & Mohakhali via Hatirjheel – Gulshan-1 Link or Bijoy Sarani Overpass."
+      },
+      detourSteps: {
+        bn: [
+          "রাত ১১টার পর ট্রাক ও দূরপাল্লার বাস সাতরাস্তা থেকে বিজয় সরণি বা হাতিরঝিল লিংক ব্যবহার করুন।",
+          "সকাল ৬টা থেকে দিনের বেলা সকল লেন স্বাভাবিক চলাচলের জন্য খোলা।"
+        ],
+        en: [
+          "After 11 PM, heavy vehicles and Mohakhali-bound traffic should divert via Bijoy Sarani or Hatirjheel.",
+          "Normal daytime traffic resumes daily at 5:00 AM."
+        ]
+      },
+      affectedVehicles: { bn: "রাতের আন্তঃজেলা বাস ও পণ্যবাহী ট্রাক", en: "Night inter-district coaches & freight trucks" },
+      keywords: "tejgaon satrasta nabisco tibbet mohakhali moghbazar night work road construction detour তেজগাঁও সাতরাস্তা নাবিস্কো মহাখালী রাস্তা কাজ"
+    }
+  ],
 
   zones: [
     { id: 1, bn: "অঞ্চল-১ (উত্তরা)", en: "Zone 1 (Uttara)", wards: "ওয়ার্ড ১, ১৭", wardsEn: "Wards 1, 17", office: "আঞ্চলিক কার্যালয়, সেক্টর-৬, উত্তরা, ঢাকা", officeEn: "Regional Office, Sector 6, Uttara, Dhaka", phone: "০২-৪৮৯৫২২১০" },
@@ -1210,7 +1658,7 @@ window.DNCC_DATA = {
       cards: [
         {
           badge: { bn: "জরুরি সাড়া · ২–৬ ঘণ্টা", en: "Rapid Action · 2–6 Hrs" },
-          title: { bn: "পথপ্রাণী নির্যাতন ভিডিও অভিযোগ", en: "Stray Animal Abuse Video Report" },
+          title: { bn: "পথপ্রাণী নির্যাতন অভিযোগ বক্স", en: "Stray Animal Abused Complaint Box" },
           desc: { bn: "পথকুকুর, বিড়াল বা সড়কের প্রাণীকে মারধর, আঘাত বা নিষ্ঠুর আচরণের ভিডিও/ছবি প্রমাণসহ সরাসরি প্রাণী কল্যাণ আইন ২০১৯ অনুযায়ী ব্যবস্থা গ্রহণ।", en: "Submit recorded video or photo evidence of beating, hitting, or cruelty against stray dogs, cats, or street animals under the Animal Welfare Act, 2019." },
           cta: { bn: "নিচের বক্সে অভিযোগ দিন", en: "File Report Below" },
           href: "#animal-complaint-box"
@@ -1267,8 +1715,8 @@ window.DNCC_DATA = {
     {
       qBn: "পথকুকুর বা বিড়াল নির্যাতনের ভিডিও কীভাবে গোপনে জমা দেব?",
       qEn: "How can I confidentially upload a video of stray dog or cat abuse?",
-      aBn: "‘পথপ্রাণী কল্যাণ ও অভিযোগ’ ট্যাবের নির্ধারিত অভিযোগ বক্সে ভিডিও বা ছবি আপলোড করে ‘আমার পরিচয় গোপন রাখুন’ অপশনটি চালু রাখুন। প্রাণী কল্যাণ আইন, ২০১৯ অনুযায়ী ডিএনসিসি ভেটেরিনারি সেল ও আইনশৃঙ্খলা বাহিনী দ্রুত ব্যবস্থা নেবে এবং আপনি তাৎক্ষণিক ট্র্যাকিং নম্বর পাবেন।",
-      aEn: "Open the 'Stray Animal Welfare' tab, upload your recorded video or photos in the Designated Complaint Box, and keep 'Anonymous Reporting' enabled. DNCC's Veterinary & Animal Welfare Cell acts under the Animal Welfare Act, 2019 and issues an instant tracking ID."
+      aBn: "‘পথপ্রাণী নির্যাতন অভিযোগ বক্স’ ট্যাবের নির্ধারিত অভিযোগ বক্সে ভিডিও বা ছবি আপলোড করে ‘আমার পরিচয় গোপন রাখুন’ অপশনটি চালু রাখুন। প্রাণী কল্যাণ আইন, ২০১৯ অনুযায়ী ডিএনসিসি ভেটেরিনারি সেল ও আইনশৃঙ্খলা বাহিনী দ্রুত ব্যবস্থা নেবে এবং আপনি তাৎক্ষণিক ট্র্যাকিং নম্বর পাবেন।",
+      aEn: "Open the 'Stray Animal Abused Complaint Box' tab, upload your recorded video or photos, and keep 'Anonymous Reporting' enabled. DNCC's Veterinary & Animal Welfare Cell acts under the Animal Welfare Act, 2019 and issues an instant tracking ID."
     },
     {
       qBn: "দৃষ্টিপ্রতিবন্ধী বা বয়স্ক নাগরিকদের জন্য এই পোর্টালে কী সুবিধা আছে?",

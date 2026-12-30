@@ -1,4 +1,4 @@
-const CACHE_NAME = "dncc-citizen-app-v5";
+const CACHE_NAME = "dncc-citizen-app-v9";
 const ALLOWED_PATHS = new Set([
   "/",
   "/app.html",
