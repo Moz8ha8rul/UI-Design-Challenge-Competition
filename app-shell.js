@@ -62,7 +62,7 @@
       fac_sub: "Filter free Dengue test hospitals, ward fogging schedules, smart graveyards, community halls, and cooling points.",
       fac_placeholder: "Filter: dengue, fogging, graveyard, hall, dog...",
       qa_title: "Automated Feature & Search QA Test Lab",
-      qa_run_btn: "▶ Run All 21 Tests",
+      qa_run_btn: "▶ Run All 22 Tests",
       qa_copy_btn: "Copy QA Report",
       qa_copied: "Copied ✓",
       qa_demo_title: "One-Click Live Demo Scenarios (Click to Test Inside App)",
@@ -392,6 +392,22 @@
           const hasRoadwork = r1.items.some((i) => i.domain === "roadwork") && r2.items.some((i) => i.domain === "roadwork");
           const count = (data.roadWorks || []).length;
           return { pass: hasRoadwork && count >= 5, detail: `${count} active corridors · Banglish “rasta bondho”: ${r1.counts.roadwork || 0} road alerts` };
+        }
+      },
+      {
+        id: "official-dncc-completeness",
+        nameBn: "২২. [সম্পূর্ণ ডিএনসিসি] অফিশিয়াল লোগো, ১৫ সেবা বক্স, ১৯ বিভাগ ও লাইভ ড্যাশবোর্ড",
+        nameEn: "22. [Full DNCC] Official Logo, 15 Boxes, 19 Depts & Live Dashboards",
+        run: () => {
+          const hasLogo = Boolean(document.querySelector('img[src="assets/dncc-logo.svg"]'));
+          const boxes = (data.directoryBoxes || []).length;
+          const depts = (data.departments || []).length;
+          const boards = (data.dnccDashboards || []).length;
+          const rDamfa = eng.search("DAMFA");
+          const rApams = eng.search("APAMS");
+          const rLiupcp = eng.search("LIUPCP");
+          const pass = hasLogo && boxes >= 15 && depts >= 19 && boards >= 12 && rDamfa.items.length > 0 && rApams.items.length > 0 && rLiupcp.items.length > 0;
+          return { pass, detail: `Official DNCC SVG Logo: ${hasLogo} · ${boxes} Boxes · ${depts} Depts · ${boards} Live Dashboards` };
         }
       }
     ];

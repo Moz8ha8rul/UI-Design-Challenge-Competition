@@ -1,4 +1,4 @@
-const CACHE_NAME = "dncc-citizen-app-v9";
+const CACHE_NAME = "dncc-citizen-app-v10";
 const ALLOWED_PATHS = new Set([
   "/",
   "/app.html",
@@ -21,6 +21,8 @@ const ALLOWED_PATHS = new Set([
   "/assets/leader-administrator.jpg",
   "/assets/bg-heritage-pattern.svg",
   "/assets/bg-jamdani-emerald.svg",
+  "/assets/dncc-logo.svg",
+  "/assets/bd-govt-logo.png",
   "/assets/bg-civic-waves.svg"
 ]);
 
@@ -45,6 +47,8 @@ const ASSETS = [
   "./assets/leader-administrator.jpg",
   "./assets/bg-heritage-pattern.svg",
   "./assets/bg-jamdani-emerald.svg",
+  "./assets/dncc-logo.svg",
+  "./assets/bd-govt-logo.png",
   "./assets/bg-civic-waves.svg"
 ];
 

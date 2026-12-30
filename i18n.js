@@ -82,7 +82,8 @@ window.DNCC_DATA = {
       rw_show_all: "সকল সড়ক দেখুন",
       rw_show_less: "সংক্ষেপে দেখুন",
       gov_tab_leaders: "নেতৃত্ব ও প্রশাসন",
-      gov_tab_directory: "৮-বিভাগ ডিরেক্টরি",
+      gov_tab_directory: "১৫-বিভাগ ডিরেক্টরি",
+      gov_tab_depts: "১৯ বিভাগ ও ড্যাশবোর্ড",
       gov_tab_eservices: "ই-সেবা ও জাতীয় সংগীত",
       gov_tab_campaigns: "কার্যক্রম ও গ্যালারি",
       mb_home: "হোম",
@@ -102,9 +103,9 @@ window.DNCC_DATA = {
       aw_modal_title: "পথপ্রাণী নির্যাতন অভিযোগ বক্স",
 
       live_panel_title: "দৈনিক নাগরিক আপডেট",
-      live_badge: "লাইভ · ২৮ ডিসে ২০২৬",
+      live_badge: "লাইভ · ৩০ ডিসে ২০২৬",
       metric_waste_label: "দৈনিক বর্জ্য অপসারণ",
-      metric_waste_val: "৩,৬২৭ মে. টন",
+      metric_waste_val: "৩,৮৬৯ মে. টন",
       metric_waste_tag: "সক্রিয়",
       metric_vit_label: "ভিটামিন ‘এ’ প্লাস ক্যাম্পেইন",
       metric_vit_val: "ওয়ার্ডভিত্তিক কেন্দ্রসমূহ",
@@ -329,7 +330,8 @@ window.DNCC_DATA = {
       rw_show_all: "Show All Roads",
       rw_show_less: "Show Fewer",
       gov_tab_leaders: "Leadership",
-      gov_tab_directory: "Official Directory",
+      gov_tab_directory: "15-Box Directory",
+      gov_tab_depts: "19 Depts & Dashboards",
       gov_tab_eservices: "e-Services & Anthem",
       gov_tab_campaigns: "Campaigns & Gallery",
       mb_home: "Home",
@@ -349,9 +351,9 @@ window.DNCC_DATA = {
       aw_modal_title: "Stray Animal Abused Complaint Box",
 
       live_panel_title: "Daily Civic Status",
-      live_badge: "Live · 28 Dec 2026",
+      live_badge: "Live · 30 Dec 2026",
       metric_waste_label: "Daily Waste Cleared",
-      metric_waste_val: "3,627 Metric Tons",
+      metric_waste_val: "3,869 Metric Tons",
       metric_waste_tag: "Active",
       metric_vit_label: "Vitamin 'A' Plus Campaign",
       metric_vit_val: "Ward-Wise Camp Centers",
@@ -599,6 +601,30 @@ window.DNCC_DATA = {
   ],
 
   notices: [
+    {
+      cat: "order",
+      isNew: true,
+      day: { bn: "৩০", en: "30" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "অফিস আদেশ", en: "Office order" },
+      tagClass: "status-amber",
+      title: {
+        bn: "ঢাকা উত্তর সিটি কর্পোরেশনে ‘বেসিক কম্পিউটার বিষয়ক’ প্রশিক্ষণ এর আয়োজন সংক্রান্ত অফিস আদেশ",
+        en: "Office Order regarding organizing 'Basic Computer Skills' Training at Dhaka North City Corporation"
+      }
+    },
+    {
+      cat: "notice",
+      isNew: true,
+      day: { bn: "৩০", en: "30" },
+      month: { bn: "ডিসে ২৬", en: "Dec 26" },
+      tag: { bn: "স্বাস্থ্য ক্যাম্পেইন", en: "Vitamin A+" },
+      tagClass: "status-online",
+      title: {
+        bn: "জাতীয় ভিটামিন ‘এ’ প্লাস ক্যাপসুল ক্যাম্পেইন-২০২৬ (২য় রাউন্ড) খাওয়ানোর নির্ধারিত আঞ্চলিক ও ওয়ার্ড কেন্দ্রসমূহের বিজ্ঞপ্তি",
+        en: "Notice: Regional & Ward Centers for National Vitamin 'A' Plus Capsule Campaign 2026 (2nd Round)"
+      }
+    },
     {
       cat: "order",
       isNew: true,
@@ -1366,22 +1392,146 @@ window.DNCC_DATA = {
         { bn: "তথ্য অধিকার আইন ও বিধিমালা", en: "Laws and regulations", href: "#governance" },
         { bn: "বিবিধ তথ্য ও প্রতিবেদন (Miscellaneous)", en: "Miscellaneous", href: "#governance" }
       ]
+    },
+    {
+      id: "dir-innovation",
+      icon: "💡",
+      accent: "#059669",
+      title: { bn: "উদ্ভাবনী কার্যক্রম", en: "Innovative Activities" },
+      items: [
+        { bn: "প্রজ্ঞাপন/পরিপত্র/নীতিমালা", en: "Notifications / Circulars / Policies", href: "#notices" },
+        { bn: "ইনোভেশন টিম (Innovation Team)", en: "Innovation Team", href: "#governance" },
+        { bn: "বার্ষিক উদ্ভাবন কর্মপরিকল্পনা", en: "Annual Innovation Action Plan", href: "#governance" },
+        { bn: "উদ্ভাবনী প্রকল্পসমূহ (Smart Civic Apps)", en: "Innovative Projects", href: "app.html" }
+      ]
+    },
+    {
+      id: "dir-apa",
+      icon: "📊",
+      accent: "#2563eb",
+      title: { bn: "বার্ষিক কর্মসম্পাদন ব্যবস্থাপনা (APA)", en: "Annual Performance Agreement (APA)" },
+      items: [
+        { bn: "এপিএ টিম (APA Team)", en: "APA Team", href: "#governance" },
+        { bn: "চুক্তি ও মূল্যায়ন প্রতিবেদনসমূহ", en: "Agreements & Evaluation Reports", href: "#notices" },
+        { bn: "মন্ত্রণালয়/বিভাগের এপিএ মূল্যায়ন (Cabinet Div.)", en: "Ministry APA Evaluation (Cabinet Div.)", href: "https://cabinet.gov.bd" },
+        { bn: "এপিএএমএস ওয়েব লিংক (APAMS)", en: "APAMS Web Link (apams.cabinet.gov.bd)", href: "https://apams.cabinet.gov.bd" }
+      ]
+    },
+    {
+      id: "dir-charter",
+      icon: "📜",
+      accent: "#006a4e",
+      title: { bn: "সেবা প্রদান প্রতিশ্রুতি (সিটিজেন্স চার্টার)", en: "Citizen's Charter (Service Delivery)" },
+      items: [
+        { bn: "সেবা প্রদান প্রতিশ্রুতি ও সময়সীমা (SLA)", en: "Service Delivery Commitments (SLA)", href: "services.html#tax" },
+        { bn: "ফোকাল পয়েন্ট কর্মকর্তা / পরিবীক্ষণ কমিটি", en: "Focal Point Officer / Monitoring Committee", href: "#governance" },
+        { bn: "আইন / বিধি / নীতিমালা", en: "Laws / Rules / Policies", href: "services.html#trade" },
+        { bn: "ত্রৈমাসিক ও বার্ষিক পরিবীক্ষণ প্রতিবেদন", en: "Quarterly & Annual Monitoring Reports", href: "#notices" }
+      ]
+    },
+    {
+      id: "dir-erevenue",
+      icon: "💳",
+      accent: "#047857",
+      title: { bn: "ই-রেভিনিউ (e-Revenue)", en: "e-Revenue Automation" },
+      items: [
+        { bn: "নাগরিক পোর্টাল (erevenue.dncc.gov.bd)", en: "Citizen Portal (erevenue.dncc.gov.bd)", href: "https://erevenue.dncc.gov.bd/cp/cportal/cp/northcc.aspx" },
+        { bn: "অফিসার্স পোর্টাল (Officers Portal)", en: "Officers Portal", href: "https://erevenue.dncc.gov.bd/Default.aspx" },
+        { bn: "রেভিনিউ অটোমেশন হেল্পডেস্ক (১৬১০৬)", en: "Revenue Automation Helpdesk (16106)", href: "services.html#tax" },
+        { bn: "সিটি কর্পোরেশন আদর্শ কর তফসিল, ২০১৬", en: "City Corporation Ideal Tax Schedule 2016", href: "services.html#trade" }
+      ]
+    },
+    {
+      id: "dir-sgi",
+      icon: "🌆",
+      accent: "#0f766e",
+      title: { bn: "পরিচালন ব্যবস্থা উন্নয়ন কৌশলপত্র (SGI 2020–2030)", en: "SGI Strategic Plan (2020–2030)" },
+      items: [
+        { bn: "SGI পরিকল্পনা ও প্রতিবেদনসমূহ", en: "SGI Plans & Progress Reports", href: "#governance" },
+        { bn: "বার্ষিক বাজেট ও অডিট প্রতিবেদন", en: "Annual Budget & Financial Reports", href: "#notices" },
+        { bn: "সাধারণ সভা / স্থায়ী কমিটি / প্রবিধান ও উপ-আইন", en: "General Meeting / Standing Committees / Bylaws", href: "#notices" },
+        { bn: "নাগরিক সম্পৃক্তকরণ (Citizen Engagement)", en: "Citizen Engagement", href: "app.html" }
+      ]
+    },
+    {
+      id: "dir-graveyard",
+      icon: "🕌",
+      accent: "#b45309",
+      title: { bn: "স্মার্ট কবরস্থান ব্যবস্থাপনা সিস্টেম", en: "Smart Graveyard Management System" },
+      items: [
+        { bn: "স্মার্ট কবরস্থান ওয়েব পোর্টাল", en: "Smart Graveyard Web Portal", href: "services.html#other" },
+        { bn: "মোবাইল অ্যাপ (Google Play — DNCC Graveyard)", en: "Mobile App (Google Play — DNCC Graveyard)", href: "https://play.google.com/store/apps/details?id=com.data.graveyarddncc" },
+        { bn: "কবরস্থান ব্যবস্থাপনা নীতিমালা (PDF)", en: "Graveyard Management Policy (PDF)", href: "services.html#other" },
+        { bn: "সমাজ কল্যাণ বিভাগ যোগাযোগ", en: "Social Welfare Dept. Contact", href: "#dncc-map" }
+      ]
+    },
+    {
+      id: "dir-gpms",
+      icon: "🎯",
+      accent: "#4f46e5",
+      title: { bn: "সরকারি কর্মসম্পাদন পরিবীক্ষণ পদ্ধতি (GPMS)", en: "Govt. Performance Monitoring (GPMS)" },
+      items: [
+        { bn: "ভিশন, মিশন ও ৩ বছর মেয়াদী পরিকল্পনা", en: "Vision, Mission & 3-Year Strategic Plan", href: "#governance" },
+        { bn: "বার্ষিক প্রতিবেদন ও মূল্যায়ন", en: "Annual Reports & Review", href: "#notices" },
+        { bn: "অর্থের উৎস ও রাজস্ব কাঠামো", en: "Sources of Revenue & Finance", href: "services.html#tax" },
+        { bn: "জলবায়ু কর্ম পরিকল্পনা (Climate Action Plan)", en: "DNCC Climate Action Plan", href: "#dncc-map" }
+      ]
     }
+  ],
+
+  departments: [
+    { id: "dept-admin", bn: "প্রশাসক মহোদয়ের অফিস", en: "Office of the Administrator" },
+    { id: "dept-ceo", bn: "প্রধান নির্বাহী কর্মকর্তা মহোদয়ের অফিস", en: "Office of the Chief Executive Officer (CEO)" },
+    { id: "dept-sec", bn: "সচিব মহোদয়ের দপ্তর", en: "Office of the Secretary" },
+    { id: "dept-eng", bn: "প্রকৌশল বিভাগ", en: "Engineering Department" },
+    { id: "dept-ict", bn: "আইসিটি সেল", en: "ICT Cell" },
+    { id: "dept-smm", bn: "স্পেশাল মেট্রোপলিটন ম্যাজিস্ট্রেট এর দপ্তর", en: "Special Metropolitan Magistrate Court" },
+    { id: "dept-waste", bn: "বর্জ্য ব্যবস্থাপনা বিভাগ", en: "Waste Management Department" },
+    { id: "dept-em", bn: "নির্বাহী ম্যাজিস্ট্রেট এর দপ্তর", en: "Executive Magistrate Court" },
+    { id: "dept-sw", bn: "প্রধান সমাজ কল্যাণ ও বস্তি উন্নয়ন বিভাগ", en: "Chief Social Welfare & Slum Development Dept." },
+    { id: "dept-store", bn: "ভান্ডার ও ক্রয় বিভাগ", en: "Store & Purchase Department" },
+    { id: "dept-audit", bn: "নিরীক্ষা বিভাগ", en: "Audit Department" },
+    { id: "dept-trans", bn: "পরিবহন বিভাগ", en: "Transport Department" },
+    { id: "dept-estate", bn: "সম্পত্তি বিভাগ", en: "Estate & Property Department" },
+    { id: "dept-rev", bn: "রাজস্ব বিভাগ", en: "Revenue Department" },
+    { id: "dept-pr", bn: "জনসংযোগ বিভাগ", en: "Public Relations Department" },
+    { id: "dept-acc", bn: "হিসাব বিভাগ", en: "Accounts Department" },
+    { id: "dept-health", bn: "স্বাস্থ্য বিভাগ", en: "Health Department" },
+    { id: "dept-up", bn: "নগর পরিকল্পনা বিভাগ", en: "Urban Planning Department" },
+    { id: "dept-law", bn: "আইন বিভাগ", en: "Law Department" }
+  ],
+
+  dnccDashboards: [
+    { id: "db-dengue", tagBn: "লাইভ ড্যাশবোর্ড", tagEn: "Live Dashboard", bn: "ডিএনসিসি ডেঙ্গু ড্যাশবোর্ড ও দৈনিক পরিস্থিতি", en: "DNCC Dengue Live Dashboard & Daily Surveillance", href: "https://dnccinnovationlab.github.io/dengue-dashboard/", kw: "dengue dashboard aedes testing ডেঙ্গু ড্যাশবোর্ড" },
+    { id: "db-heat", tagBn: "তাপদাহ সতর্কতা", tagEn: "Heat Advisory", bn: "ডিএনসিসি হিট স্ট্রোক ড্যাশবোর্ড", en: "DNCC Heat Stroke Info Dashboard", href: "https://dnccinnovationlab.github.io/heat_stroke_info_dashboard/", kw: "heat stroke temperature cooling হিট স্ট্রোক তাপদাহ" },
+    { id: "db-vit-a", tagBn: "ভিটামিন ‘এ’ সাথী", tagEn: "Vitamin A+ Sathi", bn: "ডিএনসিসি ভিটামিন ‘এ’ সাথী (স্থায়ী ও ওয়ার্ডভিত্তিক কেন্দ্র)", en: "DNCC Vitamin 'A' Sathi (Permanent & Ward Centers)", href: "https://nhgourab.github.io/dncc-vitamin-a-sathi/", kw: "vitamin a plus sathi capsule camp ভিটামিন সাথী" },
+    { id: "db-grave-app", tagBn: "অ্যান্ড্রয়েড অ্যাপ", tagEn: "Android App", bn: "স্মার্ট কবরস্থান মোবাইল অ্যাপ (Google Play)", en: "DNCC Smart Graveyard Mobile App (Google Play)", href: "https://play.google.com/store/apps/details?id=com.data.graveyarddncc", kw: "smart graveyard android app google play কবরস্থান অ্যাপ" },
+    { id: "db-planting", tagBn: "সবুজায়ন ফরম", tagEn: "Green Dhaka Form", bn: "স্ট্রিট প্লান্টিং — ডিএনসিসি বৃক্ষরোপণ আবেদন ফরম", en: "Street Planting — DNCC Tree Plantation Request Form", href: "https://docs.google.com/forms/d/1yZESiKB_rzk6eA6MwQIzUSJNKh2GpCtr4qmwjrN1CYc/viewform", kw: "street planting tree climate green বৃক্ষরোপণ জলবায়ু" },
+    { id: "db-climate", tagBn: "জলবায়ু কর্মপরিকল্পনা", tagEn: "Climate Action", bn: "ডিএনসিসি জলবায়ু কর্ম পরিকল্পনা (Climate Action Plan)", en: "DNCC Climate Action Plan & Urban Resilience", href: "https://dncc.gov.bd/", kw: "climate action plan environment carbon জলবায়ু কর্ম পরিকল্পনা" },
+    { id: "db-mosquito", tagBn: "মশক নিধন", tagEn: "Mosquito Control", bn: "মশক নিধন কর্মপরিকল্পনা, সময়সূচি ও সুপারভাইজার (DNCC ও BMTF)", en: "Mosquito Kill Plan, Schedule & Supervisors (DNCC & BMTF)", href: "services.html#other", kw: "mosquito bmtf supervisor larvicide fogging মশক সুপারভাইজার বিএমটিএফ" },
+    { id: "db-ward-staff", tagBn: "ওয়ার্ড প্রশাসন", tagEn: "Ward Directory", bn: "ওয়ার্ডের দায়িত্বপ্রাপ্ত কর্মকর্তা, পরিচ্ছন্নতা কর্মবন্টন ও ওয়ার্ড সচিব", en: "Ward Officers (Health/Waste), Cleaning Staff Distribution & Ward Secretaries", href: "#dncc-map", kw: "ward secretary cleaning staff distribution officer ওয়ার্ড সচিব পরিচ্ছন্নতা কর্মবন্টন" },
+    { id: "db-damfa", tagBn: "বিশেষায়িত সেবা", tagEn: "Specialized Service", bn: "ডি.এ.এম.এফ.এ (DAMFA), জিআইএস ম্যাপ ক্রয় ও ধূমপানমুক্ত নির্দেশিকা", en: "DAMFA, GIS Map Purchase, Smoke-Free Guidelines & Equipment Rental", href: "services.html#other", kw: "damfa gis map smoke free equipment rental ডিএএমএফএ জিআইএস ম্যাপ ধূমপান যন্ত্রপাতি" },
+    { id: "db-bdris", tagBn: "নিবন্ধন পোর্টাল", tagEn: "National Registry", bn: "জন্ম ও মৃত্যু নিবন্ধন অনলাইন আবেদন (BDRIS) ও নিবন্ধক তালিকা", en: "Birth & Death Registration Online (BDRIS) & Zone Registrars", href: "https://bdris.gov.bd/br/application", kw: "bdris birth death registrar জন্ম মৃত্যু নিবন্ধন" },
+    { id: "db-grs", tagBn: "কেন্দ্রীয় অভিযোগ", tagEn: "National GRS", bn: "কেন্দ্রীয় অভিযোগ প্রতিকার ব্যবস্থা (grs.gov.bd) ও অনিক কর্মকর্তা", en: "Central Grievance Redress System (grs.gov.bd) & Anik Officers", href: "https://www.grs.gov.bd/", kw: "grs grievance anik appellate অভিযোগ অনিক" },
+    { id: "db-liupcp", tagBn: "নগর উন্নয়ন", tagEn: "Urban Poverty", bn: "এলআইইউপিসিপি (LIUPCP) প্রান্তিক জনগোষ্ঠীর জীবনমান উন্নয়ন ও বাংলাদেশ ই-ডিরেক্টরি", en: "LIUPCP Urban Poverty Reduction & Bangladesh e-Directory", href: "https://edirectory.portal.gov.bd/", kw: "liupcp urban poverty edirectory এলআইইউপিসিপি ই-ডিরেক্টরি" }
   ],
 
   sidebarData: {
     internalServices: [
-      { id: "webmail", bn: "ওয়েবমেইল (DNCC Webmail)", en: "Webmail (Official DNCC Mail)", href: "https://webmail.dncc.gov.bd", tone: "slate" },
-      { id: "erevenue", bn: "ই-রেভিনিউ (হোল্ডিং ট্যাক্স ও ট্রেড)", en: "e-Revenue (Holding Tax & Trade)", href: "services.html#tax", tone: "emerald" }
+      { id: "webmail", bn: "ওয়েবমেইল (mail.dncc.gov.bd)", en: "Webmail (mail.dncc.gov.bd)", href: "https://mail.dncc.gov.bd/", tone: "slate" },
+      { id: "erevenue", bn: "ই-রেভিনিউ নাগরিক পোর্টাল (হোল্ডিং ও ট্রেড)", en: "e-Revenue Citizen Portal (Holding & Trade)", href: "https://erevenue.dncc.gov.bd/cp/cportal/cp/northcc.aspx", tone: "emerald" }
     ],
     centralServices: [
-      { id: "mygov", bn: "মাইগভ (myGov — এক ঠিকানায় সরকারি সেবা)", en: "myGov — All Govt Services in One Place", href: "https://mygov.bd" },
+      { id: "mygov", bn: "মাইগভ (myGov — এক ঠিকানায় সরকারি সেবা)", en: "myGov — All Govt Services in One Place", href: "https://www.mygov.bd/" },
       { id: "dept-digital", bn: "এই দপ্তরের ডিজিটাল সেবাসমূহ", en: "Digital Services of this Department", href: "services.html" }
     ],
     importantLinks: [
-      { bn: "বাংলাদেশ কর্মচারী কল্যাণ বোর্ড (BKKB) এর ওয়েবসাইট লিংক", en: "Bangladesh Employees Welfare Board (BKKB) Website", href: "https://bkkb.gov.bd" },
-      { bn: "সরকারি অফিসের নতুন ওয়েবসাইটের আবেদন", en: "Application for new website of government office", href: "https://bangladesh.gov.bd" },
-      { bn: "ই-জিপি দরপত্র পোর্টাল (e-GP Bangladesh)", en: "e-GP Tender Portal Bangladesh", href: "https://www.eprocure.gov.bd" }
+      { bn: "স্থানীয় সরকার বিভাগ / মন্ত্রণালয় (lgd.gov.bd)", en: "Local Government Division (lgd.gov.bd)", href: "https://lgd.gov.bd/" },
+      { bn: "জন্ম ও মৃত্যু নিবন্ধন পোর্টাল (BDRIS)", en: "Birth & Death Registration (BDRIS)", href: "https://bdris.gov.bd/br/application" },
+      { bn: "বাংলাদেশ কর্মচারী কল্যাণ বোর্ড (BKKB)", en: "Bangladesh Employees Welfare Board (BKKB)", href: "https://bkkb.portal.gov.bd/" },
+      { bn: "বাংলাদেশ ই-ডিরেক্টরি ও এলআইইউপিসিপি (LIUPCP)", en: "Bangladesh e-Directory & LIUPCP Urban Poverty", href: "https://edirectory.portal.gov.bd/" },
+      { bn: "সরকারি অফিসের নতুন ওয়েবসাইটের আবেদন", en: "Application for new website of government office", href: "https://pms.portal.gov.bd/office/outauth_new_office" },
+      { bn: "ই-জিপি দরপত্র পোর্টাল (e-GP Bangladesh)", en: "e-GP Tender Portal Bangladesh", href: "https://www.eprocure.gov.bd/" }
     ],
     innovationCorner: [
       { bn: "প্রজ্ঞাপন-পরিপত্র-নীতিমালা", en: "Notifications-Circulars-Policies", href: "#notices" },
@@ -1390,12 +1540,12 @@ window.DNCC_DATA = {
       { bn: "উদ্ভাবনী প্রকল্পসমূহ (Innovative projects)", en: "Innovative projects", href: "app.html" }
     ],
     investmentEducation: [
-      { bn: "বিনিয়োগ শিক্ষা ওয়েবসাইট লিংক (BSEC)", en: "Investment Education Website link", href: "https://financialliteracybd.com" },
-      { bn: "বিনিয়োগ শিক্ষা ইউটিউব লিংক", en: "Investment Education YouTube link", href: "https://www.youtube.com" }
+      { bn: "বিনিয়োগ শিক্ষা ওয়েবসাইট লিংক (finlitbd.com)", en: "Investment Education Website link (finlitbd.com)", href: "https://finlitbd.com/" },
+      { bn: "বিনিয়োগ শিক্ষা ইউটিউব লিংক", en: "Investment Education YouTube link", href: "https://www.youtube.com/@financialliteracyprogramba6178" }
     ],
     socialMedia: [
-      { name: "YouTube", bn: "ডিএনসিসি ইউটিউব চ্যানেল", en: "DNCC Official YouTube", href: "https://www.youtube.com" },
-      { name: "Facebook", bn: "ডিএনসিসি অফিশিয়াল ফেসবুক পেজ", en: "DNCC Official Facebook", href: "https://www.facebook.com" }
+      { name: "YouTube", bn: "ডিএনসিসি ইউটিউব চ্যানেল", en: "DNCC Official YouTube", href: "https://www.youtube.com/channel/UCsdvo0dmOKFdcVJu1UYRBMg" },
+      { name: "Facebook", bn: "ডিএনসিসি অফিশিয়াল ফেসবুক পেজ", en: "DNCC Official Facebook", href: "https://www.facebook.com/dncc.gov.bd/" }
     ],
     nationalAnthem: {
       titleBn: "জাতীয় সংগীত — আমার সোনার বাংলা",

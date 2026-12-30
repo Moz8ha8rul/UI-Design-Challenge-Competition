@@ -853,6 +853,35 @@
       });
     });
 
+    // 15. All 19 Official DNCC Departments & 12 Live DNCC Dashboards / Specialized Services
+    (DATA.departments || []).forEach((d) => {
+      pushItem({
+        id: d.id,
+        domain: "charter",
+        title: { bn: d.bn, en: d.en },
+        sub: { bn: "ঢাকা উত্তর সিটি কর্পোরেশনের অফিশিয়াল বিভাগ (১৯টি বিভাগ)", en: "Official Department of Dhaka North City Corporation (19 Departments)" },
+        badge: { bn: "ডিএনসিসি বিভাগ", en: "DNCC Dept." },
+        badgeClass: "status-info",
+        href: "index.html#governance",
+        keywords: `department division office bibhag ${d.bn} ${d.en} বিভাগ দপ্তর অফিস`,
+        boost: 5
+      });
+    });
+
+    (DATA.dnccDashboards || []).forEach((db) => {
+      pushItem({
+        id: db.id,
+        domain: "facility",
+        title: { bn: db.bn, en: db.en },
+        sub: { bn: `${db.tagBn} · ঢাকা উত্তর সিটি কর্পোরেশন`, en: `${db.tagEn} · Dhaka North City Corporation` },
+        badge: { bn: db.tagBn, en: db.tagEn },
+        badgeClass: "status-online",
+        href: db.href,
+        keywords: `${db.kw} ${db.bn} ${db.en}`,
+        boost: 9
+      });
+    });
+
     cachedUnifiedIndex = items;
     return items;
   }
@@ -3131,6 +3160,45 @@
     window.addEventListener("hashchange", syncGovHash);
   }
 
+  function renderDepartmentsAndDashboards(targetEl) {
+    const host = targetEl || document.getElementById("dncc-depts-host");
+    if (!host) return;
+    const lang = state.lang;
+    const depts = DATA.departments || [];
+    const boards = DATA.dnccDashboards || [];
+
+    host.innerHTML = `
+      <div style="margin-bottom:20px">
+        <h3 style="margin:0 0 10px;font-size:1.05rem;color:var(--brand-900)">${lang === "bn" ? "ডিএনসিসি'র সকল ১৯টি অফিশিয়াল বিভাগ ও দপ্তর" : "All 19 Official DNCC Departments & Offices"}</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">
+          ${depts.map((d, i) => `
+            <div style="padding:10px 12px;border-radius:10px;background:var(--surface-subtle);border:1px solid var(--border-subtle);font-size:0.84rem;font-weight:600;color:var(--ink-800);display:flex;align-items:center;gap:8px">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--brand-50);color:var(--brand-700);font-size:0.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${i + 1}</span>
+              <span>${escapeHtml(d[lang])}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;color:var(--brand-900)">${lang === "bn" ? "লাইভ ডিএনসিসি ড্যাশবোর্ড ও বিশেষায়িত পোর্টালসমূহ" : "Live DNCC Dashboards, Apps & Specialized Portals"}</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px">
+          ${boards.map((b) => {
+            const safeUrl = sanitizeHref(b.href);
+            const isExt = safeUrl.startsWith("https://");
+            return `
+              <a href="${escapeHtml(safeUrl)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ""} style="padding:12px 14px;border-radius:12px;background:var(--surface-card);border:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:6px;transition:border-color 0.15s ease">
+                <span class="status-pill status-online" style="align-self:flex-start">${escapeHtml(lang === "bn" ? b.tagBn : b.tagEn)}</span>
+                <strong style="font-size:0.88rem;color:var(--ink-900);line-height:1.35">${escapeHtml(b[lang])}</strong>
+                <span style="font-size:0.78rem;font-weight:700;color:var(--brand-700)">${isExt ? (lang === "bn" ? "অফিশিয়াল পোর্টাল খুলুন ↗" : "Open Official Portal ↗") : (lang === "bn" ? "বিস্তারিত দেখুন →" : "View Details →")}</span>
+              </a>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function renderAll() {
     applyAccessibility();
     applyTranslations();
@@ -3139,6 +3207,7 @@
     renderZoneFinder();
     renderLeaders();
     renderDirectoryBoxes();
+    renderDepartmentsAndDashboards();
     renderSidebarLeaders();
     renderSidebarWidgets();
     renderVictoryCampaign();
@@ -3434,6 +3503,7 @@
     renderSlaTable,
     renderAllHotlinesModal,
     renderDirectoryBoxes,
+    renderDepartmentsAndDashboards,
     renderSidebarLeaders,
     renderSidebarWidgets,
     renderVictoryCampaign,

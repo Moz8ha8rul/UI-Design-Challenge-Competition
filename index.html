@@ -27,15 +27,13 @@
     <header class="main-nav-bar" style="border-bottom:none">
       <div class="container nav-inner">
         <a href="index.html" class="brand-lockup">
-          <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-            <circle cx="22" cy="22" r="21" fill="#006A4E" stroke="#A7F3D0" stroke-width="2" />
-            <circle cx="22" cy="22" r="10" fill="#B91C1C" />
-            <path d="M22 14L24.5 20H19.5L22 14Z" fill="#FFFFFF" />
-            <rect x="17" y="21" width="10" height="6" rx="1.5" fill="#FFFFFF" />
-          </svg>
+          <img src="assets/dncc-logo.svg" alt="ঢাকা উত্তর সিটি কর্পোরেশন অফিশিয়াল লোগো (DNCC Official Logo)" class="brand-emblem" width="46" height="46" />
           <span class="brand-text">
             <span class="brand-title" data-i18n="brand_title">ঢাকা উত্তর সিটি কর্পোরেশন</span>
-            <span class="brand-sub" data-i18n="brand_sub">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+            <span class="brand-sub" style="display:inline-flex;align-items:center;gap:5px">
+              <img src="assets/bd-govt-logo.png" alt="" width="15" height="15" style="display:inline-block;vertical-align:middle" />
+              <span data-i18n="brand_sub">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+            </span>
           </span>
         </a>
 
@@ -417,7 +415,8 @@
 
           <div class="gov-tabs-bar" role="tablist" aria-label="Governance and directory tabs">
             <button type="button" class="gov-tab-btn active" role="tab" aria-selected="true" data-gov-tab="leaders" data-i18n="gov_tab_leaders">নেতৃত্ব ও প্রশাসন</button>
-            <button type="button" class="gov-tab-btn" role="tab" aria-selected="false" data-gov-tab="directory" data-i18n="gov_tab_directory">৮-বিভাগ ডিরেক্টরি</button>
+            <button type="button" class="gov-tab-btn" role="tab" aria-selected="false" data-gov-tab="directory" data-i18n="gov_tab_directory">১৫-বিভাগ ডিরেক্টরি</button>
+            <button type="button" class="gov-tab-btn" role="tab" aria-selected="false" data-gov-tab="depts" data-i18n="gov_tab_depts">১৯ বিভাগ ও ড্যাশবোর্ড</button>
             <button type="button" class="gov-tab-btn" role="tab" aria-selected="false" data-gov-tab="eservices" data-i18n="gov_tab_eservices">ই-সেবা ও জাতীয় সংগীত</button>
             <button type="button" class="gov-tab-btn" role="tab" aria-selected="false" data-gov-tab="campaigns" data-i18n="gov_tab_campaigns">কার্যক্রম ও গ্যালারি</button>
           </div>
@@ -428,6 +427,10 @@
 
           <div id="directory" class="gov-tab-pane" data-gov-pane="directory">
             <div id="directory-grid" class="directory-grid"></div>
+          </div>
+
+          <div id="departments" class="gov-tab-pane" data-gov-pane="depts">
+            <div id="dncc-depts-host"></div>
           </div>
 
           <div class="gov-tab-pane" data-gov-pane="eservices">
