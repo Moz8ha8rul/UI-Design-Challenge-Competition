@@ -4785,7 +4785,7 @@ html.high-contrast .rw-view-btn.active {
     font-size: 0.88rem;
   }
   .fluent-header .brand-sub {
-    display: none;
+    display: none !important;
   }
   .fluent-header .header-actions {
     gap: 6px;
@@ -4817,5 +4817,391 @@ html.high-contrast .rw-view-btn.active {
   }
   .quick-actions-wrap {
     margin-top: 16px;
+  }
+}
+
+/* ==========================================================================
+   IMPECCABLE HICK'S-LAW POLISH (Warm Limestone Surface + Authentic Zone Hub)
+   ========================================================================== */
+body.fluent-page {
+  --surface-page: #f5f6f2;
+  --surface-subtle: #edf1ee;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  background: var(--surface-page);
+}
+
+body.fluent-page .card-panel {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+}
+
+body.fluent-page .rw-section-panel {
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-700);
+  background: #ffffff;
+}
+
+/* Slim Official Gov Bar (National Portal + Vitamin A+ Campaign) */
+.official-notice-ribbon {
+  background: #04392b;
+  color: #d1fae5;
+  font-size: 0.79rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.official-ribbon-inner {
+  min-height: 34px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.official-ribbon-campaign {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ecfdf5;
+  font-weight: 500;
+}
+
+.official-ribbon-pill {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fef08a;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+/* Integrated Hero Search (Soft Limestone Tint — No Harsh White Sticker) */
+body.fluent-page .hero-search-form {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(167, 243, 208, 0.35);
+  box-shadow: 0 12px 32px rgba(2, 44, 34, 0.24);
+}
+
+/* Hick's Law 4-Tile Primary Task Row */
+.quick-actions-grid.hicks-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quick-actions-grid.hicks-four .quick-action-tile {
+  padding: 18px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.quick-actions-grid.hicks-four .quick-action-tile:hover {
+  border-color: var(--brand-600);
+  box-shadow: 0 10px 26px rgba(6, 78, 59, 0.1);
+}
+
+.qa-tile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quick-actions-grid.hicks-four .qa-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.quick-actions-grid.hicks-four .qa-tile-title {
+  font-size: 0.95rem;
+}
+
+/* Calm Semantic Dot Indicators for Road Works (Replaces Loud 5px Colored Bars) */
+body.fluent-page .rw-compact-row,
+body.fluent-page .rw-card {
+  border: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+  background: #fcfcfa;
+}
+
+body.fluent-page .rw-compact-row:hover,
+body.fluent-page .rw-card:hover {
+  background: #ffffff;
+  border-color: var(--brand-200);
+}
+
+.rw-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.rw-status-dot.closed { background: var(--crimson-600); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15); }
+.rw-status-dot.partial { background: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15); }
+.rw-status-dot.night { background: var(--blue-700); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15); }
+
+body.fluent-page .rw-kpi-btn {
+  background: var(--surface-subtle);
+  border: 1px solid transparent;
+}
+
+body.fluent-page .rw-kpi-btn.active {
+  background: #ffffff;
+  border-color: var(--brand-700);
+  box-shadow: 0 2px 10px rgba(6, 78, 59, 0.08);
+}
+
+body.fluent-page .rw-kpi-btn.sev-closed.active { border-color: var(--crimson-600); }
+body.fluent-page .rw-kpi-btn.sev-partial.active { border-color: #d97706; }
+body.fluent-page .rw-kpi-btn.sev-night.active { border-color: var(--blue-700); }
+
+/* Authentic Zone, Ward & Nagar Bhaban Hub (Zero Fake Polygons) */
+.zone-hub-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.zone-stat-pill {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.zone-stat-pill strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--brand-900);
+  line-height: 1.2;
+}
+
+.zone-stat-pill span {
+  font-size: 0.76rem;
+  color: var(--ink-600);
+  font-weight: 600;
+}
+
+.zone-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+
+.zone-chip-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #fcfcfa;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s ease;
+  min-height: 54px;
+}
+
+.zone-chip-btn:hover {
+  border-color: var(--brand-600);
+  background: var(--brand-50);
+}
+
+.zone-chip-btn.active {
+  background: var(--brand-700);
+  border-color: var(--brand-700);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 106, 78, 0.18);
+}
+
+.zone-chip-num {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--brand-900);
+}
+
+.zone-chip-wards {
+  font-size: 0.72rem;
+  color: var(--ink-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.zone-chip-btn.active .zone-chip-num,
+.zone-chip-btn.active .zone-chip-wards {
+  color: #ffffff;
+}
+
+.zone-boundaries-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--ink-600);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.zone-boundaries-note strong {
+  color: var(--ink-900);
+}
+
+.section-head-clean {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.section-head-clean h2 {
+  margin: 0;
+  font-size: 1.36rem;
+  letter-spacing: -0.015em;
+}
+
+.fluent-stack {
+  gap: 32px;
+}
+
+/* High Contrast WCAG AAA support for new polished classes */
+html.high-contrast body.fluent-page,
+html.high-contrast body.app-mode.fluent-page {
+  --surface-page: #000000;
+  --surface-card: #0a0a0a;
+  --surface-subtle: #141414;
+  --border-subtle: #facc15;
+  --border-strong: #ffffff;
+  --brand-900: #facc15;
+  --ink-900: #ffffff;
+  --ink-700: #f8fafc;
+  --ink-600: #e2e8f0;
+  --ink-500: #cbd5e1;
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast body.fluent-page .card-panel,
+html.high-contrast body.fluent-page .rw-compact-row,
+html.high-contrast body.fluent-page .rw-card,
+html.high-contrast .zone-stat-pill,
+html.high-contrast .zone-chip-btn,
+html.high-contrast .zone-boundaries-note,
+html.high-contrast .official-notice-ribbon,
+html.high-contrast .rw-view-switch,
+html.high-contrast #dncc-depts-host a,
+html.high-contrast #dncc-depts-host > div > div > div {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #facc15 !important;
+}
+
+html.high-contrast .zone-stat-pill strong,
+html.high-contrast .zone-chip-num,
+html.high-contrast #dncc-depts-host h3,
+html.high-contrast .gov-footer-band a {
+  color: #facc15 !important;
+}
+
+html.high-contrast .tech-pill {
+  background: #141414 !important;
+  color: #facc15 !important;
+  border-color: #facc15 !important;
+}
+
+html.high-contrast .zone-stat-pill span,
+html.high-contrast .zone-chip-wards,
+html.high-contrast .gov-footer-band,
+html.high-contrast .gov-footer-band p,
+html.high-contrast .gov-footer-band div,
+html.high-contrast .gov-footer-band span,
+html.high-contrast .rw-view-btn {
+  color: #ffffff !important;
+}
+
+html.high-contrast .pdf-pill {
+  background: #141414 !important;
+  color: #facc15 !important;
+  border: 1.5px solid #facc15 !important;
+}
+
+html.high-contrast .pdf-pill:hover {
+  background: #facc15 !important;
+  color: #000000 !important;
+}
+
+html.high-contrast .form-input,
+html.high-contrast .form-select,
+html.high-contrast .form-textarea,
+html.high-contrast .hero-search-form {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #facc15 !important;
+}
+
+html.high-contrast .form-input::placeholder,
+html.high-contrast .hero-search-input::placeholder {
+  color: #cbd5e1 !important;
+}
+
+html.high-contrast .zone-chip-btn.active,
+html.high-contrast .rw-view-btn.active {
+  background: #facc15 !important;
+  color: #000000 !important;
+}
+
+html.high-contrast .zone-chip-btn.active *,
+html.high-contrast .rw-view-btn.active * {
+  color: #000000 !important;
+}
+
+@media (max-width: 1080px) {
+  .quick-actions-grid.hicks-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zone-pill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zone-hub-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .quick-actions-grid.hicks-four {
+    grid-template-columns: 1fr;
+  }
+  body.fluent-page .card-panel {
+    padding: 18px;
+    border-radius: 14px;
+  }
+  .official-ribbon-campaign {
+    display: none;
   }
 }

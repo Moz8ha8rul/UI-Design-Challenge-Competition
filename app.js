@@ -335,6 +335,12 @@
     return String(str || "").replace(/[০-৯]/g, (d) => BN_DIGITS[d] || d);
   }
 
+  const EN_TO_BN_DIGITS = { "0": "০", "1": "১", "2": "২", "3": "৩", "4": "৪", "5": "৫", "6": "৬", "7": "৭", "8": "৮", "9": "৯" };
+  function toLocalizedDigits(val, lang) {
+    const s = String(val == null ? "" : val);
+    return lang === "bn" ? s.replace(/[0-9]/g, (d) => EN_TO_BN_DIGITS[d] || d) : bnToEnDigits(s);
+  }
+
   function normalizeSearchText(str) {
     return bnToEnDigits(str)
       .toLowerCase()
@@ -1043,6 +1049,8 @@
 
     const z = DATA.zones.find((item) => String(item.id) === sel.value) || DATA.zones[0];
     const zoneAreas = (DATA.neighborhoods || []).filter((n) => n.zoneId === z.id);
+    const zoneRoadWorks = (DATA.roadWorks || []).filter((r) => r.zoneId === z.id);
+    const officeMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("DNCC " + z.officeEn)}`;
     const areaLine = matchedArea
       ? `<div class="zone-match-pill">✓ ${state.lang === "bn" ? `পাওয়া গেছে: ${matchedArea.bn} (${matchedArea.wardBn})` : `Matched: ${matchedArea.en} (${matchedArea.wardEn})`}</div>`
       : (zoneAreas.length ? `<div class="zone-result-meta">${state.lang === "bn" ? "প্রধান এলাকাসমূহ" : "Key Areas"}: ${zoneAreas.map((a) => state.lang === "bn" ? a.bn : a.en).join(" · ")}</div>` : "");
@@ -1052,8 +1060,22 @@
       <div class="zone-result-name">${state.lang === "bn" ? `আঞ্চলিক নির্বাহী কর্মকর্তার কার্যালয়, ${z.bn}` : `Regional Executive Officer, ${z.en}`}</div>
       <div class="zone-result-meta">${state.lang === "bn" ? "অন্তর্ভুক্ত ওয়ার্ড" : "Covered Wards"}: <strong>${state.lang === "bn" ? z.wards : z.wardsEn}</strong></div>
       <div class="zone-result-meta">${state.lang === "bn" ? "ঠিকানা" : "Address"}: ${state.lang === "bn" ? z.office : z.officeEn}</div>
-      <div class="zone-result-meta">${state.lang === "bn" ? "ফোন" : "Phone"}: <a href="tel:${bnToEnDigits(z.phone).replace(/[^0-9+]/g, "")}" style="color:var(--brand-700);font-weight:700;text-decoration:underline">${z.phone}</a></div>
+      <div class="zone-result-meta">${state.lang === "bn" ? "ফোন" : "Phone"}: <a href="tel:${bnToEnDigits(z.phone).replace(/[^0-9+]/g, "")}" style="color:var(--brand-700);font-weight:700;text-decoration:underline">${escapeHtml(state.lang === "en" ? bnToEnDigits(z.phone) : z.phone)}</a></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <a href="${escapeHtml(sanitizeHref(officeMapsUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${state.lang === "bn" ? "অফিসের অবস্থান (Google Maps) ↗" : "Office on Google Maps ↗"}</a>
+        ${zoneRoadWorks.length ? `<button type="button" class="btn btn-crimson btn-sm" data-zone-rw-jump="${z.id}">${state.lang === "bn" ? `এই অঞ্চলে ${zoneRoadWorks.length}টি সড়কে কাজ চলছে →` : `${zoneRoadWorks.length} Active Road Work${zoneRoadWorks.length > 1 ? "s" : ""} Here →`}</button>` : ""}
+      </div>
     `;
+
+    const jumpBtn = out.querySelector("[data-zone-rw-jump]");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", () => {
+        state.roadWorkZone = String(z.id);
+        renderRoadWorks();
+        const rwSec = document.getElementById("road-works");
+        if (rwSec) rwSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   }
 
   function renderLeaders() {
@@ -1151,6 +1173,15 @@
     });
   }
 
+  function switchInAppTab(tabName) {
+    const tabBtn = document.querySelector(`[data-app-tab="${tabName}"]`);
+    if (tabBtn) {
+      tabBtn.click();
+      return true;
+    }
+    return false;
+  }
+
   function handleUnifiedResultActivate(item, closeFn) {
     if (item.isTel) {
       window.location.href = sanitizeHref(item.href);
@@ -1165,33 +1196,62 @@
         renderAnimalComplaintBox(awModalBody, { inModal: true });
         return;
       }
+      if (switchInAppTab("track")) {
+        if (closeFn) closeFn();
+        setTimeout(() => {
+          const box = document.getElementById("app-animal-box-host");
+          if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+        return;
+      }
     }
     if (item.roadWorkId) {
       const rw = (DATA.roadWorks || []).find((r) => r.id === item.roadWorkId);
       const rwSec = document.getElementById("road-works");
       if (rw && rwSec) {
         if (closeFn) closeFn();
-        rwSec.scrollIntoView({ behavior: "smooth", block: "start" });
-        openRoadWorkModal(rw);
+        switchInAppTab("wards");
+        setTimeout(() => {
+          rwSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          openRoadWorkModal(rw);
+        }, 40);
         return;
       }
     }
     if (item.zoneId && document.getElementById("zone-select")) {
       if (closeFn) closeFn();
+      switchInAppTab("wards");
       state.zoneAreaQuery = "";
       const areaIn = document.getElementById("zone-area-input");
       if (areaIn) areaIn.value = "";
       const sel = document.getElementById("zone-select");
       sel.value = String(item.zoneId);
       renderZoneFinder();
-      document.getElementById("zones").scrollIntoView({ behavior: "smooth", block: "center" });
+      renderAdminMap();
+      setTimeout(() => {
+        const zTarget = document.getElementById("zones") || document.getElementById("zone-result") || sel;
+        if (zTarget) zTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
       return;
     }
     if (item.noticeCat && document.getElementById("notice-list")) {
       if (closeFn) closeFn();
+      switchInAppTab("services");
       state.noticeTab = item.noticeCat === "notice" ? "all" : item.noticeCat;
       renderNotices();
-      document.getElementById("notices").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => {
+        const nTarget = document.getElementById("notices") || document.getElementById("notice-list");
+        if (nTarget) nTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return;
+    }
+    if (item.href === "index.html#departments" && document.getElementById("dncc-depts-host")) {
+      if (closeFn) closeFn();
+      if (!switchInAppTab("services")) applyGovTab("depts");
+      setTimeout(() => {
+        const dTarget = document.getElementById("dncc-depts-host");
+        if (dTarget) dTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
       return;
     }
     if (item.innerCat && document.getElementById("inner-action-cards")) {
@@ -2296,11 +2356,40 @@
           ${box.items.map((it) => {
             const safeUrl = sanitizeHref(it.href);
             const isExt = safeUrl.startsWith("https://");
-            return `<li><a href="${escapeHtml(safeUrl)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(it[lang])}</a></li>`;
+            return `<li><a href="${escapeHtml(safeUrl)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ""} data-dir-href="${escapeHtml(safeUrl)}">${escapeHtml(it[lang])}</a></li>`;
           }).join("")}
         </ul>
       </article>
     `).join("");
+
+    if (document.querySelector("[data-app-tab]")) {
+      host.querySelectorAll("a[data-dir-href]").forEach((a) => {
+        const href = a.getAttribute("data-dir-href") || "";
+        if (!href.startsWith("#")) return;
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (href === "#dncc-map" || href === "#zones") {
+            switchInAppTab("wards");
+            setTimeout(() => {
+              const t = document.getElementById("dncc-map") || document.getElementById("zone-select");
+              if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 60);
+          } else if (href === "#notices") {
+            const t = document.getElementById("notice-list");
+            if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else if (href === "#governance") {
+            switchInAppTab("track");
+            setTimeout(() => {
+              const t = document.getElementById("sidebar-leaders-host");
+              if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 60);
+          } else if (href === "#departments") {
+            const t = document.getElementById("dncc-depts-host");
+            if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    }
   }
 
   function openLeaderModal(leader) {
@@ -2618,114 +2707,57 @@
       nagarHost.innerHTML = `
         <div class="nagar-bhaban-box">
           <div>
-            <div style="font-size:0.78rem;font-weight:700;color:var(--crimson-700)">📍 ${lang === "bn" ? am.officeCoords.nameBn : am.officeCoords.nameEn}</div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--brand-700);text-transform:uppercase;letter-spacing:0.02em">${escapeHtml(lang === "bn" ? am.officeCoords.nameBn : am.officeCoords.nameEn)}</div>
             <div style="font-size:0.88rem;color:var(--ink-700);margin-top:3px">${escapeHtml(lang === "bn" ? am.officeCoords.addressBn : am.officeCoords.addressEn)}</div>
           </div>
-          <a href="${escapeHtml(sanitizeHref(am.officeCoords.mapsUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${lang === "bn" ? "গুগল ম্যাপে দেখুন ↗" : "Open in Maps ↗"}</a>
+          <a href="${escapeHtml(sanitizeHref(am.officeCoords.mapsUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${lang === "bn" ? "নগর ভবন (Google Maps) ↗" : "Nagar Bhaban on Maps ↗"}</a>
         </div>
       `;
     }
 
     if (!mapHost) return;
-    const zonePolys = [
-      { id: 6, fill: "#fde68a", d: "M85,35 L165,30 L175,115 L95,120 Z", lx: 112, ly: 76 },
-      { id: 1, fill: "#fca5a5", d: "M165,55 L220,55 L228,135 L175,135 Z", lx: 180, ly: 98 },
-      { id: 7, fill: "#bfdbfe", d: "M220,45 L295,45 L290,145 L228,145 Z", lx: 238, ly: 96 },
-      { id: 8, fill: "#93c5fd", d: "M295,35 L355,60 L355,155 L290,145 Z", lx: 302, ly: 102 },
-      { id: 2, fill: "#a7f3d0", d: "M60,145 L170,145 L170,225 L65,220 Z", lx: 96, ly: 188 },
-      { id: 9, fill: "#fbcfe8", d: "M235,155 L355,155 L345,235 L235,230 Z", lx: 274, ly: 196 },
-      { id: 4, fill: "#6ee7b7", d: "M55,222 L165,226 L160,295 L50,288 Z", lx: 88, ly: 262 },
-      { id: 3, fill: "#fef08a", d: "M175,215 L252,222 L245,342 L175,340 Z", lx: 194, ly: 286 },
-      { id: 10, fill: "#bae6fd", d: "M252,232 L352,238 L342,328 L248,325 Z", lx: 278, ly: 285 },
-      { id: 5, fill: "#fed7aa", d: "M65,292 L172,296 L172,360 L82,358 Z", lx: 104, ly: 330 }
-    ];
-
-    const rwPins = (DATA.roadWorks || []).map((rw) => {
-      const pinColor = rw.severity === "closed" ? "#dc2626" : rw.severity === "partial" ? "#d97706" : "#1d4ed8";
-      return `
-        <g class="map-rw-pin" data-map-rw="${escapeHtml(rw.id)}" tabindex="0" role="button" aria-label="${escapeHtml(rw.road[lang])}">
-          <title>${escapeHtml(rw.road[lang])} — ${escapeHtml(rw.delay[lang])}</title>
-          <circle cx="${rw.mx}" cy="${rw.my}" r="11" class="map-rw-ring" stroke="${pinColor}" />
-          <circle cx="${rw.mx}" cy="${rw.my}" r="6.5" fill="${pinColor}" stroke="#ffffff" stroke-width="1.8" />
-          <text x="${rw.mx}" y="${rw.my + 3}" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff" pointer-events="none">!</text>
-        </g>
-      `;
-    }).join("");
-
     mapHost.innerHTML = `
-      <div class="admin-map-grid">
-        <div class="dncc-map-frame">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-            <strong style="font-size:0.9rem;color:var(--brand-900)">${lang === "bn" ? "ঢাকা উত্তর সিটি কর্পোরেশন (প্রশাসনিক ও সড়ক নির্মাণ মানচিত্র)" : "Dhaka North City Corporation (Admin & Road Works Map)"}</strong>
-            <span style="font-size:0.74rem;color:var(--ink-600)">${lang === "bn" ? "অঞ্চল বা (!) সড়ক চিহ্নে ক্লিক করুন" : "Click a Zone or (!) Road Alert pin"}</span>
-          </div>
-          <svg class="dncc-svg-map" viewBox="0 0 420 400" role="img" aria-label="Interactive DNCC Administrative and Road Construction Map Zones 1 to 10">
-            <rect x="0" y="0" width="420" height="400" rx="10" fill="#f0f9ff" />
-            <text x="210" y="18" text-anchor="middle" class="map-border-label">▲ ${escapeHtml(am.borders.north[lang])}</text>
-            <text x="12" y="205" class="map-border-label" transform="rotate(-90 12 205)" text-anchor="middle">${escapeHtml(am.borders.west[lang])}</text>
-            <text x="408" y="205" class="map-border-label" transform="rotate(90 408 205)" text-anchor="middle">${escapeHtml(am.borders.east[lang])}</text>
-            <text x="210" y="390" text-anchor="middle" class="map-border-label" fill="#b91c1c">▼ ${escapeHtml(am.borders.south[lang])}</text>
-            ${zonePolys.map((p) => `
-              <path d="${p.d}" fill="${p.fill}" class="map-zone-poly ${p.id === activeZoneId ? "active" : ""}" data-map-zone="${p.id}" tabindex="0" role="button" aria-label="Zone ${p.id}" />
-              <text x="${p.lx}" y="${p.ly}" class="map-zone-label">Zone-${String(p.id).padStart(2, "0")}</text>
-            `).join("")}
-            ${rwPins}
-          </svg>
-          <div style="font-size:0.75rem;color:var(--ink-600);margin-top:8px">
-            <strong>${lang === "bn" ? "বাস্তবায়নে:" : "Implemented by:"}</strong> ${escapeHtml(am.implementedBy[lang])} · <strong>Scale:</strong> ${escapeHtml(am.scale)}
-          </div>
+      <div class="zone-hub-stats">
+        <div class="zone-stat-pill">
+          <strong>${escapeHtml(lang === "bn" ? am.areaSqKmBn : am.areaSqKm)}</strong>
+          <span>${lang === "bn" ? "মোট প্রশাসনিক আয়তন" : "Official Area"}</span>
         </div>
-
-        <div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center">
-            <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:8px;padding:8px 4px">
-              <strong style="display:block;color:var(--brand-900);font-size:0.88rem">${lang === "bn" ? am.areaSqKmBn : am.areaSqKm}</strong>
-              <span style="font-size:0.7rem;color:var(--ink-600)">${lang === "bn" ? "আয়তন" : "Area"}</span>
-            </div>
-            <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:8px;padding:8px 4px">
-              <strong style="display:block;color:var(--brand-900);font-size:0.88rem">10</strong>
-              <span style="font-size:0.7rem;color:var(--ink-600)">${lang === "bn" ? "অঞ্চল" : "Zones"}</span>
-            </div>
-            <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:8px;padding:8px 4px">
-              <strong style="display:block;color:var(--brand-900);font-size:0.88rem">54</strong>
-              <span style="font-size:0.7rem;color:var(--ink-600)">${lang === "bn" ? "ওয়ার্ড" : "Wards"}</span>
-            </div>
-          </div>
-
-          <strong style="font-size:0.82rem;color:var(--ink-900)">${lang === "bn" ? "অঞ্চলভিত্তিক ওয়ার্ড তালিকা (Zone-Wise Ward List)" : "Zone-Wise Ward List"}</strong>
-          <table class="map-meta-table">
-            <thead><tr><th>${lang === "bn" ? "অঞ্চল" : "Zone"}</th><th>${lang === "bn" ? "ওয়ার্ড নম্বর" : "Wards"}</th></tr></thead>
-            <tbody>
-              ${DATA.zones.map((z) => `
-                <tr class="${z.id === activeZoneId ? "active-zone-row" : ""}" data-map-zone="${z.id}" style="cursor:pointer">
-                  <td>Zone-${String(z.id).padStart(2, "0")}</td>
-                  <td>${escapeHtml(lang === "bn" ? z.wards : z.wardsEn)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-
-          <div style="margin-top:10px;font-size:0.74rem;color:var(--ink-600)">
-            <strong>${lang === "bn" ? "মানচিত্র নির্দেশিকা (Legend):" : "Map Legend:"}</strong>
-            ${am.legend.map((lg) => `<div style="display:flex;align-items:center;gap:6px;margin-top:3px"><span style="width:10px;height:10px;border-radius:2px;background:${lg.color};display:inline-block;flex-shrink:0"></span><span>${escapeHtml(lg[lang])}</span></div>`).join("")}
-            <div style="display:flex;align-items:center;gap:6px;margin-top:4px"><span style="width:10px;height:10px;border-radius:50%;background:#dc2626;display:inline-block;flex-shrink:0"></span><span><strong>(!) ${lang === "bn" ? "চলমান সড়ক নির্মাণ (ক্লিক করে বিকল্প পথ দেখুন)" : "Active Road Construction (Click for Detour)"}</strong></span></div>
-          </div>
+        <div class="zone-stat-pill">
+          <strong>${lang === "bn" ? "১০টি অঞ্চল" : "10 Zones"}</strong>
+          <span>${lang === "bn" ? "আঞ্চলিক কার্যালয়" : "Regional Offices"}</span>
+        </div>
+        <div class="zone-stat-pill">
+          <strong>${lang === "bn" ? "৫৪টি ওয়ার্ড" : "54 Wards"}</strong>
+          <span>${lang === "bn" ? "ওয়ার্ডভিত্তিক সেবা" : "Covered Wards"}</span>
+        </div>
+        <div class="zone-stat-pill">
+          <strong>${lang === "bn" ? "গুলশান-২" : "Gulshan-2"}</strong>
+          <span>${lang === "bn" ? "নগর ভবন সদর দপ্তর" : "Nagar Bhaban HQ"}</span>
         </div>
       </div>
-    `;
 
-    mapHost.querySelectorAll("[data-map-rw]").forEach((pin) => {
-      const openPin = (e) => {
-        if (e) e.stopPropagation();
-        const rwId = pin.getAttribute("data-map-rw");
-        const rw = (DATA.roadWorks || []).find((r) => r.id === rwId);
-        if (rw) openRoadWorkModal(rw);
-      };
-      pin.addEventListener("click", openPin);
-      pin.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPin(e); }
-      });
-    });
+      <div style="font-size:0.82rem;font-weight:700;color:var(--ink-700)">${lang === "bn" ? "দ্রুত অঞ্চল নির্বাচন করুন (১ – ১০):" : "Quick-Select a Regional Zone (1 – 10):"}</div>
+      <div class="zone-pill-grid" role="group" aria-label="DNCC Regional Zones 1 to 10">
+        ${DATA.zones.map((z) => {
+          const rwCount = (DATA.roadWorks || []).filter((r) => r.zoneId === z.id).length;
+          const zLabel = lang === "bn" ? `অঞ্চল-${toLocalizedDigits(z.id, "bn")}` : `Zone ${z.id}`;
+          const cLabel = rwCount ? ` · ${toLocalizedDigits(rwCount, lang)}` : "";
+          return `
+            <button type="button" class="zone-chip-btn ${z.id === activeZoneId ? "active" : ""}" data-map-zone="${z.id}" aria-pressed="${z.id === activeZoneId}">
+              <span class="zone-chip-num">${escapeHtml(zLabel + cLabel)}</span>
+              <span class="zone-chip-wards">${escapeHtml(lang === "bn" ? z.wards : z.wardsEn)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="zone-boundaries-note">
+        <span><strong>${lang === "bn" ? "উত্তর:" : "North:"}</strong> ${escapeHtml(am.borders.north[lang])}</span>
+        <span><strong>${lang === "bn" ? "পশ্চিম:" : "West:"}</strong> ${escapeHtml(am.borders.west[lang])}</span>
+        <span><strong>${lang === "bn" ? "পূর্ব:" : "East:"}</strong> ${escapeHtml(am.borders.east[lang])}</span>
+        <span><strong>${lang === "bn" ? "দক্ষিণ:" : "South:"}</strong> ${escapeHtml(am.borders.south[lang])}</span>
+      </div>
+    `;
 
     mapHost.querySelectorAll("[data-map-zone]").forEach((el) => {
       const selectZone = () => {
@@ -2741,9 +2773,6 @@
         }
       };
       el.addEventListener("click", selectZone);
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectZone(); }
-      });
     });
   }
 
@@ -2931,7 +2960,7 @@
 
     if (expandHost) {
       if (!isFiltered && filtered.length > 4) {
-        expandHost.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" data-rw-expand>${state.roadWorkExpanded ? escapeHtml(t("rw_show_less")) : `${escapeHtml(t("rw_show_all"))} (${filtered.length})`}</button>`;
+        expandHost.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" data-rw-expand>${state.roadWorkExpanded ? escapeHtml(t("rw_show_less")) : `${escapeHtml(t("rw_show_all"))} (${toLocalizedDigits(filtered.length, lang)})`}</button>`;
         const expBtn = expandHost.querySelector("[data-rw-expand]");
         if (expBtn) {
           expBtn.addEventListener("click", () => {
@@ -2980,11 +3009,12 @@
         const roadHtml = q ? highlightText(rw.road[lang], q) : escapeHtml(rw.road[lang]);
         const detourHtml = q ? highlightText(rw.detour[lang], q) : escapeHtml(rw.detour[lang]);
 
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rw.road.en + " Dhaka Bangladesh")}`;
         return `
           <article class="rw-compact-row sev-${escapeHtml(rw.severity)}" data-rw-card="${escapeHtml(rw.id)}">
             <div class="rw-compact-main">
               <div class="rw-compact-meta">
-                <span class="rw-sev-badge ${escapeHtml(rw.severity)}">${escapeHtml(sevText)}</span>
+                <span class="rw-sev-badge ${escapeHtml(rw.severity)}"><span class="rw-status-dot ${escapeHtml(rw.severity)}" aria-hidden="true"></span>${escapeHtml(sevText)}</span>
                 <span class="rw-delay-pill">${escapeHtml(rw.delay[lang])}</span>
                 <span>${escapeHtml(z[lang])} (${escapeHtml(lang === "bn" ? rw.wardBn : rw.wardEn)})</span>
               </div>
@@ -2995,7 +3025,7 @@
             </div>
             <div class="rw-compact-actions">
               <button type="button" class="rw-action-btn primary" data-rw-detail="${escapeHtml(rw.id)}">${lang === "bn" ? "বিস্তারিত" : "Details"}</button>
-              <button type="button" class="rw-action-btn" data-rw-map="${rw.zoneId}">${lang === "bn" ? "ম্যাপ" : "Map"}</button>
+              <a href="${escapeHtml(sanitizeHref(mapsUrl))}" target="_blank" rel="noopener noreferrer" class="rw-action-btn">${lang === "bn" ? "ম্যাপস ↗" : "Maps ↗"}</a>
             </div>
           </article>
         `;
@@ -3015,7 +3045,7 @@
         return `
           <article class="rw-card sev-${escapeHtml(rw.severity)}" data-rw-card="${escapeHtml(rw.id)}">
             <div class="rw-card-top">
-              <span class="rw-sev-badge ${escapeHtml(rw.severity)}">${escapeHtml(sevText)}</span>
+              <span class="rw-sev-badge ${escapeHtml(rw.severity)}"><span class="rw-status-dot ${escapeHtml(rw.severity)}" aria-hidden="true"></span>${escapeHtml(sevText)}</span>
               <span class="rw-delay-pill">${escapeHtml(rw.delay[lang])}</span>
             </div>
 
@@ -3044,8 +3074,8 @@
 
             <div class="rw-card-actions">
               <button type="button" class="rw-action-btn primary" data-rw-detail="${escapeHtml(rw.id)}">${lang === "bn" ? "বিস্তারিত ও ধাপ" : "Full Advisory"}</button>
-              <button type="button" class="rw-action-btn" data-rw-map="${rw.zoneId}">${lang === "bn" ? "মানচিত্রে দেখুন" : "Show on Map"}</button>
-              <a href="${escapeHtml(sanitizeHref(mapsUrl))}" target="_blank" rel="noopener noreferrer" class="rw-action-btn">${lang === "bn" ? "ম্যাপস ↗" : "Maps ↗"}</a>
+              <button type="button" class="rw-action-btn" data-rw-map="${rw.zoneId}">${lang === "bn" ? "অঞ্চল অফিস" : "Zone Office"}</button>
+              <a href="${escapeHtml(sanitizeHref(mapsUrl))}" target="_blank" rel="noopener noreferrer" class="rw-action-btn">${lang === "bn" ? "ম্যাপস ↗" : "Google Maps ↗"}</a>
             </div>
           </article>
         `;
@@ -3154,6 +3184,7 @@
     const syncGovHash = () => {
       const h = (window.location.hash || "").replace("#", "");
       if (h === "directory") applyGovTab("directory");
+      else if (h === "departments") applyGovTab("depts");
       else if (h === "victory-campaign" || h === "gallery") applyGovTab("campaigns");
     };
     syncGovHash();
@@ -3169,11 +3200,11 @@
 
     host.innerHTML = `
       <div style="margin-bottom:20px">
-        <h3 style="margin:0 0 10px;font-size:1.05rem;color:var(--brand-900)">${lang === "bn" ? "ডিএনসিসি'র সকল ১৯টি অফিশিয়াল বিভাগ ও দপ্তর" : "All 19 Official DNCC Departments & Offices"}</h3>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;color:var(--ink-900)">${lang === "bn" ? "ডিএনসিসি'র সকল ১৯টি অফিশিয়াল বিভাগ ও দপ্তর" : "All 19 Official DNCC Departments & Offices"}</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">
           ${depts.map((d, i) => `
-            <div style="padding:10px 12px;border-radius:10px;background:var(--surface-subtle);border:1px solid var(--border-subtle);font-size:0.84rem;font-weight:600;color:var(--ink-800);display:flex;align-items:center;gap:8px">
-              <span style="width:22px;height:22px;border-radius:50%;background:var(--brand-50);color:var(--brand-700);font-size:0.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${i + 1}</span>
+            <div style="padding:10px 12px;border-radius:10px;background:var(--surface-subtle);border:1px solid var(--border-subtle);font-size:0.84rem;font-weight:600;color:var(--ink-900);display:flex;align-items:center;gap:8px">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--brand-50);color:var(--brand-700);font-size:0.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${toLocalizedDigits(i + 1, lang)}</span>
               <span>${escapeHtml(d[lang])}</span>
             </div>
           `).join("")}
@@ -3181,7 +3212,7 @@
       </div>
 
       <div>
-        <h3 style="margin:0 0 10px;font-size:1.05rem;color:var(--brand-900)">${lang === "bn" ? "লাইভ ডিএনসিসি ড্যাশবোর্ড ও বিশেষায়িত পোর্টালসমূহ" : "Live DNCC Dashboards, Apps & Specialized Portals"}</h3>
+        <h3 style="margin:0 0 10px;font-size:1.05rem;color:var(--ink-900)">${lang === "bn" ? "লাইভ ডিএনসিসি ড্যাশবোর্ড ও বিশেষায়িত পোর্টালসমূহ" : "Live DNCC Dashboards, Apps & Specialized Portals"}</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px">
           ${boards.map((b) => {
             const safeUrl = sanitizeHref(b.href);
@@ -3239,8 +3270,8 @@
         const idIn = document.getElementById("citizen-id");
         if (lbl) {
           lbl.textContent = isHolding
-            ? "হোল্ডিং নম্বর বা ট্রেড লাইসেন্স নম্বর (Holding / License ID)"
-            : "জাতীয় পরিচয়পত্র (NID) বা মোবাইল নম্বর";
+            ? (state.lang === "en" ? "Holding or Trade License Number" : "হোল্ডিং নম্বর বা ট্রেড লাইসেন্স নম্বর")
+            : (state.lang === "en" ? "National ID (NID) or Mobile Number" : "জাতীয় পরিচয়পত্র (NID) বা মোবাইল নম্বর");
         }
         if (idIn) {
           idIn.placeholder = isHolding

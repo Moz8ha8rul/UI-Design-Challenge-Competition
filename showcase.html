@@ -89,15 +89,19 @@
       border-radius: 12px;
       padding: 16px;
       display: flex;
+      justify-content: flex-start;
+    }
+    .frame-wrap.center-mob {
       justify-content: center;
     }
     iframe {
       border: 1px solid #334155;
       border-radius: 10px;
       background: #ffffff;
+      flex-shrink: 0;
     }
-    .desk-frame { width: 1440px; height: 920px; }
-    .mob-frame { width: 390px; height: 844px; }
+    .desk-frame { width: 1440px; min-width: 1440px; height: 920px; }
+    .mob-frame { width: 390px; min-width: 390px; height: 844px; }
     @media print {
       .bar { display: none; }
       body { background: #ffffff; color: #0f172a; }
@@ -113,8 +117,9 @@
     <div class="bar-actions">
       <a class="pill-btn ghost" href="index.html">Open Homepage</a>
       <a class="pill-btn ghost" href="services.html">Open Services Hub</a>
+      <a class="pill-btn ghost" href="app.html">Open Citizen App</a>
       <a class="pill-btn ghost" href="login.html">Open Citizen Login</a>
-      <a class="pill-btn ghost" href="https://www.figma.com/design/HNS4glNyry0UClY2GrVI6y" target="_blank" rel="noopener noreferrer">Open Figma File ↗</a>
+      <a class="pill-btn ghost" href="https://www.figma.com/design/Il34i1N20TRNiMUWbXJ91I" target="_blank" rel="noopener noreferrer">Open Figma File ↗</a>
       <button type="button" id="btn-print-showcase" class="pill-btn">Print / Save 4-Page PDF</button>
     </div>
   </header>
@@ -135,7 +140,7 @@
         <div><span class="tag">SCREEN 02 / 04</span> <strong>DNCC Homepage — Mobile (390px)</strong></div>
         <span>44px+ Touch Targets · Compact Accessibility Bar</span>
       </div>
-      <div class="frame-wrap">
+      <div class="frame-wrap center-mob">
         <iframe class="mob-frame" src="index.html" title="DNCC Homepage Mobile"></iframe>
       </div>
     </section>
@@ -155,7 +160,7 @@
         <div><span class="tag">SCREEN 04 / 04</span> <strong>Citizen Services Hub &amp; e-Revenue — Mobile (390px)</strong></div>
         <span>Responsive Service Tabs &amp; Mobile Tax Estimator</span>
       </div>
-      <div class="frame-wrap">
+      <div class="frame-wrap center-mob">
         <iframe class="mob-frame" src="services.html" title="DNCC Citizen Services Hub Mobile"></iframe>
       </div>
     </section>

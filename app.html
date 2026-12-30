@@ -384,12 +384,12 @@
     }
     .app-quick-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
     @media (max-width: 640px) {
       .app-quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -549,54 +549,46 @@
           </div>
         </div>
 
-        <!-- 1-Tap Fluent Quick Actions (Synced with Homepage) -->
+        <!-- 4-Tile Hick's Law Quick Actions (Synced with Homepage) -->
         <div class="app-quick-grid" aria-label="Quick citizen actions">
           <button type="button" class="quick-action-tile urgent-tile" data-app-jump="wards" data-app-anchor="road-works">
             <span class="qa-icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </span>
-            <span class="qa-tile-title" data-i18n="qa_roads_t">সড়ক নির্মাণ ও বিকল্প পথ</span>
-            <span class="qa-tile-sub" data-i18n="qa_roads_s">৭টি সড়কে কাজ · যানজট এড়ান</span>
+            <span class="qa-tile-text">
+              <span class="qa-tile-title" data-i18n="qa_roads_t">সড়ক নির্মাণ ও বিকল্প পথ</span>
+              <span class="qa-tile-sub" data-i18n="qa_roads_s">৭টি সড়কে কাজ · যানজট এড়ান</span>
+            </span>
           </button>
 
           <button type="button" class="quick-action-tile" data-app-jump="services">
             <span class="qa-icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
             </span>
-            <span class="qa-tile-title" data-i18n="qa_tax_t">হোল্ডিং ট্যাক্স পরিশোধ</span>
-            <span class="qa-tile-sub" data-i18n="qa_tax_s">অনলাইন রসিদ · ১০% রিবেট</span>
+            <span class="qa-tile-text">
+              <span class="qa-tile-title" data-i18n="qa_tax_t">ট্যাক্স, লাইসেন্স ও জন্ম সনদ</span>
+              <span class="qa-tile-sub" data-i18n="qa_tax_s">হোল্ডিং ট্যাক্স, ট্রেড ও BDRIS</span>
+            </span>
           </button>
-
-          <a href="services.html#trade" class="quick-action-tile">
-            <span class="qa-icon-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            </span>
-            <span class="qa-tile-title" data-i18n="qa_trade_t">ট্রেড লাইসেন্স</span>
-            <span class="qa-tile-sub" data-i18n="qa_trade_s">নতুন ও নবায়ন · ৩–৫ দিন</span>
-          </a>
-
-          <a href="services.html#birth" class="quick-action-tile">
-            <span class="qa-icon-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg>
-            </span>
-            <span class="qa-tile-title" data-i18n="qa_birth_t">জন্ম ও মৃত্যু নিবন্ধন</span>
-            <span class="qa-tile-sub" data-i18n="qa_birth_s">০–৪৫ দিন ফ্রি · BDRIS</span>
-          </a>
 
           <button type="button" class="quick-action-tile" data-app-jump="wards" data-app-anchor="dncc-map">
             <span class="qa-icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </span>
-            <span class="qa-tile-title" data-i18n="qa_ward_t">আমার অঞ্চল ও ওয়ার্ড</span>
-            <span class="qa-tile-sub" data-i18n="qa_ward_s">১০ অঞ্চল · ৫৪ ওয়ার্ড ম্যাপ</span>
+            <span class="qa-tile-text">
+              <span class="qa-tile-title" data-i18n="qa_ward_t">আমার অঞ্চল ও ওয়ার্ড</span>
+              <span class="qa-tile-sub" data-i18n="qa_ward_s">১০টি আঞ্চলিক অফিস ও ৫৪ ওয়ার্ড</span>
+            </span>
           </button>
 
-          <button type="button" class="quick-action-tile" data-app-jump="track">
+          <button type="button" class="quick-action-tile" data-app-jump="track" data-app-anchor="app-animal-box-host">
             <span class="qa-icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.9 3.4 9.4 8 10.5 4.6-1.1 8-5.6 8-10.5V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
-            <span class="qa-tile-title" data-i18n="qa_grs_t">অভিযোগ ও ১৬১০৬</span>
-            <span class="qa-tile-sub" data-i18n="qa_grs_s">রাস্তা, বর্জ্য ও প্রাণী কল্যাণ</span>
+            <span class="qa-tile-text">
+              <span class="qa-tile-title" data-i18n="qa_grs_t">পথপ্রাণী নির্যাতন অভিযোগ বক্স</span>
+              <span class="qa-tile-sub" data-i18n="qa_grs_s">ভিডিও অভিযোগ · গোপন ও দ্রুত</span>
+            </span>
           </button>
         </div>
 
@@ -659,9 +651,12 @@
         </div>
 
         <div id="dncc-map" class="card-panel">
-          <div class="map-bar-header">
-            <span data-i18n="map_section_title">অফিসের অবস্থান ও ডিএনসিসি প্রশাসনিক মানচিত্র</span>
-            <span style="font-size:0.8rem">196.22 Sq Km · 10 Zones · 54 Wards</span>
+          <div class="section-head-clean">
+            <div>
+              <div class="section-kicker" data-i18n="nav_zones">অঞ্চল ও ওয়ার্ড</div>
+              <h2 data-i18n="map_section_title">নগর ভবন, ১০টি অঞ্চল ও ৫৪টি ওয়ার্ড</h2>
+            </div>
+            <span style="font-size:0.82rem;color:var(--ink-600);font-weight:600" data-i18n="zone_meta_summary">১৯৬.২২ বর্গ কি.মি. · ১০টি অঞ্চল · ৫৪টি ওয়ার্ড</span>
           </div>
           <div id="nagar-bhaban-host"></div>
           <div id="admin-map-host"></div>
@@ -714,7 +709,7 @@
         </div>
 
         <div class="card-panel">
-          <h2 style="margin:0 0 12px;font-size:1.15rem">অভ্যন্তরীণ/কেন্দ্রীয় ই-সেবা, ইনোভেশন কর্নার, বিনিয়োগ শিক্ষা ও জাতীয় সংগীত</h2>
+          <h2 style="margin:0 0 12px;font-size:1.15rem" data-i18n="app_eservices_heading">অভ্যন্তরীণ ও কেন্দ্রীয় ই-সেবা, ইনোভেশন কর্নার ও জাতীয় সংগীত</h2>
           <div id="sidebar-widgets-host" class="app-two-col"></div>
         </div>
 
@@ -727,8 +722,8 @@
               <div>
                 <label for="est-type-select" class="form-label" data-i18n="est_type">ভবনের ধরণ</label>
                 <select id="est-type-select" class="form-select">
-                  <option value="residential">আবাসিক (Residential — 12%)</option>
-                  <option value="commercial">বাণিজ্যিক (Commercial — 14%)</option>
+                  <option value="residential" data-i18n="est_opt_res">আবাসিক (১২%)</option>
+                  <option value="commercial" data-i18n="est_opt_com">বাণিজ্যিক (১৪%)</option>
                 </select>
               </div>
               <div>
@@ -777,10 +772,10 @@
             <table class="sla-table">
               <thead>
                 <tr>
-                  <th>সেবার নাম / Service</th>
-                  <th>নির্ধারিত ফি / Fee</th>
-                  <th>সময়সীমা / SLA</th>
-                  <th>দায়িত্বপ্রাপ্ত কর্মকর্তা / Officer</th>
+                  <th data-i18n="sla_col_service">সেবার নাম</th>
+                  <th data-i18n="sla_col_fee">নির্ধারিত ফি</th>
+                  <th data-i18n="sla_col_time">সময়সীমা</th>
+                  <th data-i18n="sla_col_officer">দায়িত্বপ্রাপ্ত কর্মকর্তা</th>
                 </tr>
               </thead>
               <tbody id="sla-table-body"></tbody>
@@ -794,7 +789,7 @@
            ================================================================ -->
       <section class="app-view" data-app-view="track" aria-label="Leadership, Campaigns, Live Tracker and Animal Welfare Reporting">
         <div class="card-panel">
-          <h2 style="margin:0 0 12px;font-size:1.2rem">নেতৃত্ব ও প্রশাসন (Honorable PM, Minister, State Minister &amp; Administrator)</h2>
+          <h2 style="margin:0 0 12px;font-size:1.2rem" data-i18n="app_leaders_heading">নেতৃত্ব ও প্রশাসন</h2>
           <div id="sidebar-leaders-host" class="app-two-col"></div>
         </div>
 
@@ -830,7 +825,7 @@
           <div class="qa-summary-bar">
             <div>
               <h2 style="margin:0 0 4px;font-size:1.25rem" data-app-label="qa_title">অটোমেটেড ফিচার ও সার্চ QA টেস্ট ল্যাব</h2>
-              <p style="margin:0;font-size:0.86rem;color:var(--ink-700)" id="qa-summary-text">এক ক্লিকে সকল ২০টি নাগরিক সার্চ, Banglish, টাইপো, DSCC গার্ড, অফিশিয়াল ডিরেক্টরি/মানচিত্র ও নিরাপত্তা (CSP/XSS) টেস্ট চালান।</p>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-700)" id="qa-summary-text">এক ক্লিকে সকল ২২টি নাগরিক সার্চ, Banglish, টাইপো, DSCC গার্ড, অফিশিয়াল ডিরেক্টরি, সড়ক নির্মাণ ও নিরাপত্তা (CSP/XSS) টেস্ট চালান।</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <button type="button" id="btn-run-qa" class="btn btn-primary" data-app-label="qa_run_btn">▶ সকল টেস্ট চালান</button>

@@ -113,7 +113,7 @@
     <section class="inner-hero">
       <div class="container inner-hero-grid">
         <div>
-          <div class="hero-eyebrow">ডিজিটাল ই-রেভিনিউ · Citizen Services Hub</div>
+          <div class="hero-eyebrow" data-i18n="inner_hero_eyebrow">ডিজিটাল ই-রেভিনিউ · নাগরিক সেবাসমূহ</div>
           <h1 class="hero-title" style="font-size:clamp(1.65rem,2.8vw,2.35rem)" data-i18n="inner_title">নাগরিক সেবাসমূহ ও ই-রেভিনিউ হাব</h1>
           <p class="hero-subtitle" style="margin-bottom:18px" data-i18n="inner_sub">হোল্ডিং ট্যাক্স পরিশোধ, ট্রেড লাইসেন্স নবায়ন এবং জন্ম-মৃত্যু নিবন্ধনের অনলাইন সেবা, নির্ধারিত ফি ও আবেদনের অবস্থান যাচাই করুন।</p>
 
@@ -231,10 +231,10 @@
               <table class="sla-table">
                 <thead>
                   <tr>
-                    <th>সেবার নাম / Service</th>
-                    <th>নির্ধারিত ফি / Fee</th>
-                    <th>সময়সীমা / SLA</th>
-                    <th>দায়িত্বপ্রাপ্ত কর্মকর্তা / Officer</th>
+                    <th data-i18n="sla_col_service">সেবার নাম</th>
+                    <th data-i18n="sla_col_fee">নির্ধারিত ফি</th>
+                    <th data-i18n="sla_col_time">সময়সীমা</th>
+                    <th data-i18n="sla_col_officer">দায়িত্বপ্রাপ্ত কর্মকর্তা</th>
                   </tr>
                 </thead>
                 <tbody id="sla-table-body"></tbody>
@@ -253,8 +253,8 @@
               <div>
                 <label for="est-type-select" class="form-label" data-i18n="est_type">ভবনের ধরণ</label>
                 <select id="est-type-select" class="form-select">
-                  <option value="residential">আবাসিক (Residential — 12%)</option>
-                  <option value="commercial">বাণিজ্যিক (Commercial — 14%)</option>
+                  <option value="residential" data-i18n="est_opt_res">আবাসিক (১২%)</option>
+                  <option value="commercial" data-i18n="est_opt_com">বাণিজ্যিক (১৪%)</option>
                 </select>
               </div>
               <div>
@@ -270,8 +270,8 @@
             <h3 style="margin:0 0 8px;font-size:1.05rem" data-i18n="helpdesk_title">ই-রেভিনিউ অটোমেশন হেল্পডেস্ক</h3>
             <p style="margin:0 0 12px;font-size:0.85rem;color:var(--ink-600)" data-i18n="helpdesk_desc">যেকোনো কারিগরি সহায়তা, বকেয়া যাচাই বা রিবেট সংক্রান্ত প্রশ্নের জন্য সরাসরি যোগাযোগ করুন।</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-              <a href="tel:16106" class="hotline-pill">☎ ১৬১০৬ · 16106</a>
-              <a href="login.html" class="btn btn-secondary btn-sm">নাগরিক লগইন →</a>
+              <a href="tel:16106" class="hotline-pill">☎ <span data-i18n="hotline_short">১৬১০৬</span></a>
+              <a href="login.html" class="btn btn-secondary btn-sm"><span data-i18n="citizen_login">নাগরিক লগইন</span> →</a>
             </div>
           </div>
 

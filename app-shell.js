@@ -160,8 +160,8 @@
     return [
       {
         id: "index-size",
-        nameBn: "১. ৮-ডোমেইন ইউনিফাইড ইনডেক্স লোড",
-        nameEn: "1. Unified 8-Domain Civic Index Loaded",
+        nameBn: "১. ৭-ডোমেইন ইউনিফাইড ইনডেক্স লোড",
+        nameEn: "1. Unified 7-Domain Civic Index Loaded",
         run: () => {
           const idx = eng.buildUnifiedIndex();
           const domains = new Set(idx.map((i) => i.domain));
